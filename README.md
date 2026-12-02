@@ -1,5 +1,7 @@
 # massha-card
 
+![massha-card logo](docs/images/massha-card-logo.svg)
+
 A Home Assistant dashboard card for browsing your Music Assistant library, choosing speakers and controlling playback.
 
 ![Discover shelves, navigation, queue and player bar in the dark theme](docs/images/wide-discover-dark.png)
