@@ -1,0 +1,308 @@
+{
+  "artists": [
+    {
+      "media_type": "artist",
+      "uri": "apple_music://artist/100001",
+      "name": "Demo Artist",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22hsl(320%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(320%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(320%2030%25%2012%25)%22%3EDA%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": true,
+      "explicit": null,
+      "fanart_image": null
+    },
+    {
+      "media_type": "artist",
+      "uri": "apple_music://artist/100002",
+      "name": "The Placeholders",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22hsl(280%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(280%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(280%2030%25%2012%25)%22%3ETP%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": null,
+      "fanart_image": null
+    },
+    {
+      "media_type": "artist",
+      "uri": "apple_music://artist/100003",
+      "name": "Lorem Ipsum Trio",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22hsl(240%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(240%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(240%2030%25%2012%25)%22%3ELI%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": null,
+      "fanart_image": null
+    },
+    {
+      "media_type": "artist",
+      "uri": "apple_music://artist/100004",
+      "name": "Nova Sample",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "fanart_image": null
+    }
+  ],
+  "albums": [
+    {
+      "media_type": "album",
+      "uri": "apple_music://album/200001",
+      "name": "Night Drive",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": null,
+      "discart_image": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "apple_music://artist/100001",
+          "name": "Demo Artist",
+          "version": "",
+          "image": null
+        }
+      ]
+    },
+    {
+      "media_type": "album",
+      "uri": "apple_music://album/200002",
+      "name": "Blue Hours",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": true,
+      "explicit": null,
+      "discart_image": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "apple_music://artist/100002",
+          "name": "The Placeholders",
+          "version": "",
+          "image": null
+        }
+      ]
+    },
+    {
+      "media_type": "album",
+      "uri": "apple_music://album/200003",
+      "name": "Field Notes",
+      "version": "Deluxe Edition",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": true,
+      "discart_image": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "apple_music://artist/100003",
+          "name": "Lorem Ipsum Trio",
+          "version": "",
+          "image": null
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "media_type": "track",
+      "uri": "apple_music://track/300001",
+      "name": "Night Drive",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "apple_music://artist/100001",
+          "name": "Demo Artist",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "apple_music://album/200001",
+        "name": "Night Drive",
+        "version": "",
+        "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E"
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "apple_music://track/300002",
+      "name": "City Lights",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": true,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "apple_music://artist/100001",
+          "name": "Demo Artist",
+          "version": "",
+          "image": null
+        },
+        {
+          "media_type": "artist",
+          "uri": "apple_music://artist/100004",
+          "name": "Nova Sample",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "apple_music://album/200001",
+        "name": "Night Drive",
+        "version": "",
+        "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E"
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "apple_music://track/300003",
+      "name": "Blue Hour",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": true,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "apple_music://artist/100002",
+          "name": "The Placeholders",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "apple_music://album/200002",
+        "name": "Blue Hours",
+        "version": "",
+        "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E"
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "apple_music://track/300004",
+      "name": "Paper Planes",
+      "version": "Live",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "apple_music://artist/100003",
+          "name": "Lorem Ipsum Trio",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "apple_music://album/200003",
+        "name": "Field Notes",
+        "version": "Deluxe Edition",
+        "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E"
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "apple_music://track/300005",
+      "name": "Quiet Morning",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "apple_music://artist/100002",
+          "name": "The Placeholders",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "apple_music://album/200002",
+        "name": "Blue Hours",
+        "version": "",
+        "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E"
+      }
+    }
+  ],
+  "playlists": [
+    {
+      "media_type": "playlist",
+      "uri": "apple_music--demo1234://playlist/pl.demo0001",
+      "name": "Morning Mix",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(140%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(140%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(140%2030%25%2012%25)%22%3EMM%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": true,
+      "explicit": null
+    },
+    {
+      "media_type": "playlist",
+      "uri": "apple_music--demo1234://playlist/pl.demo0002",
+      "name": "Focus Flow",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(290%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(290%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(290%2030%25%2012%25)%22%3EFF%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": null
+    }
+  ],
+  "radio": [
+    {
+      "media_type": "radio",
+      "uri": "radio_demo://radio/demo-fm",
+      "name": "Demo FM",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(0%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(0%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(0%2030%25%2012%25)%22%3EFM%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "radio",
+      "uri": "radio_demo://radio/sample-jazz",
+      "name": "Sample Jazz Radio",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null
+    }
+  ],
+  "audiobooks": [
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/1",
+      "name": "A Sample Story",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(60%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(60%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(60%2030%25%2012%25)%22%3ESS%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/90",
+          "name": "Jane Reader",
+          "version": "",
+          "image": null
+        }
+      ]
+    }
+  ],
+  "podcasts": [
+    {
+      "media_type": "podcast",
+      "uri": "radio_demo://podcast/test-talk",
+      "name": "The Test Talk",
+      "version": "",
+      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(180%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(180%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(180%2030%25%2012%25)%22%3ETT%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "favorite": false,
+      "explicit": null
+    }
+  ]
+}

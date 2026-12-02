@@ -1,0 +1,7 @@
+{
+  "name": "massha-card",
+  "filename": "massha-card.js",
+  "render_readme": true,
+  "hide_default_branch": true,
+  "homeassistant": "2026.11.0"
+}

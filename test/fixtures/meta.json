@@ -1,0 +1,16 @@
+{
+  "config_entry_id": "01JDEMOENTRY0000000000000A",
+  "note": "Invented data matching Home Assistant and Music Assistant response shapes; see build.mjs.",
+  "files": {
+    "hass/*.json": "hass.states, hass.entities, hass.devices",
+    "hass/services.json": "frozen extract of ha_list_services for the contract test (not generated here; field names, types and targets only)",
+    "ma/search.json": "response of music_assistant.search",
+    "ma/library-<media_type>.json": "response of music_assistant.get_library",
+    "ma/queue.json": "response of music_assistant.get_queue (keyed by entity id)",
+    "ma/queue-full.json": "complete get_queue answers for HA with limit/offset (core #191243): queue_items holds the whole queue; slice it by offset/limit",
+    "hass/services-frontend.json": "hass.services (music_assistant only) as the frontend holds it, for HA 2026.11, 2026.12 (get_queue limit) and 2027.1 (play_queue_item)",
+    "hass/services-next.json": "frozen extract in the ha_list_services format for get_queue with limit/offset and play_queue_item (from the HA core PR diffs, not generated here)",
+    "ma/browse-<type>.json": "result of WS media_player/browse_media",
+    "ma/browse-artist-provider.json": "browse_media of a provider artist (apple_music://artist/…): provider catalog"
+  }
+}

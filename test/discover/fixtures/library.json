@@ -1,0 +1,919 @@
+{
+  "playlist": [
+    {
+      "media_type": "playlist",
+      "uri": "library://playlist/10",
+      "name": "Morning Mix",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "owner": "Demo User"
+    },
+    {
+      "media_type": "playlist",
+      "uri": "library://playlist/11",
+      "name": "Focus Flow",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null,
+      "owner": "Demo User"
+    },
+    {
+      "media_type": "playlist",
+      "uri": "library://playlist/12",
+      "name": "Late Night Jazz",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "owner": "Demo User"
+    },
+    {
+      "media_type": "playlist",
+      "uri": "library://playlist/13",
+      "name": "Road Trip",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null,
+      "owner": "Demo User"
+    },
+    {
+      "media_type": "playlist",
+      "uri": "library://playlist/14",
+      "name": "Rainy Day",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "owner": "Demo User"
+    }
+  ],
+  "album": [
+    {
+      "media_type": "album",
+      "uri": "library://album/20",
+      "name": "Night Drive",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/30",
+          "name": "Demo Artist",
+          "version": "",
+          "image": null
+        }
+      ]
+    },
+    {
+      "media_type": "album",
+      "uri": "library://album/21",
+      "name": "Blue Hours",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/31",
+          "name": "The Placeholders",
+          "version": "",
+          "image": null
+        }
+      ]
+    },
+    {
+      "media_type": "album",
+      "uri": "library://album/22",
+      "name": "Field Notes",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/32",
+          "name": "Lorem Ipsum Trio",
+          "version": "",
+          "image": null
+        }
+      ]
+    },
+    {
+      "media_type": "album",
+      "uri": "library://album/23",
+      "name": "Paper Moon",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/33",
+          "name": "Nova Sample",
+          "version": "",
+          "image": null
+        }
+      ]
+    },
+    {
+      "media_type": "album",
+      "uri": "library://album/24",
+      "name": "Static Bloom",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/34",
+          "name": "Mock Orchestra",
+          "version": "",
+          "image": null
+        }
+      ]
+    },
+    {
+      "media_type": "album",
+      "uri": "library://album/25",
+      "name": "Low Tide",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/30",
+          "name": "Demo Artist",
+          "version": "",
+          "image": null
+        }
+      ]
+    }
+  ],
+  "artist": [
+    {
+      "media_type": "artist",
+      "uri": "library://artist/30",
+      "name": "Demo Artist",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null
+    },
+    {
+      "media_type": "artist",
+      "uri": "library://artist/31",
+      "name": "The Placeholders",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "artist",
+      "uri": "library://artist/32",
+      "name": "Lorem Ipsum Trio",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "artist",
+      "uri": "library://artist/33",
+      "name": "Nova Sample",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "artist",
+      "uri": "library://artist/34",
+      "name": "Mock Orchestra",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    }
+  ],
+  "track": [
+    {
+      "media_type": "track",
+      "uri": "library://track/40",
+      "name": "City Lights",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/30",
+          "name": "Demo Artist",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/20",
+        "name": "Night Drive",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/41",
+      "name": "Slow Motion",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/31",
+          "name": "The Placeholders",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/21",
+        "name": "Blue Hours",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/42",
+      "name": "Window Seat",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/32",
+          "name": "Lorem Ipsum Trio",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/22",
+        "name": "Field Notes",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/43",
+      "name": "Second Wind",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/33",
+          "name": "Nova Sample",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/23",
+        "name": "Paper Moon",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/44",
+      "name": "Northern Line",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/34",
+          "name": "Mock Orchestra",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/24",
+        "name": "Static Bloom",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/45",
+      "name": "Ten to Two",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/30",
+          "name": "Demo Artist",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/25",
+        "name": "Low Tide",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/46",
+      "name": "Open Water",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/31",
+          "name": "The Placeholders",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/20",
+        "name": "Night Drive",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/47",
+      "name": "Last Call",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/32",
+          "name": "Lorem Ipsum Trio",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/21",
+        "name": "Blue Hours",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/48",
+      "name": "Paper Planes",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/33",
+          "name": "Nova Sample",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/22",
+        "name": "Field Notes",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/49",
+      "name": "Night Shift",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/34",
+          "name": "Mock Orchestra",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/23",
+        "name": "Paper Moon",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/50",
+      "name": "Carousel",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/30",
+          "name": "Demo Artist",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/24",
+        "name": "Static Bloom",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/51",
+      "name": "Undertow",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/31",
+          "name": "The Placeholders",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/25",
+        "name": "Low Tide",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/52",
+      "name": "Silver Lining",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/32",
+          "name": "Lorem Ipsum Trio",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/20",
+        "name": "Night Drive",
+        "version": "",
+        "image": null
+      }
+    },
+    {
+      "media_type": "track",
+      "uri": "library://track/53",
+      "name": "Daybreak",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null,
+      "artists": [
+        {
+          "media_type": "artist",
+          "uri": "library://artist/33",
+          "name": "Nova Sample",
+          "version": "",
+          "image": null
+        }
+      ],
+      "album": {
+        "media_type": "album",
+        "uri": "library://album/21",
+        "name": "Blue Hours",
+        "version": "",
+        "image": null
+      }
+    }
+  ],
+  "radio": [
+    {
+      "media_type": "radio",
+      "uri": "library://radio/60",
+      "name": "Alpha Demo FM",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "radio",
+      "uri": "library://radio/61",
+      "name": "Beta Talk Radio",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "radio",
+      "uri": "library://radio/62",
+      "name": "Demo Jazz FM",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null
+    },
+    {
+      "media_type": "radio",
+      "uri": "library://radio/63",
+      "name": "Zeta Radio Nord",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null
+    }
+  ],
+  "audiobook": [
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/100",
+      "name": "Demo Book 01",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/101",
+      "name": "Demo Book 02",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/102",
+      "name": "Demo Book 03",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/103",
+      "name": "Demo Book 04",
+      "version": "",
+      "image": null,
+      "favorite": true,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/104",
+      "name": "Demo Book 05",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/105",
+      "name": "Demo Book 06",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/106",
+      "name": "Demo Book 07",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/107",
+      "name": "Demo Book 08",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/108",
+      "name": "Demo Book 09",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/109",
+      "name": "Demo Book 10",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/110",
+      "name": "Demo Book 11",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/111",
+      "name": "Demo Book 12",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/112",
+      "name": "Demo Book 13",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/113",
+      "name": "Demo Book 14",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/114",
+      "name": "Demo Book 15",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/115",
+      "name": "Demo Book 16",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/116",
+      "name": "Demo Book 17",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/117",
+      "name": "Demo Book 18",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/118",
+      "name": "Demo Book 19",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/119",
+      "name": "Demo Book 20",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/120",
+      "name": "Demo Book 21",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/121",
+      "name": "Demo Book 22",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/122",
+      "name": "Demo Book 23",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/123",
+      "name": "Demo Book 24",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/124",
+      "name": "Demo Book 25",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/125",
+      "name": "Demo Book 26",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/126",
+      "name": "Demo Book 27",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/127",
+      "name": "Demo Book 28",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/128",
+      "name": "Demo Book 29",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/129",
+      "name": "Demo Book 30",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/130",
+      "name": "Demo Book 31",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/131",
+      "name": "Demo Book 32",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/132",
+      "name": "Demo Book 33",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/133",
+      "name": "Demo Book 34",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    },
+    {
+      "media_type": "audiobook",
+      "uri": "library://audiobook/134",
+      "name": "Demo Book 35",
+      "version": "",
+      "image": null,
+      "favorite": false,
+      "explicit": null
+    }
+  ],
+  "podcast": []
+}

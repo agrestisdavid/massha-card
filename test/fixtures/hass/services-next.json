@@ -1,0 +1,20 @@
+{
+  "_source": "Music Assistant queue fields, target filters and response modes from Home Assistant core #191243 (get_queue paging) and #193471 (play_queue_item).",
+  "music_assistant.get_queue": {
+    "fields": {
+      "limit": { "type": "number", "min": 0, "max": 500 },
+      "offset": { "type": "number", "min": 0, "max": 1000000 },
+      "username": { "type": "text" }
+    },
+    "target": { "domain": "media_player", "integration": "music_assistant", "supported_features": [512] },
+    "response": "required"
+  },
+  "music_assistant.play_queue_item": {
+    "fields": {
+      "queue_item_id": { "required": true, "type": "text" },
+      "username": { "type": "text" }
+    },
+    "target": { "domain": "media_player", "integration": "music_assistant", "supported_features": [512] },
+    "response": "none"
+  }
+}

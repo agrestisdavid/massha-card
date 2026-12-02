@@ -1,0 +1,207 @@
+{
+  "720": {
+    "plain": {
+      "barWidth": 720,
+      "barHeight": 88,
+      "times": false,
+      "shuffle": false,
+      "repeat": false,
+      "volumeSlider": false,
+      "volumeIcon": true,
+      "speakerNameCut": true,
+      "titleCut": false,
+      "overflow": [],
+      "columns": {
+        "now": {
+          "left": 16,
+          "width": 236,
+          "height": 64
+        },
+        "center": {
+          "left": 268,
+          "width": 216,
+          "height": 80
+        },
+        "side": {
+          "left": 500,
+          "width": 204,
+          "height": 40
+        },
+        "speaker": {
+          "left": 544,
+          "width": 160,
+          "height": 40
+        },
+        "volume": {
+          "left": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    }
+  },
+  "800": {
+    "plain": {
+      "barWidth": 800,
+      "barHeight": 88,
+      "times": false,
+      "shuffle": false,
+      "repeat": false,
+      "volumeSlider": false,
+      "volumeIcon": true,
+      "speakerNameCut": true,
+      "titleCut": false,
+      "overflow": [],
+      "columns": {
+        "now": {
+          "left": 16,
+          "width": 292,
+          "height": 64
+        },
+        "center": {
+          "left": 324,
+          "width": 240,
+          "height": 80
+        },
+        "side": {
+          "left": 580,
+          "width": 204,
+          "height": 40
+        },
+        "speaker": {
+          "left": 624,
+          "width": 160,
+          "height": 40
+        },
+        "volume": {
+          "left": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    }
+  },
+  "1024": {
+    "plain": {
+      "barWidth": 1024,
+      "barHeight": 88,
+      "times": false,
+      "shuffle": true,
+      "repeat": true,
+      "volumeSlider": true,
+      "volumeIcon": false,
+      "speakerNameCut": false,
+      "titleCut": false,
+      "overflow": [],
+      "columns": {
+        "now": {
+          "left": 16,
+          "width": 326,
+          "height": 64
+        },
+        "center": {
+          "left": 358,
+          "width": 307,
+          "height": 80
+        },
+        "side": {
+          "left": 682,
+          "width": 326,
+          "height": 40
+        },
+        "speaker": {
+          "left": 828,
+          "width": 180,
+          "height": 40
+        },
+        "volume": {
+          "left": 732,
+          "width": 92,
+          "height": 40
+        }
+      }
+    }
+  },
+  "1366": {
+    "plain": {
+      "barWidth": 1366,
+      "barHeight": 88,
+      "times": true,
+      "shuffle": true,
+      "repeat": true,
+      "volumeSlider": true,
+      "volumeIcon": false,
+      "speakerNameCut": false,
+      "titleCut": false,
+      "overflow": [],
+      "columns": {
+        "now": {
+          "left": 16,
+          "width": 446,
+          "height": 64
+        },
+        "center": {
+          "left": 478,
+          "width": 410,
+          "height": 80
+        },
+        "side": {
+          "left": 904,
+          "width": 446,
+          "height": 40
+        },
+        "speaker": {
+          "left": 1170,
+          "width": 180,
+          "height": 40
+        },
+        "volume": {
+          "left": 1043,
+          "width": 123,
+          "height": 40
+        }
+      }
+    }
+  },
+  "1920": {
+    "plain": {
+      "barWidth": 1920,
+      "barHeight": 88,
+      "times": true,
+      "shuffle": true,
+      "repeat": true,
+      "volumeSlider": true,
+      "volumeIcon": false,
+      "speakerNameCut": false,
+      "titleCut": false,
+      "overflow": [],
+      "columns": {
+        "now": {
+          "left": 16,
+          "width": 640,
+          "height": 64
+        },
+        "center": {
+          "left": 672,
+          "width": 576,
+          "height": 80
+        },
+        "side": {
+          "left": 1264,
+          "width": 640,
+          "height": 40
+        },
+        "speaker": {
+          "left": 1724,
+          "width": 180,
+          "height": 40
+        },
+        "volume": {
+          "left": 1560,
+          "width": 160,
+          "height": 40
+        }
+      }
+    }
+  }
+}

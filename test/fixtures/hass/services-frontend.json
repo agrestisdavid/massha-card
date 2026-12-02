@@ -1,0 +1,397 @@
+{
+  "_source": "Abridged Music Assistant service descriptions for basic, pageable and selectable queues (HA core #191243 and #193471).",
+  "2026.11": {
+    "music_assistant": {
+      "search": {
+        "name": "Search Music Assistant",
+        "description": "Performs a global search on the Music Assistant library and all providers.",
+        "fields": {
+          "config_entry_id": {
+            "required": true,
+            "selector": {
+              "config_entry": {
+                "integration": "music_assistant"
+              }
+            }
+          },
+          "name": {
+            "selector": {
+              "text": {}
+            },
+            "required": true
+          },
+          "search_options": {
+            "collapsed": true,
+            "fields": {
+              "limit": {
+                "selector": {
+                  "number": {
+                    "min": 1,
+                    "max": 100,
+                    "step": 1,
+                    "mode": "box"
+                  }
+                }
+              },
+              "library_only": {
+                "selector": {
+                  "boolean": {}
+                }
+              }
+            }
+          }
+        },
+        "response": {
+          "optional": false
+        }
+      },
+      "get_queue": {
+        "name": "Get playerQueue details (advanced)",
+        "description": "Retrieves the details of the currently active queue of a Music Assistant player.",
+        "fields": {},
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "media_player"
+              ],
+              "integration": "music_assistant",
+              "device_class": [
+                "speaker"
+              ],
+              "supported_features": [
+                512
+              ]
+            }
+          ]
+        },
+        "response": {
+          "optional": false
+        }
+      },
+      "play_media": {
+        "name": "Play media",
+        "description": "Plays media on a Music Assistant player with more fine-grained control options.",
+        "fields": {
+          "media_id": {
+            "required": true,
+            "selector": {
+              "object": {}
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "media_player"
+              ],
+              "integration": "music_assistant",
+              "device_class": [
+                "speaker"
+              ],
+              "supported_features": [
+                512
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "2026.12": {
+    "music_assistant": {
+      "search": {
+        "name": "Search Music Assistant",
+        "description": "Performs a global search on the Music Assistant library and all providers.",
+        "fields": {
+          "config_entry_id": {
+            "required": true,
+            "selector": {
+              "config_entry": {
+                "integration": "music_assistant"
+              }
+            }
+          },
+          "name": {
+            "selector": {
+              "text": {}
+            },
+            "required": true
+          },
+          "search_options": {
+            "collapsed": true,
+            "fields": {
+              "limit": {
+                "selector": {
+                  "number": {
+                    "min": 1,
+                    "max": 100,
+                    "step": 1,
+                    "mode": "box"
+                  }
+                }
+              },
+              "library_only": {
+                "selector": {
+                  "boolean": {}
+                }
+              }
+            }
+          }
+        },
+        "response": {
+          "optional": false
+        }
+      },
+      "get_queue": {
+        "name": "Get playerQueue details (advanced)",
+        "description": "Retrieves the details and the items of the currently active queue of a Music Assistant player.",
+        "fields": {
+          "limit": {
+            "default": 0,
+            "example": 25,
+            "selector": {
+              "number": {
+                "min": 0,
+                "max": 500,
+                "step": 1,
+                "mode": "box"
+              }
+            }
+          },
+          "offset": {
+            "default": 0,
+            "example": 25,
+            "selector": {
+              "number": {
+                "min": 0,
+                "max": 1000000,
+                "step": 1,
+                "mode": "box"
+              }
+            }
+          },
+          "username": {
+            "selector": {
+              "text": {}
+            },
+            "example": "demo"
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "media_player"
+              ],
+              "integration": "music_assistant",
+              "device_class": [
+                "speaker"
+              ],
+              "supported_features": [
+                512
+              ]
+            }
+          ]
+        },
+        "response": {
+          "optional": false
+        }
+      },
+      "play_media": {
+        "name": "Play media",
+        "description": "Plays media on a Music Assistant player with more fine-grained control options.",
+        "fields": {
+          "media_id": {
+            "required": true,
+            "selector": {
+              "object": {}
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "media_player"
+              ],
+              "integration": "music_assistant",
+              "device_class": [
+                "speaker"
+              ],
+              "supported_features": [
+                512
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "2027.1": {
+    "music_assistant": {
+      "search": {
+        "name": "Search Music Assistant",
+        "description": "Performs a global search on the Music Assistant library and all providers.",
+        "fields": {
+          "config_entry_id": {
+            "required": true,
+            "selector": {
+              "config_entry": {
+                "integration": "music_assistant"
+              }
+            }
+          },
+          "name": {
+            "selector": {
+              "text": {}
+            },
+            "required": true
+          },
+          "search_options": {
+            "collapsed": true,
+            "fields": {
+              "limit": {
+                "selector": {
+                  "number": {
+                    "min": 1,
+                    "max": 100,
+                    "step": 1,
+                    "mode": "box"
+                  }
+                }
+              },
+              "library_only": {
+                "selector": {
+                  "boolean": {}
+                }
+              }
+            }
+          }
+        },
+        "response": {
+          "optional": false
+        }
+      },
+      "get_queue": {
+        "name": "Get playerQueue details (advanced)",
+        "description": "Retrieves the details and the items of the currently active queue of a Music Assistant player.",
+        "fields": {
+          "limit": {
+            "default": 0,
+            "example": 25,
+            "selector": {
+              "number": {
+                "min": 0,
+                "max": 500,
+                "step": 1,
+                "mode": "box"
+              }
+            }
+          },
+          "offset": {
+            "default": 0,
+            "example": 25,
+            "selector": {
+              "number": {
+                "min": 0,
+                "max": 1000000,
+                "step": 1,
+                "mode": "box"
+              }
+            }
+          },
+          "username": {
+            "selector": {
+              "text": {}
+            },
+            "example": "demo"
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "media_player"
+              ],
+              "integration": "music_assistant",
+              "device_class": [
+                "speaker"
+              ],
+              "supported_features": [
+                512
+              ]
+            }
+          ]
+        },
+        "response": {
+          "optional": false
+        }
+      },
+      "play_media": {
+        "name": "Play media",
+        "description": "Plays media on a Music Assistant player with more fine-grained control options.",
+        "fields": {
+          "media_id": {
+            "required": true,
+            "selector": {
+              "object": {}
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "media_player"
+              ],
+              "integration": "music_assistant",
+              "device_class": [
+                "speaker"
+              ],
+              "supported_features": [
+                512
+              ]
+            }
+          ]
+        }
+      },
+      "play_queue_item": {
+        "name": "Play queue item",
+        "description": "Plays an item of the currently active queue of a Music Assistant player.",
+        "fields": {
+          "queue_item_id": {
+            "selector": {
+              "text": {}
+            },
+            "required": true,
+            "example": "qi-0001"
+          },
+          "username": {
+            "selector": {
+              "text": {}
+            },
+            "example": "demo"
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "media_player"
+              ],
+              "integration": "music_assistant",
+              "device_class": [
+                "speaker"
+              ],
+              "supported_features": [
+                512
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

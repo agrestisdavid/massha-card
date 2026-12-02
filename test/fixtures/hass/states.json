@@ -1,0 +1,430 @@
+{
+  "media_player.living_room": {
+    "entity_id": "media_player.living_room",
+    "state": "playing",
+    "attributes": {
+      "group_members": [],
+      "volume_level": 0.35,
+      "is_volume_muted": false,
+      "media_content_type": "music",
+      "app_id": "music_assistant",
+      "source": "Living Room",
+      "shuffle": false,
+      "repeat": "all",
+      "mass_player_type": "player",
+      "active_queue": "demo_queue_living_room",
+      "device_class": "speaker",
+      "icon": "mdi:speaker",
+      "friendly_name": "Living Room",
+      "supported_features": 8320575,
+      "entity_picture_local": null,
+      "media_content_id": "apple_music://track/300001",
+      "media_duration": 214,
+      "media_position": 74,
+      "media_position_updated_at": "2026-11-30T12:00:00.000000+00:00",
+      "media_title": "Night Drive",
+      "media_artist": "Demo Artist",
+      "media_album_name": "Night Drive",
+      "media_album_artist": "Demo Artist",
+      "entity_picture": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "media_player.kitchen": {
+    "entity_id": "media_player.kitchen",
+    "state": "idle",
+    "attributes": {
+      "group_members": [],
+      "volume_level": 0.2,
+      "is_volume_muted": false,
+      "media_content_type": "music",
+      "app_id": "music_assistant",
+      "source": "Kitchen",
+      "shuffle": false,
+      "repeat": "off",
+      "mass_player_type": "player",
+      "active_queue": "demo_queue_kitchen",
+      "device_class": "speaker",
+      "icon": "mdi:speaker",
+      "friendly_name": "Kitchen",
+      "supported_features": 8320575,
+      "entity_picture_local": null
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "media_player.office": {
+    "entity_id": "media_player.office",
+    "state": "paused",
+    "attributes": {
+      "group_members": [],
+      "volume_level": 0.15,
+      "is_volume_muted": true,
+      "media_content_type": "music",
+      "app_id": "music_assistant",
+      "source": "Office",
+      "shuffle": true,
+      "repeat": "off",
+      "mass_player_type": "player",
+      "active_queue": "demo_queue_office",
+      "device_class": "speaker",
+      "icon": "mdi:speaker",
+      "friendly_name": "Office",
+      "supported_features": 8320575,
+      "entity_picture_local": null,
+      "media_content_id": "apple_music://track/300003",
+      "media_duration": 201,
+      "media_position": 163,
+      "media_position_updated_at": "2026-11-30T12:00:00.000000+00:00",
+      "media_title": "Blue Hour",
+      "media_artist": "The Placeholders",
+      "media_album_name": "Blue Hours",
+      "entity_picture": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "media_player.studio": {
+    "entity_id": "media_player.studio",
+    "state": "idle",
+    "attributes": {
+      "group_members": [],
+      "volume_level": 0.4,
+      "is_volume_muted": false,
+      "media_content_type": "music",
+      "app_id": "music_assistant",
+      "source": "Studio",
+      "shuffle": false,
+      "repeat": "off",
+      "mass_player_type": "player",
+      "active_queue": "demo_queue_studio",
+      "device_class": "speaker",
+      "icon": "mdi:speaker",
+      "friendly_name": "Studio",
+      "supported_features": 8320575,
+      "entity_picture_local": null,
+      "media_content_id": "apple_music://track/300005",
+      "media_duration": 245,
+      "media_position": 95,
+      "media_position_updated_at": "2026-11-30T12:00:00.000000+00:00",
+      "media_title": "Quiet Morning",
+      "media_artist": "The Placeholders",
+      "media_album_name": "Blue Hours",
+      "entity_picture": "/api/media_player_proxy/media_player.studio?token=demo-access-token&cache=demo0005"
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "media_player.patio": {
+    "entity_id": "media_player.patio",
+    "state": "paused",
+    "attributes": {
+      "group_members": [],
+      "volume_level": 0.25,
+      "is_volume_muted": false,
+      "media_content_type": "music",
+      "app_id": "com.apple.tvairplayd",
+      "source": "AirPlay",
+      "shuffle": false,
+      "repeat": "off",
+      "mass_player_type": "player",
+      "active_queue": null,
+      "device_class": "speaker",
+      "icon": "mdi:speaker",
+      "friendly_name": "Patio",
+      "supported_features": 8320575,
+      "entity_picture_local": null,
+      "media_content_id": "airplay://demo-stream",
+      "media_duration": 1800,
+      "media_position": 600,
+      "media_position_updated_at": "2026-11-30T12:00:00.000000+00:00",
+      "media_title": "Sunday Talk",
+      "media_artist": "Demo Host"
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "media_player.bedroom": {
+    "entity_id": "media_player.bedroom",
+    "state": "unavailable",
+    "attributes": {
+      "restored": true,
+      "device_class": "speaker",
+      "icon": "mdi:speaker",
+      "friendly_name": "Bedroom",
+      "supported_features": 8320575
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "media_player.everywhere": {
+    "entity_id": "media_player.everywhere",
+    "state": "idle",
+    "attributes": {
+      "group_members": [
+        "media_player.living_room",
+        "media_player.kitchen"
+      ],
+      "media_content_type": "music",
+      "app_id": "music_assistant",
+      "source": "Everywhere",
+      "shuffle": false,
+      "repeat": "off",
+      "mass_player_type": "group",
+      "active_queue": "demo_queue_everywhere",
+      "device_class": "speaker",
+      "icon": "mdi:speaker",
+      "friendly_name": "Everywhere",
+      "supported_features": 7796287,
+      "entity_picture_local": null
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "media_player.hall_display": {
+    "entity_id": "media_player.hall_display",
+    "state": "idle",
+    "attributes": {
+      "group_members": [],
+      "volume_level": 0.3,
+      "is_volume_muted": false,
+      "media_content_type": "music",
+      "app_id": "music_assistant",
+      "source": "Hall Display",
+      "shuffle": false,
+      "repeat": "off",
+      "mass_player_type": "player",
+      "active_queue": "demo_queue_hall_display",
+      "device_class": "tv",
+      "icon": "mdi:speaker",
+      "friendly_name": "Hall Display",
+      "supported_features": 8320575,
+      "entity_picture_local": null
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "media_player.garage": {
+    "entity_id": "media_player.garage",
+    "state": "idle",
+    "attributes": {
+      "group_members": [],
+      "volume_level": 0.3,
+      "is_volume_muted": false,
+      "media_content_type": "music",
+      "app_id": "music_assistant",
+      "source": "Garage",
+      "shuffle": false,
+      "repeat": "off",
+      "mass_player_type": "player",
+      "active_queue": "demo_queue_garage",
+      "device_class": "speaker",
+      "icon": "mdi:speaker",
+      "friendly_name": "Garage",
+      "supported_features": 8320575,
+      "entity_picture_local": null
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "media_player.tv": {
+    "entity_id": "media_player.tv",
+    "state": "off",
+    "attributes": {
+      "device_class": "tv",
+      "friendly_name": "TV",
+      "supported_features": 21437
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "media_player.downstairs": {
+    "entity_id": "media_player.downstairs",
+    "state": "idle",
+    "attributes": {
+      "entity_id": [
+        "media_player.living_room",
+        "media_player.kitchen"
+      ],
+      "friendly_name": "Downstairs",
+      "supported_features": 3208767
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "button.living_room_favorite_current_song": {
+    "entity_id": "button.living_room_favorite_current_song",
+    "state": "unknown",
+    "attributes": {
+      "friendly_name": "Living Room Favorite current song"
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "button.kitchen_favorite_current_song": {
+    "entity_id": "button.kitchen_favorite_current_song",
+    "state": "2026-11-29T18:00:00.000000+00:00",
+    "attributes": {
+      "friendly_name": "Kitchen Favorite current song"
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "button.office_favorite_current_song": {
+    "entity_id": "button.office_favorite_current_song",
+    "state": "unknown",
+    "attributes": {
+      "friendly_name": "Office Favorite current song"
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "button.bedroom_favorite_current_song": {
+    "entity_id": "button.bedroom_favorite_current_song",
+    "state": "unavailable",
+    "attributes": {
+      "friendly_name": "Bedroom Favorite current song",
+      "restored": true
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "button.studio_favorite_current_song": {
+    "entity_id": "button.studio_favorite_current_song",
+    "state": "unknown",
+    "attributes": {
+      "friendly_name": "Studio Favorite current song"
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "button.patio_favorite_current_song": {
+    "entity_id": "button.patio_favorite_current_song",
+    "state": "unknown",
+    "attributes": {
+      "friendly_name": "Patio Favorite current song"
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  "sensor.outdoor_temperature": {
+    "entity_id": "sensor.outdoor_temperature",
+    "state": "7.5",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Outdoor temperature"
+    },
+    "last_changed": "2026-11-30T12:00:00.000000+00:00",
+    "last_reported": "2026-11-30T12:00:00.000000+00:00",
+    "last_updated": "2026-11-30T12:00:00.000000+00:00",
+    "context": {
+      "id": "01JDEMOCONTEXT000000000000",
+      "parent_id": null,
+      "user_id": null
+    }
+  }
+}

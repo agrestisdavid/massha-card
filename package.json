@@ -1,0 +1,59 @@
+{
+  "name": "massha-card",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browse your Music Assistant library, manage speakers and control playback from a theme-aware Home Assistant dashboard card.",
+  "author": "agrestisdavid",
+  "keywords": [
+    "home-assistant",
+    "music-assistant",
+    "lovelace",
+    "custom-card",
+    "hacs"
+  ],
+  "homepage": "https://github.com/agrestisdavid/massha-card#readme",
+  "bugs": {
+    "url": "https://github.com/agrestisdavid/massha-card/issues"
+  },
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agrestisdavid/massha-card.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test --disable-warning=ExperimentalWarning \"test/**/*.test.ts\" \"test/**/*.test.mjs\"",
+    "check:colors": "node tools/check-colors.mjs",
+    "check:private": "node tools/check-private.mjs",
+    "preview": "npm run build && node dev/server.mjs",
+    "screenshot": "node tools/screenshot.mjs",
+    "screenshots:readme": "node tools/screenshots-readme.mjs",
+    "check:browser": "node tools/check-browser.mjs",
+    "live": "npm run build && node tools/live-preview/server.mjs",
+    "live:shots": "npm run build && node tools/live-preview/shots.mjs",
+    "deploy": "npm run build && node tools/deploy.mjs",
+    "deploy:dry": "npm run build && node tools/deploy.mjs --dry-run",
+    "deploy:status": "node tools/deploy.mjs --status",
+    "deploy:rollback": "node tools/deploy.mjs --rollback"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@mdi/js": "^7.4.47",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@types/node": "^24.19.4",
+    "acorn": "^8.19.0",
+    "esbuild": "^0.28.2",
+    "rollup": "^4.69.1",
+    "rollup-plugin-esbuild": "^6.2.1",
+    "typescript": "^7.0.2"
+  }
+}

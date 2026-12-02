@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>massha-card live preview (read-only)</title>
+    <style>
+      /* Tool page only (not part of the card): fixed values are allowed here. */
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--lovelace-background, var(--primary-background-color));
+        color: var(--primary-text-color);
+        font-family: var(--ha-font-family-body, Roboto, system-ui, sans-serif);
+        font-size: 14px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--divider-color);
+        background: var(--card-background-color);
+      }
+      .controls label {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .controls select {
+        font: inherit;
+        max-width: 220px;
+      }
+      .badge {
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 12px;
+        background: #2e7d32;
+        color: #fff;
+      }
+      .badge.off {
+        background: #c62828;
+      }
+      main {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 16px;
+      }
+      .stage {
+        flex: 0 1 var(--stage-width, 760px);
+        min-width: 0;
+        max-width: 100%;
+      }
+      aside {
+        flex: 1 1 320px;
+        min-width: 280px;
+        max-height: 80vh;
+        overflow: auto;
+        border: 1px solid var(--divider-color);
+        border-radius: 12px;
+        background: var(--card-background-color);
+      }
+      aside h2 {
+        margin: 0;
+        padding: 10px 12px;
+        font-size: 14px;
+        border-bottom: 1px solid var(--divider-color);
+      }
+      aside ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 12px;
+      }
+      aside li {
+        padding: 6px 12px;
+        border-bottom: 1px solid var(--divider-color);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      aside li.blocked {
+        color: #c62828;
+      }
+      body.shot .controls,
+      body.shot aside {
+        display: none;
+      }
+      body.shot main {
+        display: block;
+        padding: 8px;
+      }
+      body.shot .stage {
+        width: var(--stage-width, 100%);
+        max-width: 100%;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controls">
+      <strong>massha-card</strong>
+      <span class="badge" id="status">LIVE · read-only</span>
+      <label>Theme <select id="theme"></select></label>
+      <label>Language <select id="lang"><option value="">HA</option><option value="de">Deutsch</option><option value="en">English</option></select></label>
+      <label>Tab <select id="tab"></select></label>
+      <label>Width <select id="width"><option value="">auto</option><option value="390">390</option><option value="560">560</option><option value="760">760</option><option value="1000">1000</option></select></label>
+    </div>
+    <main>
+      <div class="stage" id="stage"></div>
+      <aside>
+        <h2>Calls (read-only)</h2>
+        <ol id="log"></ol>
+      </aside>
+    </main>
+    <script type="module" src="./live.js"></script>
+  </body>
+</html>

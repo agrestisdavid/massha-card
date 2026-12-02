@@ -1,0 +1,15 @@
+# Synthetic literals used by network tests. Exact test path, TAB, exact value.
+# Deploy CLI distinguishes LAN, link-local, public, loopback and malformed credential URLs.
+test/deploy/args-files.test.mjs	10.1.2.3
+test/deploy/args-files.test.mjs	172.16.0.1
+test/deploy/args-files.test.mjs	172.31.255.1
+test/deploy/args-files.test.mjs	172.32.0.1
+test/deploy/args-files.test.mjs	192.168.0.250
+test/deploy/args-files.test.mjs	192.168.1.1
+test/deploy/args-files.test.mjs	169.254.1.1
+test/deploy/args-files.test.mjs	8.8.8.8
+test/deploy/args-files.test.mjs	pw@h.test
+# Preview tests check that device configuration URLs stay private and remote access is opt-in.
+test/live-preview/helpers.mjs	10.0.0.99
+test/live-preview/helpers.mjs	10.0.0.1
+test/live-preview/server.test.mjs	192.168.0.20

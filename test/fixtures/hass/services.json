@@ -1,0 +1,109 @@
+{
+  "_source": "Home Assistant service fields, selector constraints, target filters and response modes. Sections group fields for display; their values stay flat in service calls.",
+  "music_assistant.search": {
+    "fields": {
+      "config_entry_id": { "required": true, "type": "config_entry" },
+      "name": { "required": true, "type": "text" },
+      "media_type": { "type": "select", "multiple": true, "options": ["artist", "album", "audiobook", "playlist", "podcast", "track", "radio"] },
+      "artist": { "type": "text" },
+      "album": { "type": "text" },
+      "limit": { "section": "search_options", "type": "number", "min": 1, "max": 100 },
+      "library_only": { "section": "search_options", "type": "boolean" },
+      "username": { "type": "text" }
+    },
+    "target": null,
+    "response": "required"
+  },
+  "music_assistant.get_library": {
+    "fields": {
+      "config_entry_id": { "required": true, "type": "config_entry" },
+      "media_type": { "required": true, "type": "select", "options": ["artist", "album", "audiobook", "playlist", "podcast", "track", "radio"] },
+      "favorite": { "type": "boolean" },
+      "search": { "type": "text" },
+      "limit": { "section": "pagination", "type": "number", "min": 1, "max": 500 },
+      "offset": { "section": "pagination", "type": "number", "min": 0, "max": 1000000 },
+      "order_by": {
+        "type": "select",
+        "options": ["name", "name_desc", "sort_name", "sort_name_desc", "timestamp_added", "timestamp_added_desc", "last_played", "last_played_desc", "play_count", "play_count_desc", "year", "year_desc", "position", "position_desc", "artist_name", "artist_name_desc", "random", "random_play_count"]
+      },
+      "album_type": { "type": "select", "multiple": true, "options": ["album", "single", "compilation", "ep", "unknown"] },
+      "album_artists_only": { "type": "boolean" },
+      "username": { "type": "text" }
+    },
+    "target": null,
+    "response": "required"
+  },
+  "music_assistant.get_queue": {
+    "fields": {},
+    "target": { "domain": "media_player", "integration": "music_assistant", "supported_features": [512] },
+    "response": "required"
+  },
+  "music_assistant.play_media": {
+    "fields": {
+      "media_id": { "required": true, "type": "object" },
+      "media_type": { "type": "select", "options": ["artist", "album", "audiobook", "folder", "playlist", "podcast", "track", "radio"] },
+      "artist": { "type": "text" },
+      "album": { "type": "text" },
+      "enqueue": { "type": "select", "options": ["play", "replace", "next", "replace_next", "add"] },
+      "radio_mode": { "type": "boolean" },
+      "start_item": { "type": "text" },
+      "username": { "type": "text" }
+    },
+    "target": { "domain": "media_player", "integration": "music_assistant", "supported_features": [512] },
+    "response": "none"
+  },
+  "music_assistant.transfer_queue": {
+    "fields": {
+      "source_player": { "type": "entity" },
+      "auto_play": { "type": "boolean" }
+    },
+    "target": { "domain": "media_player", "integration": "music_assistant", "supported_features": [] },
+    "response": "none"
+  },
+  "media_player.media_play_pause": { "fields": {}, "target": { "domain": "media_player", "supported_features": [16385] }, "response": "none" },
+  "media_player.media_next_track": { "fields": {}, "target": { "domain": "media_player", "supported_features": [32] }, "response": "none" },
+  "media_player.media_previous_track": { "fields": {}, "target": { "domain": "media_player", "supported_features": [16] }, "response": "none" },
+  "media_player.media_seek": {
+    "fields": { "seek_position": { "required": true, "type": "number", "min": 0 } },
+    "target": { "domain": "media_player", "supported_features": [2] },
+    "response": "none"
+  },
+  "media_player.shuffle_set": {
+    "fields": { "shuffle": { "required": true, "type": "boolean" } },
+    "target": { "domain": "media_player", "supported_features": [32768] },
+    "response": "none"
+  },
+  "media_player.repeat_set": {
+    "fields": { "repeat": { "required": true, "type": "select", "options": ["off", "all", "one"] } },
+    "target": { "domain": "media_player", "supported_features": [262144] },
+    "response": "none"
+  },
+  "media_player.volume_set": {
+    "fields": { "volume_level": { "required": true, "type": "number", "min": 0, "max": 1, "step": 0.01 } },
+    "target": { "domain": "media_player", "supported_features": [4] },
+    "response": "none"
+  },
+  "media_player.volume_mute": {
+    "fields": { "is_volume_muted": { "required": true, "type": "boolean" } },
+    "target": { "domain": "media_player", "supported_features": [8] },
+    "response": "none"
+  },
+  "media_player.turn_on": { "fields": {}, "target": { "domain": "media_player", "supported_features": [128] }, "response": "none" },
+  "media_player.turn_off": { "fields": {}, "target": { "domain": "media_player", "supported_features": [256] }, "response": "none" },
+  "media_player.join": {
+    "fields": { "group_members": { "required": true, "type": "entity", "multiple": true } },
+    "target": { "domain": "media_player", "supported_features": [524288] },
+    "response": "none"
+  },
+  "media_player.unjoin": { "fields": {}, "target": { "domain": "media_player", "supported_features": [524288] }, "response": "none" },
+  "media_player.clear_playlist": { "fields": {}, "target": { "domain": "media_player", "supported_features": [8192] }, "response": "none" },
+  "media_player.browse_media": {
+    "fields": {
+      "media_content_type": { "type": "text" },
+      "media_content_id": { "type": "text" }
+    },
+    "target": { "domain": "media_player", "supported_features": [131072] },
+    "response": "required"
+  },
+  "button.press": { "fields": {}, "target": { "domain": "button" }, "response": "none" }
+}

@@ -1,0 +1,71 @@
+// English and German labels for discovery and shared shelf actions.
+
+import { createLocalize, type Translations } from "./index.ts";
+
+const en = {
+  title: "Discover",
+  refresh: "Refresh discover",
+  loading: "Loading suggestions",
+  "status.ready.one": "1 row",
+  "status.ready.other": "{count} rows",
+  "status.partial": "Some rows could not be loaded",
+  "row.recent": "Recently played",
+  "row.most_played": "Most played tracks",
+  "row.added": "New in your library",
+  "row.random_albums": "Random albums",
+  "row.random_artists": "Random artists",
+  "row.forgotten": "Not heard in a while",
+  "row.rarely": "Rarely played",
+  "row.favorite_playlists": "Favorite playlists",
+  "row.favorite_radio": "Favorite radio stations",
+  "empty.title": "Nothing to discover yet",
+  "empty.text": "Discover is built from your Music Assistant library. Add albums, artists or playlists to it, or play some music.",
+  "error.title": "Discover could not be loaded",
+  // Shelves (also used by the radio and audiobooks views).
+  "shelf.show_all": "Show all",
+  "shelf.show_all.label": "Show all: {row}",
+  "shelf.shuffle": "Shuffle",
+  "shelf.shuffle.label": "Shuffle: {row}",
+  "shelf.error": "Could not load.",
+  "shelf.retry": "Try again",
+  "shelf.retry.label": "Try again: {row}",
+  "shelf.more": "Load more",
+  "shelf.more.label": "Load more: {row}",
+  "shelf.more.loading": "Loading…",
+  "shelf.more.error": "Could not load more: {message}",
+};
+
+const de: Translations<typeof en>["de"] = {
+  title: "Entdecken",
+  refresh: "Entdecken aktualisieren",
+  loading: "Vorschläge werden geladen",
+  "status.ready.one": "1 Zeile",
+  "status.ready.other": "{count} Zeilen",
+  "status.partial": "Einige Zeilen konnten nicht geladen werden",
+  "row.recent": "Zuletzt gespielt",
+  "row.most_played": "Meistgespielte Titel",
+  "row.added": "Neu in der Mediathek",
+  "row.random_albums": "Zufällige Alben",
+  "row.random_artists": "Zufällige Künstler",
+  "row.forgotten": "Lange nicht gehört",
+  "row.rarely": "Selten gespielt",
+  "row.favorite_playlists": "Favoriten-Playlists",
+  "row.favorite_radio": "Favoriten-Radio",
+  "empty.title": "Noch nichts zu entdecken",
+  "empty.text": "Entdecken entsteht aus deiner Mediathek in Music Assistant. Füge dort Alben, Künstler oder Playlists hinzu oder hör etwas Musik.",
+  "error.title": "Entdecken konnte nicht geladen werden",
+  "shelf.show_all": "Alle anzeigen",
+  "shelf.show_all.label": "Alle anzeigen: {row}",
+  "shelf.shuffle": "Neu mischen",
+  "shelf.shuffle.label": "Neu mischen: {row}",
+  "shelf.error": "Laden fehlgeschlagen.",
+  "shelf.retry": "Erneut versuchen",
+  "shelf.retry.label": "Erneut versuchen: {row}",
+  "shelf.more": "Mehr laden",
+  "shelf.more.label": "Mehr laden: {row}",
+  "shelf.more.loading": "Lädt …",
+  "shelf.more.error": "Weitere Einträge konnten nicht geladen werden: {message}",
+};
+
+const strings: Translations<typeof en> = { en, de };
+export const t = createLocalize(strings);

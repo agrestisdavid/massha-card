@@ -1,0 +1,137 @@
+{
+  "media_player.living_room": {
+    "entity_id": "media_player.living_room",
+    "device_id": "dev_living",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device"
+  },
+  "media_player.kitchen": {
+    "entity_id": "media_player.kitchen",
+    "device_id": "dev_kitchen",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device"
+  },
+  "media_player.office": {
+    "entity_id": "media_player.office",
+    "device_id": "dev_office",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device"
+  },
+  "media_player.bedroom": {
+    "entity_id": "media_player.bedroom",
+    "device_id": "dev_bedroom",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device"
+  },
+  "media_player.everywhere": {
+    "entity_id": "media_player.everywhere",
+    "device_id": "dev_everywhere",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device"
+  },
+  "media_player.hall_display": {
+    "entity_id": "media_player.hall_display",
+    "device_id": "dev_hall",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device"
+  },
+  "media_player.garage": {
+    "entity_id": "media_player.garage",
+    "device_id": "dev_garage",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device",
+    "hidden": true
+  },
+  "media_player.tv": {
+    "entity_id": "media_player.tv",
+    "device_id": "dev_tv",
+    "labels": [],
+    "platform": "demo_tv"
+  },
+  "media_player.downstairs": {
+    "entity_id": "media_player.downstairs",
+    "labels": [],
+    "platform": "group"
+  },
+  "media_player.studio": {
+    "entity_id": "media_player.studio",
+    "device_id": "dev_studio",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device"
+  },
+  "media_player.patio": {
+    "entity_id": "media_player.patio",
+    "device_id": "dev_patio",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device"
+  },
+  "button.living_room_favorite_current_song": {
+    "entity_id": "button.living_room_favorite_current_song",
+    "device_id": "dev_living",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device",
+    "translation_key": "favorite_now_playing",
+    "name": "Favorite current song"
+  },
+  "button.kitchen_favorite_current_song": {
+    "entity_id": "button.kitchen_favorite_current_song",
+    "device_id": "dev_kitchen",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device",
+    "translation_key": "favorite_now_playing",
+    "name": "Favorite current song"
+  },
+  "button.office_favorite_current_song": {
+    "entity_id": "button.office_favorite_current_song",
+    "device_id": "dev_office",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device",
+    "translation_key": "favorite_now_playing",
+    "name": "Favorite current song"
+  },
+  "button.bedroom_favorite_current_song": {
+    "entity_id": "button.bedroom_favorite_current_song",
+    "device_id": "dev_bedroom",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device",
+    "translation_key": "favorite_now_playing",
+    "name": "Favorite current song"
+  },
+  "button.studio_favorite_current_song": {
+    "entity_id": "button.studio_favorite_current_song",
+    "device_id": "dev_studio",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device",
+    "translation_key": "favorite_now_playing",
+    "name": "Favorite current song"
+  },
+  "button.patio_favorite_current_song": {
+    "entity_id": "button.patio_favorite_current_song",
+    "device_id": "dev_patio",
+    "labels": [],
+    "platform": "music_assistant",
+    "np": "device",
+    "translation_key": "favorite_now_playing",
+    "name": "Favorite current song"
+  },
+  "sensor.outdoor_temperature": {
+    "entity_id": "sensor.outdoor_temperature",
+    "device_id": "dev_weather",
+    "labels": [],
+    "platform": "demo_weather"
+  }
+}

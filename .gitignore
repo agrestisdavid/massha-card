@@ -1,0 +1,26 @@
+node_modules/
+dist/
+/screenshots/
+.cache/
+coverage/
+*.log
+*.tgz
+*.tsbuildinfo
+
+# Local deploy target (private; see deploy.config.example.json)
+deploy.config.json
+
+# Owner-only notes (internal plan, publish checklist, private scan patterns); never committed
+private/
+
+# Local credentials and environment (never committed)
+.env
+.env.*
+.npmrc
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

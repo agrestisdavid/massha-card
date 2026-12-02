@@ -1,0 +1,5 @@
+{
+  "$comment": "Copy to deploy.config.json (git-ignored) and fill in your values. Flags and MASSHA_TARGET_DIR / MASSHA_HA_URL override them. Prefer an https:// URL: the admin token travels with every deploy.",
+  "targetDir": "//homeassistant.local/config/www/massha-card",
+  "haUrl": "https://homeassistant.example"
+}

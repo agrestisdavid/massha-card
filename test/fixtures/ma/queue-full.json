@@ -1,0 +1,3984 @@
+{
+  "media_player.living_room": {
+    "queue_id": "demo_queue_living",
+    "active": true,
+    "name": "Living Room",
+    "items": 64,
+    "shuffle_enabled": false,
+    "repeat_mode": "all",
+    "current_index": 3,
+    "elapsed_time": 74,
+    "current_item": {
+      "queue_item_id": "qi-0003",
+      "name": "Demo Artist - Night Drive",
+      "duration": 214,
+      "media_item": {
+        "media_type": "track",
+        "uri": "apple_music://track/300001",
+        "name": "Night Drive",
+        "version": "",
+        "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "favorite": false,
+        "explicit": null,
+        "artists": [
+          {
+            "media_type": "artist",
+            "uri": "apple_music://artist/100001",
+            "name": "Demo Artist",
+            "version": "",
+            "image": null,
+            "favorite": false,
+            "explicit": null,
+            "fanart_image": null
+          }
+        ],
+        "album": {
+          "media_type": "album",
+          "uri": "apple_music://album/200001",
+          "name": "Night Drive",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null
+            }
+          ],
+          "discart_image": null,
+          "explicit": null,
+          "favorite": false
+        }
+      },
+      "stream_title": null,
+      "stream_details": {
+        "provider": "apple_music",
+        "item_id": "300001",
+        "content_type": "aac",
+        "sample_rate": 44100,
+        "bit_depth": 16,
+        "bit_rate": 256
+      }
+    },
+    "next_item": {
+      "queue_item_id": "qi-0004",
+      "name": "Demo Artist, Nova Sample - City Lights",
+      "duration": 187,
+      "media_item": {
+        "media_type": "track",
+        "uri": "apple_music://track/300002",
+        "name": "City Lights",
+        "version": "",
+        "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "favorite": false,
+        "explicit": true,
+        "artists": [
+          {
+            "media_type": "artist",
+            "uri": "apple_music://artist/100001",
+            "name": "Demo Artist",
+            "version": "",
+            "image": null,
+            "favorite": false,
+            "explicit": null,
+            "fanart_image": null
+          },
+          {
+            "media_type": "artist",
+            "uri": "apple_music://artist/100004",
+            "name": "Nova Sample",
+            "version": "",
+            "image": null,
+            "favorite": false,
+            "explicit": null,
+            "fanart_image": null
+          }
+        ],
+        "album": {
+          "media_type": "album",
+          "uri": "apple_music://album/200001",
+          "name": "Night Drive",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null
+            }
+          ],
+          "discart_image": null,
+          "explicit": null,
+          "favorite": false
+        }
+      },
+      "stream_title": null,
+      "stream_details": {
+        "provider": "apple_music",
+        "item_id": "300002",
+        "content_type": "aac",
+        "sample_rate": 44100,
+        "bit_depth": 16,
+        "bit_rate": 256
+      }
+    },
+    "queue_items": [
+      {
+        "queue_item_id": "qi-0000",
+        "name": "Demo Artist - Silver Gardens",
+        "duration": 150,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310000",
+          "name": "Silver Gardens",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310000",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0001",
+        "name": "The Placeholders - Paper Waves",
+        "duration": 187,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310001",
+          "name": "Paper Waves",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310001",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0002",
+        "name": "Lorem Ipsum Trio - Velvet Rivers",
+        "duration": 224,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310002",
+          "name": "Velvet Rivers",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310002",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0003",
+        "name": "Demo Artist - Night Drive",
+        "duration": 214,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/300001",
+          "name": "Night Drive",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "300001",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0004",
+        "name": "Demo Artist, Nova Sample - City Lights",
+        "duration": 187,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/300002",
+          "name": "City Lights",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": true,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "300002",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0005",
+        "name": "Demo Artist - Hollow Static",
+        "duration": 185,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310005",
+          "name": "Hollow Static",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310005",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0006",
+        "name": "The Placeholders - Golden Letters",
+        "duration": 222,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310006",
+          "name": "Golden Letters",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310006",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0007",
+        "name": "Lorem Ipsum Trio - Distant Signals",
+        "duration": 259,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310007",
+          "name": "Distant Signals",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310007",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0008",
+        "name": "Nova Sample - Northern Shadows",
+        "duration": 296,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310008",
+          "name": "Northern Shadows",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310008",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0009",
+        "name": "Demo Artist, Nova Sample - Electric Lanterns",
+        "duration": 183,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310009",
+          "name": "Electric Lanterns",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310009",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0010",
+        "name": "Demo Artist - Winter Harbor",
+        "duration": 220,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310010",
+          "name": "Winter Harbor",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310010",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0011",
+        "name": "The Placeholders - Open Engines",
+        "duration": 257,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310011",
+          "name": "Open Engines",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310011",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0012",
+        "name": "Lorem Ipsum Trio - Silver Gardens",
+        "duration": 294,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310012",
+          "name": "Silver Gardens",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310012",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0013",
+        "name": "Nova Sample - Paper Waves",
+        "duration": 181,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310013",
+          "name": "Paper Waves",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310013",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0014",
+        "name": "Demo Artist, Nova Sample - Velvet Rivers",
+        "duration": 218,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310014",
+          "name": "Velvet Rivers",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310014",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0015",
+        "name": "Demo Artist - Echo Mornings",
+        "duration": 255,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310015",
+          "name": "Echo Mornings",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310015",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0016",
+        "name": "The Placeholders - Amber Skies",
+        "duration": 292,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310016",
+          "name": "Amber Skies",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310016",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0017",
+        "name": "Lorem Ipsum Trio - Hollow Static",
+        "duration": 179,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310017",
+          "name": "Hollow Static",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310017",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0018",
+        "name": "Nova Sample - Golden Letters",
+        "duration": 216,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310018",
+          "name": "Golden Letters",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310018",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0019",
+        "name": "Demo Artist, Nova Sample - Distant Signals",
+        "duration": 253,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310019",
+          "name": "Distant Signals",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310019",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0020",
+        "name": "Demo Artist - Northern Shadows",
+        "duration": 290,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310020",
+          "name": "Northern Shadows",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310020",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0021",
+        "name": "The Placeholders - Electric Lanterns",
+        "duration": 177,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310021",
+          "name": "Electric Lanterns",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310021",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0022",
+        "name": "Lorem Ipsum Trio - Winter Harbor",
+        "duration": 214,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310022",
+          "name": "Winter Harbor",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310022",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0023",
+        "name": "Nova Sample - Open Engines",
+        "duration": 251,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310023",
+          "name": "Open Engines",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310023",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0024",
+        "name": "Demo Artist, Nova Sample - Silver Gardens",
+        "duration": 288,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310024",
+          "name": "Silver Gardens",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310024",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0025",
+        "name": "Demo Artist - Paper Waves",
+        "duration": 175,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310025",
+          "name": "Paper Waves",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310025",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0026",
+        "name": "The Placeholders - Velvet Rivers",
+        "duration": 212,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310026",
+          "name": "Velvet Rivers",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310026",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0027",
+        "name": "Lorem Ipsum Trio - Echo Mornings",
+        "duration": 249,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310027",
+          "name": "Echo Mornings",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310027",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0028",
+        "name": "Nova Sample - Amber Skies",
+        "duration": 286,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310028",
+          "name": "Amber Skies",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310028",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0029",
+        "name": "Demo Artist, Nova Sample - Hollow Static",
+        "duration": 173,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310029",
+          "name": "Hollow Static",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310029",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0030",
+        "name": "Demo Artist - Golden Letters",
+        "duration": 210,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310030",
+          "name": "Golden Letters",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310030",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0031",
+        "name": "The Placeholders - Distant Signals",
+        "duration": 247,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310031",
+          "name": "Distant Signals",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310031",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0032",
+        "name": "Lorem Ipsum Trio - Northern Shadows",
+        "duration": 284,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310032",
+          "name": "Northern Shadows",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310032",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0033",
+        "name": "Nova Sample - Electric Lanterns",
+        "duration": 171,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310033",
+          "name": "Electric Lanterns",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310033",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0034",
+        "name": "Demo Artist, Nova Sample - Winter Harbor",
+        "duration": 208,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310034",
+          "name": "Winter Harbor",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310034",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0035",
+        "name": "Demo Artist - Open Engines",
+        "duration": 245,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310035",
+          "name": "Open Engines",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310035",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0036",
+        "name": "The Placeholders - Silver Gardens",
+        "duration": 282,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310036",
+          "name": "Silver Gardens",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310036",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0037",
+        "name": "Lorem Ipsum Trio - Paper Waves",
+        "duration": 169,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310037",
+          "name": "Paper Waves",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310037",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0038",
+        "name": "Nova Sample - Velvet Rivers",
+        "duration": 206,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310038",
+          "name": "Velvet Rivers",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310038",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0039",
+        "name": "Demo Artist, Nova Sample - Echo Mornings",
+        "duration": 243,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310039",
+          "name": "Echo Mornings",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310039",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0040",
+        "name": "Demo FM",
+        "duration": null,
+        "media_item": {
+          "media_type": "radio",
+          "uri": "radio_demo://radio/demo-fm",
+          "name": "Demo FM",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(0%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(0%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(0%2030%25%2012%25)%22%3EFM%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null
+        },
+        "stream_title": null,
+        "stream_details": null
+      },
+      {
+        "queue_item_id": "qi-0041",
+        "name": "Unknown Artist - Lost Signal",
+        "duration": 199,
+        "media_item": null,
+        "stream_title": null,
+        "stream_details": null
+      },
+      {
+        "queue_item_id": "qi-0042",
+        "name": "Lorem Ipsum Trio - Golden Letters",
+        "duration": 204,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310042",
+          "name": "Golden Letters",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310042",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0043",
+        "name": "Nova Sample - Distant Signals",
+        "duration": 241,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310043",
+          "name": "Distant Signals",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310043",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0044",
+        "name": "Demo Artist, Nova Sample - Northern Shadows",
+        "duration": 278,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310044",
+          "name": "Northern Shadows",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310044",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0045",
+        "name": "Demo Artist - Electric Lanterns",
+        "duration": 165,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310045",
+          "name": "Electric Lanterns",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310045",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0046",
+        "name": "The Placeholders - Winter Harbor",
+        "duration": 202,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310046",
+          "name": "Winter Harbor",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310046",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0047",
+        "name": "Lorem Ipsum Trio - Open Engines",
+        "duration": 239,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310047",
+          "name": "Open Engines",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310047",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0048",
+        "name": "Nova Sample - Silver Gardens",
+        "duration": 276,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310048",
+          "name": "Silver Gardens",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310048",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0049",
+        "name": "Demo Artist, Nova Sample - Paper Waves",
+        "duration": 163,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310049",
+          "name": "Paper Waves",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310049",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0050",
+        "name": "Demo Artist - Velvet Rivers",
+        "duration": 200,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310050",
+          "name": "Velvet Rivers",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310050",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0051",
+        "name": "The Placeholders - Echo Mornings",
+        "duration": 237,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310051",
+          "name": "Echo Mornings",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310051",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0052",
+        "name": "Lorem Ipsum Trio - Amber Skies",
+        "duration": 274,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310052",
+          "name": "Amber Skies",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310052",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0053",
+        "name": "Nova Sample - Hollow Static",
+        "duration": 161,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310053",
+          "name": "Hollow Static",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310053",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0054",
+        "name": "Demo Artist, Nova Sample - Golden Letters",
+        "duration": 198,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310054",
+          "name": "Golden Letters",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310054",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0055",
+        "name": "Demo Artist - Distant Signals",
+        "duration": 235,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310055",
+          "name": "Distant Signals",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310055",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0056",
+        "name": "The Placeholders - Northern Shadows",
+        "duration": 272,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310056",
+          "name": "Northern Shadows",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310056",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0057",
+        "name": "Lorem Ipsum Trio - Electric Lanterns",
+        "duration": 159,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310057",
+          "name": "Electric Lanterns",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310057",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0058",
+        "name": "Nova Sample - Winter Harbor",
+        "duration": 196,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310058",
+          "name": "Winter Harbor",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310058",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0059",
+        "name": "Demo Artist, Nova Sample - Open Engines",
+        "duration": 233,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310059",
+          "name": "Open Engines",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310059",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0060",
+        "name": "Demo Artist - Silver Gardens",
+        "duration": 270,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310060",
+          "name": "Silver Gardens",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310060",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0061",
+        "name": "The Placeholders - Paper Waves",
+        "duration": 157,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310061",
+          "name": "Paper Waves",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310061",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0062",
+        "name": "Lorem Ipsum Trio - Velvet Rivers",
+        "duration": 194,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310062",
+          "name": "Velvet Rivers",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310062",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0063",
+        "name": "Nova Sample - Echo Mornings",
+        "duration": 231,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/310063",
+          "name": "Echo Mornings",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "310063",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      }
+    ]
+  },
+  "media_player.kitchen": {
+    "queue_id": "demo_queue_kitchen",
+    "active": true,
+    "name": "Kitchen",
+    "items": 0,
+    "shuffle_enabled": false,
+    "repeat_mode": "off",
+    "current_index": null,
+    "elapsed_time": 0,
+    "current_item": null,
+    "next_item": null,
+    "queue_items": []
+  },
+  "media_player.studio": {
+    "queue_id": "demo_queue_studio",
+    "active": true,
+    "name": "Studio",
+    "items": 5,
+    "shuffle_enabled": false,
+    "repeat_mode": "off",
+    "current_index": 4,
+    "elapsed_time": 95,
+    "current_item": {
+      "queue_item_id": "qi-0105",
+      "name": "The Placeholders - Quiet Morning",
+      "duration": 245,
+      "media_item": {
+        "media_type": "track",
+        "uri": "apple_music://track/300005",
+        "name": "Quiet Morning",
+        "version": "",
+        "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "favorite": false,
+        "explicit": null,
+        "artists": [
+          {
+            "media_type": "artist",
+            "uri": "apple_music://artist/100002",
+            "name": "The Placeholders",
+            "version": "",
+            "image": null,
+            "favorite": false,
+            "explicit": null,
+            "fanart_image": null
+          }
+        ],
+        "album": {
+          "media_type": "album",
+          "uri": "apple_music://album/200002",
+          "name": "Blue Hours",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null
+            }
+          ],
+          "discart_image": null,
+          "explicit": null,
+          "favorite": true
+        }
+      },
+      "stream_title": null,
+      "stream_details": {
+        "provider": "apple_music",
+        "item_id": "300005",
+        "content_type": "aac",
+        "sample_rate": 44100,
+        "bit_depth": 16,
+        "bit_rate": 256
+      }
+    },
+    "next_item": null,
+    "queue_items": [
+      {
+        "queue_item_id": "qi-0101",
+        "name": "The Placeholders - Blue Hour",
+        "duration": 180,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/300003",
+          "name": "Blue Hour",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": true,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "300003",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0102",
+        "name": "Lorem Ipsum Trio - Paper Planes",
+        "duration": 193,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/300004",
+          "name": "Paper Planes",
+          "version": "Live",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100003",
+              "name": "Lorem Ipsum Trio",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200003",
+            "name": "Field Notes",
+            "version": "Deluxe Edition",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(30%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(30%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(30%2030%25%2012%25)%22%3EFN%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100003",
+                "name": "Lorem Ipsum Trio",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "300004",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0103",
+        "name": "Demo Artist, Nova Sample - City Lights",
+        "duration": 206,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/300002",
+          "name": "City Lights",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": true,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            },
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100004",
+              "name": "Nova Sample",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "300002",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0104",
+        "name": "Demo Artist - Night Drive",
+        "duration": 219,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/300001",
+          "name": "Night Drive",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100001",
+              "name": "Demo Artist",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200001",
+            "name": "Night Drive",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(210%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(210%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(210%2030%25%2012%25)%22%3END%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100001",
+                "name": "Demo Artist",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": false
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "300001",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      },
+      {
+        "queue_item_id": "qi-0105",
+        "name": "The Placeholders - Quiet Morning",
+        "duration": 245,
+        "media_item": {
+          "media_type": "track",
+          "uri": "apple_music://track/300005",
+          "name": "Quiet Morning",
+          "version": "",
+          "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "favorite": false,
+          "explicit": null,
+          "artists": [
+            {
+              "media_type": "artist",
+              "uri": "apple_music://artist/100002",
+              "name": "The Placeholders",
+              "version": "",
+              "image": null,
+              "favorite": false,
+              "explicit": null,
+              "fanart_image": null
+            }
+          ],
+          "album": {
+            "media_type": "album",
+            "uri": "apple_music://album/200002",
+            "name": "Blue Hours",
+            "version": "",
+            "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22hsl(250%2055%25%2045%25)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2228%22%20fill%3D%22hsl(250%2060%25%2070%25)%22%20opacity%3D%220.55%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2258%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22hsl(250%2030%25%2012%25)%22%3EBH%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "artists": [
+              {
+                "media_type": "artist",
+                "uri": "apple_music://artist/100002",
+                "name": "The Placeholders",
+                "version": "",
+                "image": null
+              }
+            ],
+            "discart_image": null,
+            "explicit": null,
+            "favorite": true
+          }
+        },
+        "stream_title": null,
+        "stream_details": {
+          "provider": "apple_music",
+          "item_id": "300005",
+          "content_type": "aac",
+          "sample_rate": 44100,
+          "bit_depth": 16,
+          "bit_rate": 256
+        }
+      }
+    ]
+  }
+}

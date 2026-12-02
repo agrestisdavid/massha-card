@@ -1,0 +1,47 @@
+[
+  {
+    "media_type": "radio",
+    "uri": "demo_radio://radio/500",
+    "name": "Demo Radio Eins",
+    "version": "",
+    "image": null,
+    "favorite": false,
+    "explicit": null
+  },
+  {
+    "media_type": "radio",
+    "uri": "demo_radio://radio/501",
+    "name": "Demo Radio Zwei",
+    "version": "",
+    "image": null,
+    "favorite": false,
+    "explicit": null
+  },
+  {
+    "media_type": "radio",
+    "uri": "demo_radio://radio/502",
+    "name": "Placeholder Jazz",
+    "version": "",
+    "image": null,
+    "favorite": false,
+    "explicit": null
+  },
+  {
+    "media_type": "radio",
+    "uri": "demo_radio://radio/503",
+    "name": "Beta Talk Radio",
+    "version": "",
+    "image": null,
+    "favorite": false,
+    "explicit": null
+  },
+  {
+    "media_type": "radio",
+    "uri": "demo_radio://radio/504",
+    "name": "Sample Radio Wien",
+    "version": "",
+    "image": "http://192.0.2.10:8095/imageproxy?path=demo",
+    "favorite": false,
+    "explicit": null
+  }
+]

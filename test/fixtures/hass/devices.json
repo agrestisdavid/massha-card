@@ -1,0 +1,135 @@
+{
+  "dev_living": {
+    "id": "dev_living",
+    "name": "Living Room",
+    "name_by_user": null,
+    "config_entries": [
+      "01JDEMOENTRY0000000000000A"
+    ],
+    "primary_config_entry": "01JDEMOENTRY0000000000000A",
+    "area_id": null,
+    "manufacturer": "Demo",
+    "model": "Demo Speaker"
+  },
+  "dev_kitchen": {
+    "id": "dev_kitchen",
+    "name": "Kitchen",
+    "name_by_user": null,
+    "config_entries": [
+      "01JDEMOCAST00000000000000B",
+      "01JDEMOENTRY0000000000000A"
+    ],
+    "primary_config_entry": "01JDEMOCAST00000000000000B",
+    "area_id": null,
+    "manufacturer": "Demo",
+    "model": "Demo Speaker"
+  },
+  "dev_office": {
+    "id": "dev_office",
+    "name": "Office",
+    "name_by_user": null,
+    "config_entries": [
+      "01JDEMOENTRY0000000000000A"
+    ],
+    "primary_config_entry": "01JDEMOENTRY0000000000000A",
+    "area_id": null,
+    "manufacturer": "Demo",
+    "model": "Demo Speaker"
+  },
+  "dev_bedroom": {
+    "id": "dev_bedroom",
+    "name": "Bedroom",
+    "name_by_user": null,
+    "config_entries": [
+      "01JDEMOENTRY0000000000000A"
+    ],
+    "primary_config_entry": "01JDEMOENTRY0000000000000A",
+    "area_id": null,
+    "manufacturer": "Demo",
+    "model": "Demo Speaker"
+  },
+  "dev_everywhere": {
+    "id": "dev_everywhere",
+    "name": "Everywhere",
+    "name_by_user": null,
+    "config_entries": [
+      "01JDEMOENTRY0000000000000A"
+    ],
+    "primary_config_entry": "01JDEMOENTRY0000000000000A",
+    "area_id": null,
+    "manufacturer": "Demo",
+    "model": "Demo Speaker"
+  },
+  "dev_hall": {
+    "id": "dev_hall",
+    "name": "Hall Display",
+    "name_by_user": null,
+    "config_entries": [
+      "01JDEMOENTRY0000000000000A"
+    ],
+    "primary_config_entry": "01JDEMOENTRY0000000000000A",
+    "area_id": null,
+    "manufacturer": "Demo",
+    "model": "Demo Speaker"
+  },
+  "dev_garage": {
+    "id": "dev_garage",
+    "name": "Garage",
+    "name_by_user": null,
+    "config_entries": [
+      "01JDEMOENTRY0000000000000A"
+    ],
+    "primary_config_entry": "01JDEMOENTRY0000000000000A",
+    "area_id": null,
+    "manufacturer": "Demo",
+    "model": "Demo Speaker"
+  },
+  "dev_studio": {
+    "id": "dev_studio",
+    "name": "Studio",
+    "name_by_user": null,
+    "config_entries": [
+      "01JDEMOENTRY0000000000000A"
+    ],
+    "primary_config_entry": "01JDEMOENTRY0000000000000A",
+    "area_id": null,
+    "manufacturer": "Demo",
+    "model": "Demo Speaker"
+  },
+  "dev_patio": {
+    "id": "dev_patio",
+    "name": "Patio",
+    "name_by_user": null,
+    "config_entries": [
+      "01JDEMOENTRY0000000000000A"
+    ],
+    "primary_config_entry": "01JDEMOENTRY0000000000000A",
+    "area_id": null,
+    "manufacturer": "Demo",
+    "model": "Demo Speaker"
+  },
+  "dev_tv": {
+    "id": "dev_tv",
+    "name": "TV",
+    "name_by_user": null,
+    "config_entries": [
+      "01JDEMOTV0000000000000000C"
+    ],
+    "primary_config_entry": "01JDEMOTV0000000000000000C",
+    "area_id": null,
+    "manufacturer": "Demo",
+    "model": "Demo Speaker"
+  },
+  "dev_weather": {
+    "id": "dev_weather",
+    "name": "Weather",
+    "name_by_user": null,
+    "config_entries": [
+      "01JDEMOWEATHER00000000000D"
+    ],
+    "primary_config_entry": "01JDEMOWEATHER00000000000D",
+    "area_id": null,
+    "manufacturer": "Demo",
+    "model": "Demo Speaker"
+  }
+}
