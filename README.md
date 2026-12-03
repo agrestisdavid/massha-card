@@ -39,6 +39,10 @@ No configuration switch is needed. The card detects the actions Home Assistant o
 
 ### Marketplace / HACS custom repository
 
+<!-- ha-marketplace:exclude-start -->
+[![Open massha-card in your Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=agrestisdavid&repository=massha-card&category=plugin)
+<!-- ha-marketplace:exclude-end -->
+
 1. In Home Assistant 2026.11 or newer, open **Settings → Marketplace → Add from link**. Connect GitHub if prompted. In the classic HACS interface, the equivalent is **HACS → ⋮ → Custom repositories**.
 2. Enter `https://github.com/agrestisdavid/massha-card`, choose **Dashboard** if asked for the type, and select **Add**.
 3. Open **massha-card** and install/download the release. Reload the frontend when prompted. On dashboards with UI-managed resources, the installer registers the module for you.
