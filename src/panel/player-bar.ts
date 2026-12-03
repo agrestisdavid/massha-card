@@ -25,12 +25,6 @@ const TAG = "massha-player-bar";
 
 type PlayerBarVariant = "bar" | "mini";
 
-/**
- * A click on one of these is theirs; any other click on the bar opens the full-card player.
- * The volume pop-over is a dialog of its own.
- */
-const INTERACTIVE = "button, a, input, select, textarea, massha-slider, [role=slider], [role=dialog]";
-
 export class MasshaPlayerBar extends MasshaTransport {
   static override properties = {
     ...MasshaTransport.properties,
@@ -89,16 +83,6 @@ export class MasshaPlayerBar extends MasshaTransport {
   openFullscreen(): void {
     const origin = this.renderRoot.querySelector<HTMLElement>("button.open") ?? this;
     fire<ToggleEventDetail>(origin, FULLSCREEN_EVENT, { open: true });
-  }
-
-  /** A click on the bar outside its buttons and sliders opens the full-card player. */
-  private onSurfaceClick(ev: MouseEvent): void {
-    if (ev.defaultPrevented) return;
-    for (const node of ev.composedPath()) {
-      if (node === ev.currentTarget) break;
-      if (node instanceof Element && node.matches(INTERACTIVE)) return;
-    }
-    this.openFullscreen();
   }
 
   private setVolumeOpen(open: boolean): void {
@@ -269,7 +253,7 @@ export class MasshaPlayerBar extends MasshaTransport {
 
   private renderBar(stateObj: HassEntity | undefined, view: PlayerView) {
     const hass = this.hass;
-    return html`<div class="bar" role="region" aria-label=${t(hass, "label")} @click=${this.onSurfaceClick}>
+    return html`<div class="bar" role="region" aria-label=${t(hass, "label")}>
       <div class="now">${this.renderOpen(stateObj, view)} ${view === "media" ? this.renderFavorite(stateObj!) : nothing}</div>
       ${this.renderCenter(stateObj, view)}
       <div class="side">
@@ -287,7 +271,7 @@ export class MasshaPlayerBar extends MasshaTransport {
   }
 
   private renderMini(stateObj: HassEntity | undefined, view: PlayerView) {
-    return html`<div class="mini" role="region" aria-label=${t(this.hass, "label")} @click=${this.onSurfaceClick}>
+    return html`<div class="mini" role="region" aria-label=${t(this.hass, "label")}>
       ${this.renderLine(stateObj, view)} ${this.renderOpen(stateObj, view)}
       ${view === "media" ? this.renderControls(stateObj!, { mini: true }) : this.renderTurnOn(stateObj, view, true)}
       ${this.renderSpeaker(stateObj, { name: false, chevron: false })}

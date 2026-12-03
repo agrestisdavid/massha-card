@@ -11,7 +11,7 @@ The card uses your existing **Home Assistant connection**: no Music Assistant to
 ## What you can do
 
 - **Find something to play.** Search across providers, browse albums and playlists, revisit favorites, or use Discover for recently played, newly added and less-heard music. Radio and Audiobooks appear only when stations or books are found in your library or from a provider.
-- **See what's next.** Tap the player bar to open the full-card player. On larger cards the queue sits alongside the artwork, and a queue button can hide it to center the artwork; on a phone you can switch between the two.
+- **See what's next.** Tap the artwork or track information in the player bar to open the full-card player. On larger cards, the menu button switches the navigation to an icon rail, and the queue button collapses the queue independently. In the full-card player, use the button beside the queue heading to hide the queue and center the artwork; on a phone, switch between artwork and queue.
 - **Move the music.** Open Speakers from the player to choose an output, adjust volume, group compatible speakers or transfer the queue. Controls check the current entity state and supported features when pressed, so a stale button won't send an unsupported command.
 - **Use a keyboard or screen reader.** Controls have accessible names; arrow keys navigate chip rows, Escape closes overlays and focus returns to the opener. The UI follows Home Assistant’s language and supports [all Home Assistant frontend languages](docs/TRANSLATING.md), with English as the fallback.
 
@@ -52,7 +52,7 @@ No configuration switch is needed. The card detects the actions Home Assistant o
 
 1. Download **`massha-card.js`** (not the source archive) from [Releases](https://github.com/agrestisdavid/massha-card/releases).
 2. Copy it to `www/massha-card/massha-card.js` inside your Home Assistant configuration directory. Create the directories if needed.
-3. In **Settings → Dashboards → ⋮ → Resources**, add `/local/massha-card/massha-card.js?v=0.1.1` as a **JavaScript module**. Enable Advanced Mode in your profile if Resources is hidden. If you manage resources in YAML, register the same URL with `type: module` instead.
+3. In **Settings → Dashboards → ⋮ → Resources**, add `/local/massha-card/massha-card.js?v=0.1.2` as a **JavaScript module**. Enable Advanced Mode in your profile if Resources is hidden. If you manage resources in YAML, register the same URL with `type: module` instead.
 4. Reload the dashboard and add the card. When updating manually, replace the file and change `?v=` to the new version.
 
 ## Configuration
@@ -71,9 +71,10 @@ The **visual editor** lets you select and reorder speakers and navigation views,
 | `entity` | media player entity ID | Automatic | Preferred initial speaker if listed or present in Home Assistant. Otherwise: first playing, first available, then first listed. |
 | `players` | list of media player entity IDs | Discover speakers | Offer these speakers in this order, including explicitly listed hidden players. Automatic discovery sorts by name and excludes hidden entities and TV displays. |
 | `layout` | string | `auto` | Switch by card width, force `phone`, or keep the three columns with `wide` (narrower columns below 1200 px). Legacy aliases: `compact` → `phone`, `panel` → `wide`. |
-| `tabs` | list of strings | `discover`, `search`, `library`, `favorites`, `radio`, `audiobooks` | Navigation entries, in order. Set a nonempty list without duplicates. Radio and Audiobooks also depend on available media. See legacy behavior below. |
+| `tabs` | list of strings | `discover`, `search`, `library`, `favorites`, `radio`, `audiobooks` | Navigation entries, in order. Add `playlists` or `podcasts` for direct access to either library category, even without the Library tab. The defaults stay unchanged. Set a nonempty list without duplicates. Radio and Audiobooks also depend on available media. See legacy behavior below. |
 | `default_tab` | string | First configured entry (normally `discover`) | Start on a configured view or use `now_playing` to open the full-card player. Legacy `speakers` is ignored. |
 | `home_title` | string | `Home Assistant` | Label of the return link, up to 200 characters. Blank uses the default. |
+| `home_icon` | string | `mdi:home` | Icon of the return link (for example `mdi:home-assistant`). Choose it in the visual editor or set the icon ID in YAML. |
 | `home_path` | string | `/` | Destination of the return link: a path starting with a single `/` or an HTTP(S) URL, at most 200 characters with no whitespace. Use `""` to hide the link. |
 | `search_limit` | integer | `20` | Results per category per search request, from 1 to 100. |
 | `panel_height` | CSS length or positive number | Automatic | Override the height when the dashboard does not supply one. Examples: `80vh`, `800px`; a number means pixels. |
@@ -93,6 +94,7 @@ views:
     cards:
       - type: custom:massha-card
         home_title: Overview
+        home_icon: mdi:home-assistant
         home_path: /lovelace/0
 ```
 

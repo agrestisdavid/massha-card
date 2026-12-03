@@ -3,6 +3,7 @@
 
 import {
   CARD_FIELDS,
+  DEFAULT_HOME_ICON,
   DEFAULT_HOME_PATH,
   DEFAULT_HOME_TITLE,
   DEFAULT_LAYOUT,
@@ -14,7 +15,7 @@ import {
   navEntries,
 } from "../config.ts";
 import { isOneOf, isRecord } from "../core/values.ts";
-import { NAV_IDS, type PanelNavId } from "../types.ts";
+import { DEFAULT_NAV_IDS, NAV_IDS, type PanelNavId } from "../types.ts";
 
 export type ConfigObject = Record<string, unknown>;
 
@@ -35,7 +36,7 @@ function cleanList(value: unknown): unknown {
 }
 
 function isDefaultTabs(value: unknown): boolean {
-  return Array.isArray(value) && value.length === NAV_IDS.length && value.every((id, i) => id === NAV_IDS[i]);
+  return Array.isArray(value) && value.length === DEFAULT_NAV_IDS.length && value.every((id, i) => id === DEFAULT_NAV_IDS[i]);
 }
 
 /** A valid `tabs` list in the new form (former values resolved); other values unchanged. */
@@ -66,7 +67,7 @@ function cleanHomePath(input: ConfigObject): unknown {
 /** Visible navigation entries of a (cleaned) config: those of its valid `tabs`, else all entries. */
 export function visibleTabs(config: ConfigObject): PanelNavId[] {
   const tabs = config.tabs;
-  return Array.isArray(tabs) && tabs.length > 0 && tabs.every(isTabValue) ? navEntries(tabs) : [...NAV_IDS];
+  return Array.isArray(tabs) && tabs.length > 0 && tabs.every(isTabValue) ? navEntries(tabs) : [...DEFAULT_NAV_IDS];
 }
 
 /** Clean configuration from form values (see the file comment). Never mutates `input`. */
@@ -78,6 +79,7 @@ export function cleanConfig(input: ConfigObject): ConfigObject {
     tabs: cleanTabs(input.tabs),
     default_tab: cleanString(input.default_tab),
     home_title: cleanString(input.home_title),
+    home_icon: cleanString(input.home_icon),
     home_path: cleanHomePath(input),
     search_limit: cleanLimit(input.search_limit),
     panel_height: cleanString(input.panel_height),
@@ -86,6 +88,7 @@ export function cleanConfig(input: ConfigObject): ConfigObject {
   if (isLayoutSetting(values.layout)) values.layout = layoutSetting(values.layout);
   if (values.layout === DEFAULT_LAYOUT) values.layout = undefined;
   if (values.home_title === DEFAULT_HOME_TITLE) values.home_title = undefined;
+  if (values.home_icon === DEFAULT_HOME_ICON) values.home_icon = undefined;
   if (values.default_tab === "speakers") values.default_tab = undefined;
   const start = values.default_tab;
   if (isOneOf(NAV_IDS, start) && !visibleTabs({ tabs: values.tabs }).includes(start)) values.default_tab = undefined;

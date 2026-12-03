@@ -37,7 +37,7 @@ export async function rtlChecks({ open, out }) {
           && document.querySelectorAll('#lang option').length === 65,
         columns: rect(queue).left < rect(content).left && rect(content).left < rect(side).left,
         dividers: getComputedStyle(side).borderLeftWidth === '1px' && getComputedStyle(queue).borderRightWidth === '1px',
-        homeChevron: mirror(q('.home ha-icon')),
+        homeIcon: q('.home ha-icon').getAttribute('icon') === 'mdi:home' && !mirror(q('.home ha-icon')),
         queueDisclosure: Boolean(fold) && mirror(fold.querySelector('ha-icon')),
         queueMarker: getComputedStyle(root.querySelector('.row.current .row-body'), '::before').right === '0px',
         queueDirection: getComputedStyle(root.querySelector('.scroll')).direction === 'rtl',

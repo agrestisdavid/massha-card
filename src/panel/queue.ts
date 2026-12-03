@@ -80,6 +80,7 @@ function queueable(stateObj: HassEntity | undefined): boolean {
 export class MasshaQueue extends MasshaPanel {
   static override properties = {
     ...MasshaPanel.properties,
+    showNowPlaying: { attribute: false },
     _status: { state: true },
     _info: { state: true },
     _list: { state: true },
@@ -94,6 +95,8 @@ export class MasshaQueue extends MasshaPanel {
     _jumping: { state: true },
   };
 
+  /** The shell already shows the current medium in its player bar. */
+  declare showNowPlaying: boolean;
   declare _status: QueueStatus;
   /** Last answer (details: current, next, count; `page` in full mode). */
   declare _info: QueueInfo | undefined;
@@ -145,6 +148,7 @@ export class MasshaQueue extends MasshaPanel {
 
   constructor() {
     super();
+    this.showNowPlaying = true;
     this._status = "none";
     this._info = undefined;
     this._list = undefined;
@@ -868,7 +872,7 @@ export class MasshaQueue extends MasshaPanel {
     if (stateObj.state === "off") {
       return html`<div class="wrap">${this.renderHead(undefined)} ${this.renderPlaceholder("mdi:power-off", t(hass, "off.title", { name }))}</div>`;
     }
-    return html`<div class="wrap">${this.renderHead(stateObj)} ${this.renderNow(stateObj)} ${this.renderBody(stateObj)}</div>`;
+    return html`<div class="wrap">${this.renderHead(stateObj)} ${this.showNowPlaying ? this.renderNow(stateObj) : nothing} ${this.renderBody(stateObj)}</div>`;
   }
 
   protected override updated(changed: PropertyValues<this>): void {

@@ -198,7 +198,7 @@ export class MasshaNowPlayingFull extends MasshaTransport {
     return info.kind === "position" ? t(this.hass, "position", { index: info.index, count: info.count }) : info.name;
   }
 
-  private renderHead(stateObj: HassEntity | undefined, name: string, queueShown: boolean) {
+  private renderHead(stateObj: HassEntity | undefined, name: string) {
     const hass = this.hass;
     const source = this.sourceText(stateObj, name);
     return html`<div class="head">
@@ -209,7 +209,6 @@ export class MasshaNowPlayingFull extends MasshaTransport {
         <span class="where-name" dir=${name ? "auto" : nothing} title=${name || nothing}>${name || t(hass, "heading")}</span>
         ${source ? html`<span class="where-source" title=${source}>${source}</span>` : nothing}
       </div>
-      ${this.wide ? this.renderQueueToggle(queueShown) : html`<span aria-hidden="true"></span>`}
     </div>`;
   }
 
@@ -288,15 +287,14 @@ export class MasshaNowPlayingFull extends MasshaTransport {
       aria-label=${t(this.hass, "queue")}
       @click=${this.toggleQueue}
     >
-      <ha-icon icon="mdi:playlist-music"></ha-icon>
+      <ha-icon icon=${ICONS.queue} aria-hidden="true"></ha-icon>
     </button>`;
   }
 
-  private renderTools(stateObj: HassEntity | undefined, view: PlayerView, queueShown: boolean) {
+  private renderTools(stateObj: HassEntity | undefined, view: PlayerView) {
     const volume = stateObj && (view === "media" || view === "empty");
     return html`<div class="tools">
       ${volume ? html`${this.renderMute(stateObj)} ${this.renderVolumeSlider(stateObj)}` : nothing} ${this.renderSpeaker(stateObj)}
-      ${this.phoneQueueToggle(stateObj) ? this.renderQueueToggle(queueShown) : nothing}
     </div>`;
   }
 
@@ -316,13 +314,14 @@ export class MasshaNowPlayingFull extends MasshaTransport {
       aria-modal="true"
       aria-label=${id ? t(hass, "dialog", { name }) : t(hass, "dialog.none")}
     >
-      ${this.renderHead(stateObj, name, queueShown)}
+      ${this.renderHead(stateObj, name)}
       <h2 class="visually-hidden">${t(hass, "heading")}</h2>
       ${media ? this.renderCover(stateObj!, queueView) : this.renderPlaceholder(stateObj, view, name)}
       <div class="info">
         ${media ? html`${this.renderTitles(stateObj!)} ${this.renderProgress(stateObj!)} ${this.renderControls(stateObj!)}` : nothing}
-        ${this.renderTools(stateObj, view, queueShown)}
+        ${this.renderTools(stateObj, view)}
       </div>
+      ${this.wide || this.phoneQueueToggle(stateObj) ? this.renderQueueToggle(queueShown) : nothing}
       ${this.queueMounted
         ? html`<aside class="queue" id="np-queue" aria-label=${t(hass, "queue")} ?hidden=${!queueShown}>
             <massha-queue .hass=${hass} .config=${this.config} .playerId=${id} .api=${this.api} .ctx=${this.ctx}></massha-queue>
@@ -355,8 +354,7 @@ export class MasshaNowPlayingFull extends MasshaTransport {
       [hidden] {
         display: none !important;
       }
-      /* One grid so cover and queue stay mounted. The wide header spans the grid, keeping
-         the toggle at the inline end without competing with any of the queue's controls. */
+      /* One grid keeps the queue, artwork and focused toggle mounted while their positions change. */
       .full {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -371,7 +369,7 @@ export class MasshaNowPlayingFull extends MasshaTransport {
       .full.split {
         grid-template-columns: minmax(0, 1fr) var(--np-queue-width);
         grid-template-areas:
-          "head head"
+          "head queue"
           "art queue"
           "info queue";
       }
@@ -464,6 +462,7 @@ export class MasshaNowPlayingFull extends MasshaTransport {
         border-inline-start: 1px solid var(--divider-color);
       }
       .queue massha-queue {
+        --massha-queue-header-start: 50px;
         flex: 1 1 auto;
         min-height: 0;
       }
@@ -587,8 +586,35 @@ export class MasshaNowPlayingFull extends MasshaTransport {
       :host([wide]) .tools .speaker {
         max-width: 16rem;
       }
-      .tools .queue-toggle {
-        grid-area: toggle;
+      /* Phone opener: align with the speaker row inside the capped info column. */
+      .queue-toggle {
+        grid-area: info;
+        place-self: end;
+        margin-block-end: 16px;
+        margin-inline-end: calc(var(--np-pad) + max(0px, (100% - 40rem) / 2));
+        z-index: 1;
+      }
+      :host(:not([wide])) .full:has(> .queue-toggle):not(.queue-view) .tools {
+        grid-template-columns: auto minmax(0, 1fr) 40px;
+      }
+      :host([wide]) .queue-toggle {
+        grid-area: head;
+        place-self: center end;
+        margin: 0;
+        margin-block-start: 8px;
+        margin-inline-end: var(--np-pad);
+      }
+      /* Visible queue: its heading reserves the first 50px for this same button. */
+      .full.split > .queue-toggle,
+      .full.queue-view > .queue-toggle {
+        grid-area: queue;
+        place-self: start;
+        margin: 0;
+        margin-block-start: 10px;
+        margin-inline-start: 4px;
+      }
+      .full.queue-view > .queue-toggle {
+        grid-area: art;
       }
       /* Queue shown: tinted like a pressed chip, with the ring as the second cue. */
       .queue-toggle[aria-pressed="true"] {
@@ -613,7 +639,7 @@ export class MasshaNowPlayingFull extends MasshaTransport {
           grid-template-columns: minmax(0, 1fr) minmax(var(--np-short-info-min), 1fr) var(--np-queue-width);
           grid-template-rows: auto minmax(0, 1fr);
           grid-template-areas:
-            "head head head"
+            "head head queue"
             "art info queue";
         }
         .full.split .art.cover {

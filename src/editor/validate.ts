@@ -7,7 +7,7 @@ import { isOneOf, isRecord } from "../core/values.ts";
 import { t } from "../i18n/editor.ts";
 import { NAV_IDS, type HomeAssistant, type ResolvedConfig } from "../types.ts";
 import { visibleTabs } from "./clean.ts";
-import { fieldLabel } from "./schema.ts";
+import { fieldLabel, HOME_ICON_EXAMPLES } from "./schema.ts";
 
 type Hass = Pick<HomeAssistant, "locale" | "language"> | undefined;
 
@@ -23,6 +23,7 @@ export function localizeConfigError(hass: Hass, config: unknown, error: unknown)
   const key = keyOf(message);
   if (!key) return message;
   const field = t(hass, "error.field", { label: fieldLabel(hass, key), key });
+  if (key === "home_icon") return `${field}: ${HOME_ICON_EXAMPLES}`;
   const tabs = key === "default_tab" ? visibleTabs(config) : NAV_IDS;
   return t(hass, `error.${key}`, { field, tabs: tabs.join(", "), max: MAX_SEARCH_LIMIT });
 }

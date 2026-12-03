@@ -196,11 +196,10 @@ export const playerBarStyles = css`
     box-sizing: border-box;
     height: ${unsafeCSS(MINI_PLAYER_HEIGHT_PX)}px;
     padding: 0 8px 0 calc(var(--massha-gutter, 12px) - 4px);
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
   }
   .mini .open {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
+    margin-inline-end: auto;
     min-height: 56px;
     padding: 4px 8px 4px 4px;
     gap: 12px;

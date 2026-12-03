@@ -2,6 +2,7 @@
 
 import { isOneOf, isRecord } from "./core/values.ts";
 import {
+  DEFAULT_NAV_IDS,
   LAYOUT_SETTINGS,
   LEGACY_LAYOUTS,
   LEGACY_TAB_IDS,
@@ -21,6 +22,7 @@ export const DEFAULT_LAYOUT: LayoutSetting = "auto";
 const MAX_PANEL_HEIGHT_LENGTH = 120;
 /** Text of the home link without `home_title` (a product name, not translated). */
 export const DEFAULT_HOME_TITLE = "Home Assistant";
+export const DEFAULT_HOME_ICON = "mdi:home";
 /** Target of the home link without `home_path`: the default dashboard. */
 export const DEFAULT_HOME_PATH = "/";
 /** Longest accepted `home_title` / `home_path` (characters). */
@@ -28,7 +30,7 @@ const MAX_HOME_LENGTH = 200;
 
 /** Card-owned fields, in the order the visual editor writes them. Other keys belong to Lovelace. */
 export const CARD_FIELDS = [
-  "entity", "players", "layout", "tabs", "default_tab", "home_title", "home_path", "search_limit",
+  "entity", "players", "layout", "tabs", "default_tab", "home_title", "home_icon", "home_path", "search_limit",
   "panel_height", "config_entry_id",
 ] as const;
 export const KNOWN_KEYS: ReadonlySet<string> = new Set(["type", ...CARD_FIELDS]);
@@ -69,10 +71,10 @@ export function layoutSetting(value: unknown): LayoutSetting {
 /**
  * Navigation entries of a `tabs` list: the entries
  * in their order; a list of the former format with `favorites` after `library` and the newer
- * entries added; all entries when none is left.
+ * entries added; the original default selection when none is left.
  */
 export function navEntries(tabs: readonly unknown[] | undefined): PanelNavId[] {
-  if (!tabs) return [...NAV_IDS];
+  if (!tabs) return [...DEFAULT_NAV_IDS];
   let entries = tabs.filter(isNavId);
   if (tabs.some((id) => isOneOf(LEGACY_TAB_IDS, id)) && entries.length > 0) {
     if (!entries.includes("favorites")) {
@@ -81,7 +83,7 @@ export function navEntries(tabs: readonly unknown[] | undefined): PanelNavId[] {
     }
     entries = ["discover", ...entries, "radio", "audiobooks"];
   }
-  return entries.length > 0 ? [...new Set(entries)] : [...NAV_IDS];
+  return entries.length > 0 ? [...new Set(entries)] : [...DEFAULT_NAV_IDS];
 }
 
 /**
@@ -140,7 +142,7 @@ export function validateConfig(c: unknown): ResolvedConfig {
     throw new Error("massha-card: 'config_entry_id' must be a non-empty string.");
   }
 
-  let tabs: PanelNavId[] = [...NAV_IDS];
+  let tabs: PanelNavId[] = [...DEFAULT_NAV_IDS];
   if (c.tabs !== undefined) {
     if (!Array.isArray(c.tabs) || c.tabs.length === 0 || !c.tabs.every(isTabValue)) {
       throw new Error(`massha-card: 'tabs' must be a non-empty list of: ${NAV_IDS.join(", ")}.`);
@@ -181,6 +183,15 @@ export function validateConfig(c: unknown): ResolvedConfig {
     if (c.home_title.trim() !== "") homeTitle = c.home_title.trim();
   }
 
+  let homeIcon = DEFAULT_HOME_ICON;
+  if (c.home_icon !== undefined) {
+    const icon = typeof c.home_icon === "string" ? c.home_icon.trim() : undefined;
+    if (icon === undefined || icon.length > MAX_HOME_LENGTH || (icon && !/^[a-z][\w-]*:\w[\w.-]*$/i.test(icon))) {
+      throw new Error("massha-card: 'home_icon' must be an icon ID such as mdi:home.");
+    }
+    if (icon) homeIcon = icon;
+  }
+
   let homePath = DEFAULT_HOME_PATH;
   if (c.home_path !== undefined) {
     const path = homePathValue(c.home_path);
@@ -206,6 +217,7 @@ export function validateConfig(c: unknown): ResolvedConfig {
     search_limit: searchLimit,
     layout: layoutSetting(c.layout),
     home_title: homeTitle,
+    home_icon: homeIcon,
     home_path: homePath,
   };
   if (c.entity) resolved.entity = c.entity;

@@ -252,6 +252,46 @@ export async function layoutChecks({ open, out }) {
     if (report.favoriteAlbums.category !== "Albums" || report.favoriteAlbums.favorite !== "true") failures.push("Favorites preview did not open favorite albums");
   } finally { await filtered.close(); }
 
+  // Both drawer buttons must remain operable from their rails, including in mirrored layouts.
+  report.columnFolds = [];
+  for (const [width, lang] of [[1440, "de"], [720, "de"], [1024, "ar"]]) {
+    const page = await open({ width: width + 16, height: 800, params: { width: String(width), lang, tab: "discover", queue: "full" } });
+    try {
+      const measurements = await page.eval(`(async () => {
+        ${PAGE_HELPERS}
+        const queue = q('massha-queue'), nav = q('.nav');
+        const sideButton = q('.side .column-toggle'), queueButton = q('.queue .column-toggle');
+        const measure = () => {
+          const side = rect(q('.side')), footer = rect(q('.side .home-row')), brand = q('.nav-head .brand');
+          if (Math.abs(side.bottom - footer.bottom) > 1 || !q('.home').checkVisibility()) throw Error('Home link is not pinned to the bottom');
+          if (brand.textContent !== 'Music Assistant' || brand.checkVisibility() !== nav.querySelector('.label').checkVisibility()) throw Error('Unexpected sidebar brand');
+          if (queue.shadowRoot.querySelector('.now')) throw Error('Duplicate now-playing summary in the side queue');
+          return { center: rect(q('.content')).width, labels: q('.side .label').checkVisibility(), queueVisible: queue.checkVisibility() };
+        };
+        const toggle = async (button) => {
+          const box = rect(button);
+          if (!button.contains(layout().shadowRoot.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))) throw Error('Fold button unreachable');
+          button.focus(); button.click(); await settle();
+          if (layout().shadowRoot.activeElement !== button) throw Error('Fold button lost focus');
+          return measure();
+        };
+        const open = measure(), rail = await toggle(sideButton);
+        for (const button of nav.querySelectorAll('button.nav-item')) {
+          const icon = button.querySelector('ha-icon'), b = rect(icon), col = rect(q('.side'));
+          if (!icon.checkVisibility() || b.width < 1 || b.left < col.left || b.right > col.right || !button.title || button.title !== button.getAttribute('aria-label')) throw Error('Missing, clipped or unnamed rail icon');
+        }
+        const search = q('#nav-search'); search.focus(); search.click(); await settle();
+        if (search.getAttribute('aria-current') !== 'page' || sideButton.getAttribute('aria-expanded') !== 'false') throw Error('Collapsed navigation did not select the view in place');
+        return [open, rail, await toggle(queueButton), await toggle(sideButton), await toggle(queueButton)];
+      })()`);
+      const [initial, noNav, both, noQueue, restored] = measurements;
+      if (!(noNav.center > initial.center && both.center > noNav.center && both.center > noQueue.center && noQueue.center > restored.center && Math.abs(initial.center - restored.center) < 1
+        && !noNav.labels && noNav.queueVisible && !both.labels && !both.queueVisible && noQueue.labels && !noQueue.queueVisible && restored.labels && restored.queueVisible)) {
+        failures.push(`column folding at ${width}px (${lang}): ${JSON.stringify(measurements)}`);
+      }
+      report.columnFolds.push({ width, lang, measurements });
+    } finally { await page.close(); }
+  }
   report.failures = failures;
   writeFileSync(join(out, "layout.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(`layout: ${report.modes.length} mode steps, ${report.stillness.reduce((n, r) => n + r.clicks.length, 0)} navigation clicks, ${report.rows.length} row cases, ${report.center.length} widths`);

@@ -30,7 +30,7 @@ describe("<massha-card-editor> wiring", () => {
     assert.deepEqual(f.data, { type: TYPE, entity: "media_player.kitchen", tabs: ["discover", "search", "library", "favorites", "radio", "audiobooks"], layout: "auto", home_path: "/" });
     assert.deepEqual(
       f.schema.map((s) => s.name),
-      ["entity", "players", "layout", "tabs", "default_tab", "home_title", "home_path", "search_limit", "advanced"],
+      ["entity", "players", "layout", "tabs", "default_tab", "home_title", "home_icon", "home_path", "search_limit", "advanced"],
     );
     assert.deepEqual(f.labels(), {
       entity: "Bevorzugter Lautsprecher",
@@ -39,6 +39,7 @@ describe("<massha-card-editor> wiring", () => {
       tabs: "Navigation",
       default_tab: "Startansicht",
       home_title: "Text des Home-Links",
+      home_icon: "Symbol des Home-Links",
       home_path: "Ziel des Home-Links",
       search_limit: "Suchtreffer je Kategorie",
       advanced: "Erweitert",
@@ -74,10 +75,9 @@ describe("<massha-card-editor> wiring", () => {
 
   it("opens 'Advanced' when config_entry_id is set", async () => {
     const closed = await mount({ type: TYPE });
-    assert.equal(closed.form().schema[8]!.name, "advanced");
-    assert.equal(closed.form().schema[8]?.expanded, false);
+    assert.equal(closed.form().schema.find(f => f.name === "advanced")?.expanded, false);
     const open = await mount({ type: TYPE, config_entry_id: "entry_demo" });
-    assert.equal(open.form().schema[8]?.expanded, true);
+    assert.equal(open.form().schema.find(f => f.name === "advanced")?.expanded, true);
   });
 
   it("throws a localized message for invalid YAML so Home Assistant falls back to the code editor", () => {
@@ -173,6 +173,16 @@ describe("<massha-card-editor> config-changed", () => {
       { type: TYPE },
     ]);
     for (const config of events) new MasshaCard().setConfig(config as never);
+  });
+
+  it("writes a selected home icon and clears only that setting on reset", async () => {
+    const { el, form, events } = await mount({ type: TYPE, home_title: "Start", home_path: "/dashboard/home" });
+    form().change("home_icon", "mdi:home-assistant");
+    await settle(el);
+    assert.deepEqual(events.at(-1), { type: TYPE, home_title: "Start", home_icon: "mdi:home-assistant", home_path: "/dashboard/home" });
+    form().change("home_icon", undefined);
+    await settle(el);
+    assert.deepEqual(events.at(-1), { type: TYPE, home_title: "Start", home_path: "/dashboard/home" });
   });
 
   it("keeps a stable key order and leaves other keys untouched", async () => {

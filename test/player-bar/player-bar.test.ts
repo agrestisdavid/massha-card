@@ -142,24 +142,23 @@ describe("player bar: now playing", () => {
     assert.equal(events.length, 1);
   });
 
-  it("a tap on the bar surface opens the full-screen player; buttons and sliders do not", async () => {
+  it("empty space, playback controls and sliders never open the full-screen player", async () => {
     const m = await bar();
     const { el } = m;
     const events = fullscreenEvents();
     $(el, ".center").click();
     $(el, ".side").click();
-    assert.equal(events.length, 2, "empty parts of the bar");
-    assertSame(events[0]!.origin, $(el, "button.open"), "from the cover button, the keyboard twin");
+    assert.equal(events.length, 0, "missing a control should do nothing");
     for (const sel of [".play", ".next", ".previous", ".shuffle", ".repeat", ".fav", ".speaker", ".vol-inline .mute"]) $(el, sel).click();
     $(el, "massha-slider.seek").click();
     $(el, "massha-slider.volume-slider").click();
     (slider(el, "seek").shadowRoot!.querySelector(".slider") as HTMLElement | null)?.click();
     await flush(el);
-    assert.equal(events.length, 2, "controls keep their own job");
+    assert.equal(events.length, 0, "controls keep their own job");
     el.openVolume();
     await settle(el);
     $(el, ".vol-pop").click();
-    assert.equal(events.length, 2, "the volume pop-over is a dialog of its own");
+    assert.equal(events.length, 0, "the volume pop-over is a dialog of its own");
   });
 
   it("opens from every view (nothing playing, no speaker)", async () => {
@@ -167,7 +166,7 @@ describe("player bar: now playing", () => {
     const events = fullscreenEvents();
     $(kitchen.el, "button.open").click();
     const none = await bar({ playerId: undefined });
-    $(none.el, ".bar").click();
+    $(none.el, "button.open").click();
     assert.deepEqual(events.map((e) => e.detail), [{ open: true }, { open: true }]);
     assert.equal($(kitchen.el, "button.open").getAttribute("aria-label"), "Nichts läuft · Suche Musik und spiele sie auf Kitchen ab. – Vollbild-Player öffnen");
   });
@@ -539,7 +538,7 @@ describe("player bar: mini variant (phone)", () => {
     assert.ok(Math.abs(width() - (106 / 214) * 100) < 0.01);
   });
 
-  it("controls through the api; a tap elsewhere opens the full-screen player", async () => {
+  it("mini controls keep their actions and only the artwork/title opens the full-screen player", async () => {
     const m = await mini();
     const { el } = m;
     const events = fullscreenEvents();
@@ -553,8 +552,9 @@ describe("player bar: mini variant (phone)", () => {
     );
     assert.equal(events.length, 0, "buttons do not open it");
     $(el, ".mini").click();
+    assert.equal(events.length, 0);
     $(el, "button.open").click();
-    assert.deepEqual(events.map((e) => e.detail), [{ open: true }, { open: true }]);
+    assert.deepEqual(events.map((e) => e.detail), [{ open: true }]);
     assertSame(events[0]!.origin, $(el, "button.open"));
   });
 

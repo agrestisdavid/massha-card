@@ -11,7 +11,7 @@ import "../views/discover.ts";
 import "../views/favorites.ts";
 import { containsDeep, deepActiveElement, tabStops } from "./layout/focus.ts";
 import type { LayoutMode } from "./layout/mode.ts";
-import { HOME_ICON, MORE_ICON, NAV_ICONS, navigateTo, splitPhoneNav } from "./layout/nav.ts";
+import { MORE_ICON, NAV_ICONS, navigateTo, splitPhoneNav } from "./layout/nav.ts";
 import { applyPanelProps, type ViewPool } from "./layout/pool.ts";
 import { layoutStyles } from "./layout/styles.ts";
 import "./now-playing-full.ts";
@@ -52,6 +52,8 @@ export class MasshaPanelLayout extends MasshaPanel {
     _speakersOpen: { state: true },
     _fullscreen: { state: true },
     _moreOpen: { state: true },
+    _navFolded: { state: true },
+    _queueFolded: { state: true },
   };
 
   static override styles = layoutStyles;
@@ -72,6 +74,8 @@ export class MasshaPanelLayout extends MasshaPanel {
   declare _fullscreen: boolean;
   /** "More" sheet of the phone navigation open. */
   declare _moreOpen: boolean;
+  private declare _navFolded: boolean;
+  private declare _queueFolded: boolean;
 
   private speakersOpener: HTMLElement | undefined;
   private fullscreenOpener: HTMLElement | undefined;
@@ -85,6 +89,8 @@ export class MasshaPanelLayout extends MasshaPanel {
     this._speakersOpen = false;
     this._fullscreen = false;
     this._moreOpen = false;
+    this._navFolded = false;
+    this._queueFolded = false;
     this.addEventListener(SPEAKERS_EVENT, (ev) => this.onSpeakersEvent(ev));
     this.addEventListener(FULLSCREEN_EVENT, (ev) => this.onFullscreenEvent(ev));
     this.addEventListener("keydown", (ev) => this.onKeyDown(ev));
@@ -307,12 +313,12 @@ export class MasshaPanelLayout extends MasshaPanel {
 
   /** The home link, or nothing without `home_path`. */
   private renderHome() {
-    const path = this.config?.home_path;
-    if (!path) return nothing;
-    const title = this.config?.home_title ?? "";
+    const config = this.config;
+    if (!config?.home_path) return nothing;
+    const { home_title: title, home_path: path, home_icon: icon } = config;
     // One line with an ellipsis where the column is narrow: the full text is the name and the tooltip.
-    return html`<a class="home" href=${path} title=${title} @click=${(ev: MouseEvent) => this.onHomeClick(ev, path)}>
-      <ha-icon icon=${HOME_ICON} aria-hidden="true"></ha-icon><span class="home-title">${title}</span>
+    return html`<a class="home" href=${path} title=${title} aria-label=${title} @click=${(ev: MouseEvent) => this.onHomeClick(ev, path)}>
+      <ha-icon icon=${icon} aria-hidden="true"></ha-icon><span class="home-title">${title}</span>
     </a>`;
   }
 
@@ -330,10 +336,12 @@ export class MasshaPanelLayout extends MasshaPanel {
             type="button"
             aria-current=${id === this.nav ? "page" : nothing}
             aria-controls="content"
+            aria-label=${!phone && this._navFolded ? t(hass, `nav.${id}`) : nothing}
+            title=${!phone ? t(hass, `nav.${id}`) : nothing}
             @click=${() => this.ctx?.openTab(id)}
           >
             <span class="ind">
-              <ha-icon icon=${NAV_ICONS[id]}></ha-icon>
+              <ha-icon icon=${NAV_ICONS[id]} aria-hidden="true"></ha-icon>
               <span class="label">${t(hass, `nav.${id}`)}</span>
             </span>
           </button>
@@ -393,6 +401,21 @@ export class MasshaPanelLayout extends MasshaPanel {
       </div>`;
   }
 
+  private renderColumnToggle(column: "nav" | "queue") {
+    const nav = column === "nav";
+    const folded = nav ? this._navFolded : this._queueFolded;
+    const label = t(this.hass, nav ? "nav.label" : "queue.title");
+    return html`<button class="column-toggle icon-btn secondary" type="button"
+      aria-label=${label} title=${label} aria-expanded=${String(!folded)}
+      aria-controls=${nav ? "shell-navigation" : "shell-queue"}
+      @click=${() => {
+        if (nav) this._navFolded = !this._navFolded;
+        else this._queueFolded = !this._queueFolded;
+      }}>
+      <ha-icon aria-hidden="true" icon=${nav ? ICONS.menu : ICONS.queue}></ha-icon>
+    </button>`;
+  }
+
   /**
    * The queue column. One element for the life of the layout; while the full-card player covers
    * it (that one has its own queue) it is detached, so the two do not both ask for pages.
@@ -400,10 +423,18 @@ export class MasshaPanelLayout extends MasshaPanel {
   private renderQueue(blocked: boolean) {
     let queue: typeof this.queueElement;
     if (!this._fullscreen) {
-      queue = this.queueElement ??= document.createElement("massha-queue");
+      if (!this.queueElement) {
+        this.queueElement = document.createElement("massha-queue");
+        this.queueElement.id = "shell-queue";
+        this.queueElement.showNowPlaying = false;
+      }
+      queue = this.queueElement;
+      queue.hidden = this._queueFolded;
       applyPanelProps(queue, this.viewProps("now_playing"));
     }
-    return html`<aside class="queue" id="queue" aria-label=${t(this.hass, "queue.title")} ?inert=${blocked}>${queue ?? nothing}</aside>`;
+    return html`<aside class="queue" id="queue" aria-label=${t(this.hass, "queue.title")} ?inert=${blocked}>
+      ${queue ? this.renderColumnToggle("queue") : nothing} ${queue ?? nothing}
+    </aside>`;
   }
 
   private renderFullscreen() {
@@ -477,16 +508,19 @@ export class MasshaPanelLayout extends MasshaPanel {
     // One template for every mode: content area and player bar stay the same nodes when the
     // mode changes, so the view is not re-attached (no focus jump, no lost scroll position).
     // DOM order = visual order: phone home link, content, mini player, navigation; wide/tablet
-    // side column (home link, navigation), content, queue, player bar.
+    // side column (navigation, home link), content, queue, player bar.
     const start = phone
       ? home === nothing
         ? nothing
         : html`<div class="top" ?inert=${blocked}>${home}</div>`
       : html`<div class="side" ?inert=${blocked}>
+          <div class="nav-head">
+            ${this.renderColumnToggle("nav")} <span class="brand">Music Assistant</span>
+          </div>
+          <nav class="nav" id="shell-navigation" aria-label=${navLabel}>${this.renderNavList(false)}</nav>
           ${home === nothing ? nothing : html`<div class="home-row">${home}</div>`}
-          <nav class="nav" aria-label=${navLabel}>${this.renderNavList(false)}</nav>
         </div>`;
-    return html`<div class="shell">
+    return html`<div class="shell" ?nav-folded=${!phone && this._navFolded} ?queue-folded=${!phone && this._queueFolded}>
       ${start} ${content} ${phone ? nothing : this.renderQueue(blocked)} ${bar}
       ${phone ? html`<nav class="navbar" aria-label=${navLabel} ?inert=${blocked}>${this.renderNavList(true)}</nav>` : nothing}
       ${this.renderFullscreen()} ${phone ? this.renderMore() : nothing} ${this.renderSpeakers()}

@@ -199,6 +199,16 @@ describe("config of the layout", () => {
     assert.equal(isExternalPath("/lovelace"), false);
   });
 
+  it("accepts HA icon IDs and falls back to the house icon for an empty setting", () => {
+    assert.equal(validateConfig({}).home_icon, "mdi:home");
+    assert.equal(validateConfig({ home_icon: "  " }).home_icon, "mdi:home");
+    assert.equal(validateConfig({ home_icon: " mdi:home-assistant " }).home_icon, "mdi:home-assistant");
+    assert.equal(validateConfig({ home_icon: "custom:my-house" }).home_icon, "custom:my-house");
+    for (const invalid of [7, "house", "https://example.org/icon.svg", "mdi:home with spaces"]) {
+      assert.throws(() => validateConfig({ home_icon: invalid }), /'home_icon'/);
+    }
+  });
+
   it("panel_height: CSS lengths only, numbers in px", () => {
     assert.equal(panelHeightValue(800), "800px");
     assert.equal(panelHeightValue(" 80vh "), "80vh");

@@ -103,7 +103,10 @@ export interface HomeAssistant {
  * Entries of the navigation (config `tabs`), in their default order: the side
  * column (wide, tablet) or the bar at the bottom (phone). Each shows its view in the content area.
  */
-export const NAV_IDS = ["discover", "search", "library", "favorites", "radio", "audiobooks"] as const;
+export const DEFAULT_NAV_IDS = ["discover", "search", "library", "favorites", "radio", "audiobooks"] as const;
+export const LIBRARY_TAB_CATEGORIES = { playlists: "playlist", podcasts: "podcast" } as const;
+export type LibraryTab = keyof typeof LIBRARY_TAB_CATEGORIES;
+export const NAV_IDS = [...DEFAULT_NAV_IDS, "playlists", "podcasts"] as const;
 export type PanelNavId = (typeof NAV_IDS)[number];
 /**
  * Entries shown only when Music Assistant has such media (library items or a provider with
@@ -147,7 +150,7 @@ export interface MasshaCardConfig {
   players?: string[];
   /** Music Assistant config entry. Default: derived from the device registry. */
   config_entry_id?: string;
-  /** Navigation entries in this order. Default: all six (radio and audiobooks only when available). */
+  /** Navigation entries in this order. Playlists and Podcasts are opt-in. */
   tabs?: TabValue[];
   /** View shown first (`now_playing`: the full-card player). Default: the first entry. */
   default_tab?: StartView | "speakers";
@@ -157,6 +160,8 @@ export interface MasshaCardConfig {
   layout?: LayoutSetting | keyof typeof LEGACY_LAYOUTS;
   /** Text of the link back to Home Assistant. Default: "Home Assistant". */
   home_title?: string;
+  /** Home Assistant icon ID for the return link. Default: mdi:home. */
+  home_icon?: string;
   /** Target of that link: a path (`/lovelace/0`) or a full URL; empty: no link. Default: `/`. */
   home_path?: string;
   /**
@@ -181,6 +186,7 @@ export interface ResolvedConfig {
   layout: LayoutSetting;
   /** Text of the home link. */
   home_title: string;
+  home_icon: string;
   /** Target of the home link; "" = no link. */
   home_path: string;
   /** Normalized CSS length (numbers became `<n>px`); undefined = default. */

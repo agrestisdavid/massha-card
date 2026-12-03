@@ -34,6 +34,13 @@ export const libraryStyles = css`
   }
 
   /* ---------- overview: chips and toolbar ---------- */
+  .section-heading {
+    margin: 0;
+    padding: 16px var(--massha-gutter, 12px) 2px;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
   .top {
     flex: none;
     display: flex;

@@ -132,7 +132,7 @@ export async function playerChecks({ open, out, errors, updateMeasurements }) {
   } finally {
     await page.close();
   }
-  // Mouse on the bar: surface opens, Play does not.
+  // Missing a playback control must not open the full-card player.
   const bars = await open({ page: "components", params: { gallery: "bars" }, width: 1366, height: 860 });
   try {
     await bars.eval(`(() => {
@@ -150,12 +150,12 @@ export async function playerChecks({ open, out, errors, updateMeasurements }) {
     };
     results.barPlayDoesNotOpen = (await click(".play")) === 0;
     // The empty room between the transport and the right edge of the center column.
-    results.barSurfaceOpens = (await click(".controls", 200)) === 1;
-    results.barCoverOpens = (await click("button.open")) === 2;
+    results.barSurfaceDoesNotOpen = (await click(".controls", 200)) === 0;
+    results.barCoverOpens = (await click("button.open")) === 1;
   } finally {
     await bars.close();
   }
-  // Mini player: a tap on the row opens, the speaker icon does not.
+  // Mini player: tapping the title opens the player, tapping the speaker does not.
   const mini = await open({ page: "components", params: { gallery: "bars", variant: "mini" }, width: 390, height: 844 });
   try {
     await mini.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });

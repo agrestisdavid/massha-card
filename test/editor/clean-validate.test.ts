@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import { validateConfig } from "../../src/config.ts";
 import { cleanConfig, formData, sameValue, visibleTabs } from "../../src/editor/clean.ts";
 import { assertEditorConfig, localizeConfigError } from "../../src/editor/validate.ts";
-import { NAV_IDS } from "../../src/types.ts";
+import { DEFAULT_NAV_IDS, NAV_IDS } from "../../src/types.ts";
 
 const TYPE = "custom:massha-card";
 const de = { locale: { language: "de" }, language: "de" };
@@ -41,7 +41,8 @@ describe("cleanConfig: empty values", () => {
   });
 
   it("removes tabs in the default order (all six) but keeps any other order; former lists in the new form", () => {
-    assert.deepEqual(cleanConfig({ type: TYPE, tabs: [...NAV_IDS] }), { type: TYPE });
+    assert.deepEqual(cleanConfig({ type: TYPE, tabs: [...DEFAULT_NAV_IDS] }), { type: TYPE });
+    assert.deepEqual(cleanConfig({ type: TYPE, tabs: [...NAV_IDS] }).tabs, [...NAV_IDS], "explicit shortcuts are retained");
     assert.deepEqual(cleanConfig({ type: TYPE, tabs: ["favorites", "search", "library"] }), {
       type: TYPE,
       tabs: ["favorites", "search", "library"],
@@ -156,17 +157,17 @@ describe("cleanConfig: key order and other keys", () => {
 
 describe("formData and helpers", () => {
   it("shows all entries when tabs is not set, the home target /, otherwise the config in the new form", () => {
-    assert.deepEqual(formData({ type: TYPE }), { type: TYPE, tabs: [...NAV_IDS], layout: "auto", home_path: "/" });
+    assert.deepEqual(formData({ type: TYPE }), { type: TYPE, tabs: [...DEFAULT_NAV_IDS], layout: "auto", home_path: "/" });
     assert.deepEqual(formData({ type: TYPE, tabs: ["search"] }), { type: TYPE, tabs: ["search"], layout: "auto", home_path: "/" });
-    assert.deepEqual(formData({ type: TYPE, layout: "panel", default_tab: "speakers" }), { type: TYPE, tabs: [...NAV_IDS], layout: "wide", home_path: "/" });
+    assert.deepEqual(formData({ type: TYPE, layout: "panel", default_tab: "speakers" }), { type: TYPE, tabs: [...DEFAULT_NAV_IDS], layout: "wide", home_path: "/" });
     // Round trip: unchanged form values give back the config.
     const config = { type: TYPE, entity: "media_player.kitchen" };
     assert.deepEqual(cleanConfig(formData(config)), config);
   });
 
   it("visibleTabs falls back to all entries for missing or invalid lists and resolves former ones", () => {
-    assert.deepEqual(visibleTabs({}), [...NAV_IDS]);
-    assert.deepEqual(visibleTabs({ tabs: ["queue"] }), [...NAV_IDS]);
+    assert.deepEqual(visibleTabs({}), [...DEFAULT_NAV_IDS]);
+    assert.deepEqual(visibleTabs({ tabs: ["queue"] }), [...DEFAULT_NAV_IDS]);
     assert.deepEqual(visibleTabs({ tabs: ["library"] }), ["library"]);
     assert.deepEqual(visibleTabs({ tabs: ["speakers", "library"] }), ["discover", "library", "favorites", "radio", "audiobooks"]);
   });

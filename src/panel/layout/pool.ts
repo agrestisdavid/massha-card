@@ -9,6 +9,8 @@ export const VIEW_TAGS = {
   discover: "massha-discover",
   search: "massha-search",
   library: "massha-library",
+  playlists: "massha-library",
+  podcasts: "massha-library",
   speakers: "massha-speakers",
   favorites: "massha-favorites",
   radio: "massha-radio",
@@ -36,7 +38,13 @@ export class ViewPool {
   get(id: TabId, props: PanelProps): MasshaPanel {
     let el = this.views.get(id);
     if (!el) {
-      el = document.createElement(VIEW_TAGS[id]);
+      if (id === "playlists" || id === "podcasts") {
+        const library = document.createElement(VIEW_TAGS[id]);
+        library.section = id;
+        el = library;
+      } else {
+        el = document.createElement(VIEW_TAGS[id]);
+      }
       this.views.set(id, el);
     }
     applyPanelProps(el, props);

@@ -67,7 +67,7 @@ import type {
 } from "./types.ts";
 
 export const CARD_TAG = "massha-card";
-export const CARD_VERSION = "0.1.1";
+export const CARD_VERSION = "0.1.2";
 
 /** Hints float this far above the bottom edge: 12 px above the player bar (wide, tablet). */
 const PANEL_HINT_BOTTOM_PX = PLAYER_BAR_MIN_HEIGHT_PX + 12;
@@ -392,8 +392,10 @@ export class MasshaCard extends LitElement {
     if (!item) return;
     ev.stopPropagation();
     // Focus anywhere in the card, the play menu included ("Open" in the menu).
-    if (this.panelNav !== "library" && activeIn(this.shadowRoot)) this.refocusPanel = true;
-    this.openTab("library", { open: { uri: item.uri, mediaType: item.mediaType, name: item.name, item } });
+    const view = item.mediaType === "playlist" && (this.panelNav === "playlists" || !this.navItems.includes("library"))
+      ? "playlists" : "library";
+    if (this.panelNav !== view && activeIn(this.shadowRoot)) this.refocusPanel = true;
+    this.openTab(view, { open: { uri: item.uri, mediaType: item.mediaType, name: item.name, item } });
   }
 
   private onMenu(ev: CustomEvent<ItemEventDetail>): void {

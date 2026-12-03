@@ -10,9 +10,11 @@ import { MasshaPanelLayout } from "../../src/panel/layout.ts";
 import { containsDeep } from "../../src/panel/layout/focus.ts";
 import { MORE_ICON, NAV_ICONS, PHONE_BAR_MAX, splitPhoneNav, visibleNavItems } from "../../src/panel/layout/nav.ts";
 import { VIEW_TAGS } from "../../src/panel/layout/pool.ts";
-import { NAV_IDS } from "../../src/types.ts";
+import { DEFAULT_NAV_IDS, NAV_IDS } from "../../src/types.ts";
 import { assertSame } from "../components/same.ts";
 import { fakeHass } from "../helpers/fixtures.ts";
+import { libraryHass, rows } from "../library/helpers.ts";
+import type { MasshaLibrary } from "../../src/views/library.ts";
 import {
   contentView,
   deepActive,
@@ -65,10 +67,10 @@ const navIds = (el: MasshaCard) => [...layoutOf(el).shadowRoot!.querySelectorAll
 
 describe("navigation entries (pure)", () => {
   it("order Discover, Search, Library, Favorites, Radio, Audiobooks; icons", () => {
-    assert.deepEqual([...NAV_IDS], ["discover", "search", "library", "favorites", "radio", "audiobooks"]);
+    assert.deepEqual([...NAV_IDS], [...DEFAULT_NAV_IDS, "playlists", "podcasts"]);
     assert.deepEqual(
       NAV_IDS.map((id) => NAV_ICONS[id]),
-      ["mdi:compass-outline", "mdi:magnify", "mdi:bookshelf", "mdi:heart-outline", "mdi:radio", "mdi:book-open-variant"],
+      ["mdi:compass-outline", "mdi:magnify", "mdi:bookshelf", "mdi:heart-outline", "mdi:radio", "mdi:book-open-variant", "mdi:playlist-play", "mdi:podcast"],
     );
     assert.equal(MORE_ICON, "mdi:dots-horizontal");
     assert.deepEqual(
@@ -78,16 +80,70 @@ describe("navigation entries (pure)", () => {
   });
 
   it("visibleNavItems: radio and audiobooks only when available (unknown = hidden)", () => {
-    assert.deepEqual(visibleNavItems(NAV_IDS, undefined), ["discover", "search", "library", "favorites"]);
-    assert.deepEqual(visibleNavItems(NAV_IDS, { radio: true, audiobooks: false }), ["discover", "search", "library", "favorites", "radio"]);
+    assert.deepEqual(visibleNavItems(NAV_IDS, undefined), ["discover", "search", "library", "favorites", "playlists", "podcasts"]);
+    assert.deepEqual(visibleNavItems(NAV_IDS, { radio: true, audiobooks: false }), ["discover", "search", "library", "favorites", "radio", "playlists", "podcasts"]);
     assert.deepEqual(visibleNavItems(["audiobooks", "search"], BOTH), ["audiobooks", "search"]);
   });
 
   it("splitPhoneNav: at most four in the bar, the rest behind More", () => {
     assert.equal(PHONE_BAR_MAX, 4);
     assert.deepEqual(splitPhoneNav(["discover", "search", "library", "favorites"]), { bar: ["discover", "search", "library", "favorites"], more: [] });
-    assert.deepEqual(splitPhoneNav([...NAV_IDS]), { bar: ["discover", "search", "library", "favorites"], more: ["radio", "audiobooks"] });
+    assert.deepEqual(splitPhoneNav([...NAV_IDS]), { bar: ["discover", "search", "library", "favorites"], more: ["radio", "audiobooks", "playlists", "podcasts"] });
     assert.deepEqual(splitPhoneNav(["search", "radio"]), { bar: ["search", "radio"], more: [] });
+  });
+});
+
+describe("opt-in playlist and podcast entries", () => {
+  it("loads only the requested category, preserves the separate views and browses a playlist without a Library tab", async () => {
+    availability(NONE);
+    const { el, hass } = await mountCard({ tabs: ["playlists", "podcasts"], default_tab: "podcasts" }, WIDE, libraryHass());
+    const current = () => contentView(el) as MasshaLibrary;
+    const requested = () => hass.calls.filter(c => c.service === "get_library").map(c => c.data!.media_type);
+    const shows = current();
+    assert.deepEqual(navIds(el), ["nav-playlists", "nav-podcasts"]);
+    assert.equal(shows.list.category, "podcast");
+    assert.equal(shows.shadowRoot!.querySelector("h2")!.textContent, "Podcasts");
+    assert.deepEqual(requested(), ["podcast"]);
+    assert.equal(shows.shadowRoot!.querySelectorAll(".chip").length, 0);
+    inLayout<HTMLElement>(el, "#nav-playlists")!.click();
+    await deepSettle(el);
+    const lists = current();
+    assert.ok(lists !== shows);
+    assert.deepEqual(requested(), ["podcast", "playlist"]);
+    assert.equal(lists.shadowRoot!.querySelector("h2")!.textContent, "Wiedergabelisten");
+    const playlist = rows(lists)[0]!;
+    lists.shadowRoot!.querySelector("massha-media-row")!.shadowRoot!.querySelector<HTMLButtonElement>("button.main")!.click();
+    await deepSettle(el);
+    assert.equal(el.panelNav, "playlists");
+    assert.equal(lists.detail?.target.uri, playlist.uri);
+    const back = lists.shadowRoot!.querySelector<HTMLButtonElement>(".back")!;
+    assert.ok(back.getAttribute("aria-label")!.includes("Wiedergabelisten"));
+    back.click();
+    await deepSettle(el);
+    assert.equal(lists.detail, undefined);
+    el.ctx.openTab("podcasts");
+    await deepSettle(el);
+    assertSame(current(), shows);
+    assert.ok(!hass.calls.some(c => c.service === "play_media"), "navigation never starts playback");
+  });
+
+  it("reaches the optional entries through More without changing the saved category in Library", async () => {
+    availability(NONE);
+    const { el } = await mountCard({ tabs: [...DEFAULT_NAV_IDS, "playlists", "podcasts"], default_tab: "library" }, PHONE, libraryHass());
+    const library = contentView(el) as MasshaLibrary;
+    library.selectCategory("album");
+    await deepSettle(el);
+    inLayout<HTMLButtonElement>(el, "#nav-more")!.click();
+    await deepSettle(el);
+    inLayout<HTMLButtonElement>(el, "#more-podcasts")!.click();
+    await deepSettle(el);
+    assert.equal(el.panelNav, "podcasts");
+    assert.equal((contentView(el) as MasshaLibrary).list.category, "podcast");
+    assert.equal(layoutOf(el).shadowRoot!.querySelector("#nav-more")?.getAttribute("aria-label"), "Mehr, aktuell: Podcasts");
+    el.ctx.openTab("library");
+    await deepSettle(el);
+    assertSame(contentView(el), library);
+    assert.equal(library.list.category, "album");
   });
 });
 

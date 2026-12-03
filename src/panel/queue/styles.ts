@@ -26,7 +26,8 @@ export const queueStyles = css`
     align-items: center;
     gap: 8px;
     min-height: 56px;
-    padding: 8px 8px 4px var(--massha-gutter, 16px);
+    padding: 8px 8px 4px;
+    padding-inline-start: var(--massha-queue-header-start, var(--massha-gutter, 16px));
     box-sizing: border-box;
   }
   .head h2 {

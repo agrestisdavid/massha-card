@@ -11,7 +11,7 @@ import type { MasshaHint } from "../../src/components/hint.ts";
 import type { MasshaCard } from "../../src/massha-card.ts";
 import { MasshaPanelLayout } from "../../src/panel/layout.ts";
 import { containsDeep } from "../../src/panel/layout/focus.ts";
-import { HOME_ICON, navigateTo, type NavigationWindow } from "../../src/panel/layout/nav.ts";
+import { navigateTo, type NavigationWindow } from "../../src/panel/layout/nav.ts";
 import { assertSame } from "../components/same.ts";
 import { $ } from "../helpers/dom.ts";
 import { fakeHass, fixture } from "../helpers/fixtures.ts";
@@ -62,7 +62,8 @@ describe("<massha-panel-layout> structure", () => {
     const layout = layoutOf(el);
     assert.equal(layout.mode, "wide");
     assert.deepEqual(childNames(inLayout(el, ".shell")!), ["div.side", "section.content", "aside.queue", "massha-player-bar.bar"]);
-    assert.deepEqual(childNames(inLayout(el, ".side")!), ["div.home-row", "nav.nav"]);
+    assert.deepEqual(childNames(inLayout(el, ".side")!), ["div.nav-head", "nav.nav", "div.home-row"]);
+    assert.equal(inLayout(el, ".nav-head .brand")?.textContent, "Music Assistant");
     assert.equal(inLayout(el, "nav")!.getAttribute("aria-label"), "Bereiche");
     assert.equal(inLayout(el, "aside")!.getAttribute("aria-label"), "Warteschlange");
     assert.equal(inLayout(el, "aside massha-queue")!.shadowRoot!.querySelector("h2")!.textContent!.trim(), "Warteschlange");
@@ -111,6 +112,44 @@ describe("<massha-panel-layout> structure", () => {
     assert.equal(bar(el).variant, "bar");
     await resize(el, PHONE);
     assert.equal(bar(el).variant, "mini");
+  });
+
+  it("folds the two columns independently without replacing the view or queue", async () => {
+    const { el } = await mountCard({}, WIDE);
+    const control = (col: string) => inLayout<HTMLButtonElement>(el, `.${col} .column-toggle`)!;
+    const view = contentView(el);
+    const q = inLayout<HTMLElement>(el, "massha-queue")!;
+    const shell = inLayout(el, ".shell")!;
+    const toggle = async (col: string) => { control(col).click(); await deepSettle(el); };
+    assert.equal(control("side").getAttribute("aria-expanded"), "true");
+    assert.equal(control("queue").getAttribute("aria-controls"), q.id);
+    assert.equal(control("side").querySelector("ha-icon")?.getAttribute("icon"), "mdi:menu");
+    assert.equal(control("queue").querySelector("ha-icon")?.getAttribute("icon"), "mdi:playlist-music");
+    await toggle("side");
+    assert.ok(shell.hasAttribute("nav-folded"));
+    assert.equal(inLayout<HTMLElement>(el, "nav.nav")!.hidden, false, "folded navigation stays usable");
+    assert.equal(inLayout(el, ".side .home ha-icon")?.getAttribute("icon"), "mdi:home");
+    for (const b of navButtons(el)) {
+      assert.equal(b.title, b.textContent!.trim());
+      assert.equal(b.getAttribute("aria-label"), b.title);
+    }
+    assert.equal(q.hidden, false);
+    await toggle("queue");
+    assert.equal(control("queue").getAttribute("aria-expanded"), "false");
+    assert.ok(q.hidden);
+    assertSame(contentView(el), view);
+    await resize(el, PHONE);
+    assertSame(inLayout(el, ".column-toggle"), null);
+    assert.ok(inLayout(el, "nav.navbar"));
+    await resize(el, TABLET);
+    assert.equal(control("side").getAttribute("aria-expanded"), "false");
+    assertSame(inLayout(el, "massha-queue"), q);
+    await toggle("side");
+    assert.equal(inLayout<HTMLElement>(el, "nav.nav")!.hidden, false);
+    assert.ok(q.hidden);
+    await toggle("queue");
+    assert.equal(q.hidden, false);
+    assertSame(contentView(el), view);
   });
 
   it("English names", async () => {
@@ -183,18 +222,23 @@ describe("<massha-panel-layout> structure", () => {
 });
 
 describe("home link", () => {
-  it("wide: at the top of the navigation column; phone: the top row; text, back chevron, href", async () => {
+  it("wide: at the foot of the sidebar; phone: the top row; accessible label, icon and destination", async () => {
     for (const width of [WIDE, PHONE]) {
       const { el } = await mountCard({}, width);
       const link = inLayout<HTMLAnchorElement>(el, width === WIDE ? ".side .home-row a.home" : ".top a.home")!;
       assert.ok(link, `${width}`);
       assert.equal(link.getAttribute("href"), "/");
       assert.equal(link.textContent!.trim(), "Home Assistant");
-      assert.equal(link.querySelector("ha-icon")!.getAttribute("icon"), HOME_ICON);
+      assert.equal(link.querySelector("ha-icon")!.getAttribute("icon"), "mdi:home");
       assert.equal(link.querySelector("ha-icon")!.getAttribute("aria-hidden"), "true");
       document.body.innerHTML = "";
     }
-    assert.equal(HOME_ICON, "mdi:chevron-left");
+    const custom = await mountCard({ home_icon: "mdi:home-assistant" }, WIDE);
+    const icon = () => inLayout(custom.el, ".side > .home-row:last-child .home ha-icon")?.getAttribute("icon");
+    assert.equal(icon(), "mdi:home-assistant");
+    inLayout<HTMLButtonElement>(custom.el, ".nav-head button")!.click();
+    await deepSettle(custom.el);
+    assert.equal(icon(), "mdi:home-assistant", "folding does not replace the configured icon");
   });
 
   it("one line with an ellipsis (narrow tablet column); the full text is the name and the tooltip", async () => {
@@ -225,6 +269,7 @@ describe("home link", () => {
     const none = await mountCard({ home_path: "" }, WIDE);
     assertSame(inLayout(none.el, "a.home"), null);
     assertSame(inLayout(none.el, ".home-row"), null);
+    assert.equal(inLayout(none.el, ".nav-head .brand")?.textContent, "Music Assistant");
     const phone = await mountCard({ home_path: "" }, PHONE);
     assert.deepEqual(childNames(inLayout(phone.el, ".shell")!), ["section.content", "massha-player-bar.bar", "nav.navbar"]);
   });

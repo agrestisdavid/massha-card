@@ -123,9 +123,10 @@ describe("editor field layout", () => {
 });
 
 describe("editor fields of the home link", () => {
-  it("two text fields after the start view; the title shows its default as placeholder", () => {
+  it("offers a native icon picker alongside the home link text and target", () => {
     const names = buildSchema(en).map((f) => f.name);
-    assert.deepEqual(names.slice(names.indexOf("default_tab"), names.indexOf("default_tab") + 3), ["default_tab", "home_title", "home_path"]);
+    assert.deepEqual(names.slice(names.indexOf("default_tab"), names.indexOf("default_tab") + 4), ["default_tab", "home_title", "home_icon", "home_path"]);
+    assert.deepEqual(field("home_icon").selector, { icon: { placeholder: "mdi:home" } });
     assert.deepEqual(field("home_title").selector, { text: {} });
     assert.equal(field("home_title").default, "Home Assistant");
     assert.deepEqual(field("home_path").selector, { text: {} });
@@ -144,5 +145,8 @@ describe("editor fields of the home link", () => {
     assert.deepEqual(cleanConfig({ type: TYPE }), { type: TYPE }, "no key: nothing written");
     assert.deepEqual(cleanConfig({ type: TYPE, home_title: "Home Assistant" }), { type: TYPE });
     assert.deepEqual(cleanConfig({ type: TYPE, home_title: " Start " }), { type: TYPE, home_title: "Start" });
+    assert.deepEqual(cleanConfig({ type: TYPE, home_icon: " mdi:home-assistant " }), { type: TYPE, home_icon: "mdi:home-assistant" });
+    assert.deepEqual(cleanConfig({ type: TYPE, home_icon: "" }), { type: TYPE });
+    assert.deepEqual(cleanConfig({ type: TYPE, home_icon: "mdi:home" }), { type: TYPE });
   });
 });

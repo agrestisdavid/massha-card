@@ -246,12 +246,16 @@ function placementOf(body) {
     const d = box(surface);
     const direction = getComputedStyle(surface).direction;
     const hit = deepHit(b.centerX, b.centerY);
+    const title = queueHost()?.shadowRoot.querySelector('.head h2');
+    const h = title && visible(title) ? box(title) : null;
+    const gapToTitle = h ? (direction === 'rtl' ? b.left - h.right : h.left - b.right) : null;
+    const besideTitle = h && gapToTitle >= -1 && gapToTitle <= 16 && Math.abs(h.centerY - b.centerY) <= 5;
     const edgeGap = direction === "rtl" ? b.left - d.left : d.right - b.right;
     const side = direction === "rtl"
       ? b.centerX <= d.left + d.width * ${SIDE_QUADRANT}
       : b.centerX >= d.left + d.width * (1 - ${SIDE_QUADRANT});
     return {
-      direction, button: b, dialog: d, edgeGap, side,
+      direction, button: b, dialog: d, edgeGap, side, besideTitle: Boolean(besideTitle), gapToTitle,
       inside: b.left >= d.left - 1 && b.right <= d.right + 1 && b.top >= d.top - 1 && b.bottom <= d.bottom + 1,
       top: b.top - d.top,
       topBand: b.top - d.top <= ${TOP_BAND_PX},
@@ -453,7 +457,7 @@ function placementDetail(placement) {
   if (!placement) return "missing";
   return JSON.stringify({
     direction: placement.direction,
-    gap: Math.round(placement.edgeGap * 10) / 10,
+    gap: Math.round(placement.edgeGap * 10) / 10, titleGap: placement.gapToTitle,
     top: Math.round(placement.top * 10) / 10,
     inside: placement.inside,
     side: placement.side,
@@ -494,7 +498,7 @@ async function runToggleScenario({ open, name, width, height, language, expected
 
     const shownPlacement = await evaluate(page, `return ${placementOf(toggleExpression(label))};`);
     scenario.steps.shownPlacement = shownPlacement;
-    check("the toggle is in the top corner of the fullscreen player", Boolean(shownPlacement?.inside && shownPlacement.topBand && shownPlacement.edgeBand && shownPlacement.side), placementDetail(shownPlacement));
+    check("the shown toggle sits immediately before the queue title", Boolean(shownPlacement?.inside && shownPlacement.topBand && shownPlacement.besideTitle), placementDetail(shownPlacement));
     check("the toggle is not covered by another control or the queue heading", Boolean(shownPlacement?.notCovered), placementDetail(shownPlacement));
 
     if (shots) await page.shot(join(out, `${name}-shown.png`));
@@ -635,7 +639,7 @@ async function runToggleScenario({ open, name, width, height, language, expected
     check("reopening restores the shown split", finalShown.toggleState?.shown === true && finalShown.queueWidth > 0 && Boolean(finalShown.queue?.visible));
     check("the queue stays mounted after the second reopen", finalShown.storedQueue && finalShown.queueHost);
     check("no duplicate queue toggle appears after the second reopen", finalShown.visibleToggleCount === 1 && finalShown.globalVisibleCount === 1);
-    check("the queue toggle remains in the top corner after reopening", Boolean((await evaluate(page, `return ${placementOf(toggleExpression(label))};`))?.inside));
+    check("the queue toggle returns beside the title after reopening", Boolean((await evaluate(page, `return ${placementOf(toggleExpression(label))};`))?.besideTitle));
 
     const finalShell = await closeFullscreen(page);
     scenario.steps.finalShell = finalShell;
@@ -682,6 +686,8 @@ async function runPhoneScenario({ open, name, width, height, language, label, sh
     check("the phone toggle shows the queue", shown.toggleState?.shown === true && Boolean(shown.queue?.visible));
     check("the phone cover gives way to the queue", !shown.coverVisible && shown.queueWidth > 0);
     check("the phone toggle keeps the focus", shown.activeIsToggle);
+    const queuePlacement = await evaluate(page, `return ${placementOf(toggleExpression(label))};`);
+    check("the phone queue toggle is before the title and reachable", queuePlacement?.besideTitle && queuePlacement.notCovered, placementDetail(queuePlacement));
     check("the phone still has one queue toggle", shown.visibleToggleCount === 1 && shown.globalVisibleCount === 1);
     check("showing the phone queue makes no mutating service or media call", sameOperations(first.snapshot, shown.snapshot, { allowReads: true }));
     if (shots) await page.shot(join(out, `${name}-queue.png`));

@@ -34,13 +34,13 @@ describe("locale sources", () => {
     assert.match(context["queue.loading.more"], /earlier or later tracks/i);
   });
 
-  it("guides RTL translators to the correct home-link position and keeps Arabic neutral", async () => {
-    assert.match(context["editor.helper.home_title"], /top of the card.*left in LTR and right in RTL/);
+  it("keeps home-link guidance independent of layout and reading direction", async () => {
+    assert.match(context["editor.helper.home_title"], /position-neutral/);
     const { entries } = await loadCatalogs();
     const hint = entries.get("ar")?.["editor.helper.home_title"];
     if (hint !== undefined) {
-      assert.match(hint, /أعلى البطاقة/);
-      assert.doesNotMatch(hint, /اليسار|اليمين/);
+      assert.match(hint, /\{title\}/);
+      assert.doesNotMatch(hint, /أعلى|اليسار|اليمين/);
     }
   });
 

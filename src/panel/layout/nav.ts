@@ -13,6 +13,8 @@ export const NAV_ICONS: Record<PanelNavId, string> = {
   favorites: "mdi:heart-outline",
   radio: "mdi:radio",
   audiobooks: "mdi:book-open-variant",
+  playlists: "mdi:playlist-play",
+  podcasts: "mdi:podcast",
 };
 
 /** Icon of the "More" entry of the phone navigation bar. */
@@ -20,9 +22,6 @@ export const MORE_ICON = "mdi:dots-horizontal";
 
 /** The phone navigation bar shows at most this many entries, the rest behind "More". */
 export const PHONE_BAR_MAX = 4;
-
-/** Icon of the home link: a back chevron (it leaves the card like a back button). */
-export const HOME_ICON = "mdi:chevron-left";
 
 function isOptional(id: PanelNavId): id is OptionalNavId {
   return (OPTIONAL_NAV_IDS as readonly string[]).includes(id);

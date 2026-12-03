@@ -6,7 +6,8 @@ import { repeat } from "lit/directives/repeat.js";
 import { NEEDS, errorDetail, rawError } from "../api/ma.ts";
 import type { MediaItem } from "../api/types.ts";
 import { rowHassFor } from "./collection-updates.ts";
-import type { HomeAssistant, TabParams } from "../types.ts";
+import { LIBRARY_TAB_CATEGORIES, type LibraryTab, type HomeAssistant, type TabParams } from "../types.ts";
+import { t as tPanel } from "../i18n/panel.ts";
 import "../components/chip-row.ts";
 import "../components/cover.ts";
 import { MENU_EVENT, PLAY_EVENT, fire, type ItemEventDetail, type MenuActionId, type PlayEventDetail } from "../components/events.ts";
@@ -120,11 +121,14 @@ const MENU_MARGIN_PX = 8;
 export class MasshaLibrary extends MasshaPanel {
   static override properties = {
     ...MasshaPanel.properties,
+    section: { attribute: false },
     _category: { state: true },
     _stack: { state: true },
     _sortOpen: { state: true },
   };
 
+  /** Set at creation for a dedicated sidebar entry; the main Library keeps its category chips. */
+  declare section?: LibraryTab;
   /** Active category of the overview. */
   declare _category: LibraryCategory;
   /** Detail levels; empty = overview. */
@@ -136,7 +140,7 @@ export class MasshaLibrary extends MasshaPanel {
   private readonly filterDebounce: Debounced<[LibraryCategory]>;
   /** URI of the last play menu opened from a row of this tab ("Open" there is internal). */
   private menuUri: string | undefined;
-  private pendingFocus: "back" | "sort" | "menu" | "chip" | HTMLElement | undefined;
+  private pendingFocus: "back" | "sort" | "menu" | "overview" | HTMLElement | undefined;
   /** "Load more" had the focus: index of the first new row once it has loaded. */
   private focusAfterMore: number | undefined;
   private restoreScroll = false;
@@ -172,11 +176,15 @@ export class MasshaLibrary extends MasshaPanel {
     if (this._sortOpen) this._sortOpen = false;
   }
 
-  /** Back in a detail view, else the tab stop of the category chips. */
+  private overviewFocusTarget(): HTMLElement | null {
+    return this.renderRoot?.querySelector<HTMLElement>(this.section ? ".section-heading" : ".chip[aria-pressed=true]") ?? null;
+  }
+
+  /** Back in a detail view, else the first overview control. */
   override focus(options?: FocusOptions): void {
     const target = this._stack.length
       ? this.renderRoot?.querySelector<HTMLElement>(".detail .back")
-      : (this.renderRoot?.querySelector<HTMLElement>(".overview .chip[aria-pressed=true]") ?? undefined);
+      : this.overviewFocusTarget();
     if (target) target.focus(options);
     else super.focus(options);
   }
@@ -255,7 +263,7 @@ export class MasshaLibrary extends MasshaPanel {
     this.restoreScroll = true;
     if (this._stack.length) this.pendingFocus = "back";
     else if (popped.opener?.isConnected) this.pendingFocus = popped.opener;
-    else if (hadFocus) this.pendingFocus = "chip";
+    else if (hadFocus) this.pendingFocus = "overview";
   }
 
   private applyParams(): void {
@@ -288,7 +296,7 @@ export class MasshaLibrary extends MasshaPanel {
     this._sortOpen = false;
     if (this._stack.length) this._stack = [];
     else this.saveScroll();
-    const category = filter.mediaType ?? this._category;
+    const category = this.section ? LIBRARY_TAB_CATEGORIES[this.section] : filter.mediaType ?? this._category;
     this._category = category;
     const patch: Partial<ListQuery> = { search: "" };
     if (filter.favorite !== undefined) patch.favorite = filter.favorite;
@@ -329,7 +337,7 @@ export class MasshaLibrary extends MasshaPanel {
   /* ---------------------------------------------------------------- */
 
   selectCategory(category: LibraryCategory): void {
-    if (category === this._category) return;
+    if (this.section || category === this._category) return;
     this.filterDebounce.flush();
     this.saveScroll();
     this._sortOpen = false;
@@ -490,6 +498,7 @@ export class MasshaLibrary extends MasshaPanel {
 
   protected override willUpdate(changed: PropertyValues<this>): void {
     this.rowHass = rowHassFor(this.rowHass, this.hass);
+    if (changed.has("section") && this.section) this._category = LIBRARY_TAB_CATEGORIES[this.section];
     if (changed.has("params")) this.applyParams();
     if (changed.has("hass")) {
       // Config entry not resolvable before the registry arrived: retry once it changes.
@@ -543,7 +552,7 @@ export class MasshaLibrary extends MasshaPanel {
       let target: HTMLElement | null | undefined;
       if (focus === "back") target = this.renderRoot.querySelector<HTMLElement>(".detail .back");
       else if (focus === "sort") target = this.renderRoot.querySelector<HTMLElement>(".sort-btn");
-      else if (focus === "chip") target = this.renderRoot.querySelector<HTMLElement>(".chip[aria-pressed=true]");
+      else if (focus === "overview") target = this.overviewFocusTarget();
       else if (focus === "menu") {
         target =
           this.renderRoot.querySelector<HTMLElement>(".menu-item[aria-checked=true]") ??
@@ -589,9 +598,9 @@ export class MasshaLibrary extends MasshaPanel {
     const order = state.query.orderBy;
     const orderText = t(hass, `sort.${order}`);
     return html`<div class="view overview" ?hidden=${hidden}>
-      <h2 class="visually-hidden">${tc(hass, "tab.library")}</h2>
+      <h2 class=${this.section ? "section-heading" : "visually-hidden"} tabindex=${this.section ? "-1" : nothing}>${this.section ? tPanel(hass, `nav.${this.section}`) : tc(hass, "tab.library")}</h2>
       <div class="top">
-        <massha-chip-row class="chips" role="group" aria-label=${t(hass, "categories.label")}>
+        ${this.section ? nothing : html`<massha-chip-row class="chips" role="group" aria-label=${t(hass, "categories.label")}>
           ${LIBRARY_CATEGORIES.map(
             (c) => html`<button
               class="chip"
@@ -602,7 +611,7 @@ export class MasshaLibrary extends MasshaPanel {
               <span class="chip-pill">${this.categoryLabel(c)}</span>
             </button>`,
           )}
-        </massha-chip-row>
+        </massha-chip-row>`}
         <div class="toolbar" role="group" aria-label=${t(hass, "toolbar.label")}>
           <label class="filter field">
             <ha-icon icon=${LIB_ICONS.filter}></ha-icon>
@@ -755,8 +764,9 @@ export class MasshaLibrary extends MasshaPanel {
     const hass = this.hass;
     const target = entry.target;
     const previous = this._stack[this._stack.length - 2];
-    const backTo = previous ? previous.target.name || previous.target.item.name : t(hass, "back.overview");
-    const backLabel = previous ? t(hass, "back.label", { name: backTo }) : t(hass, "back.overview_label");
+    const backTo = previous ? previous.target.name || previous.target.item.name
+      : this.section ? tPanel(hass, `nav.${this.section}`) : t(hass, "back.overview");
+    const backLabel = previous || this.section ? t(hass, "back.label", { name: backTo }) : t(hass, "back.overview_label");
     const name = target.name || target.item.name;
     const type = tc(hass, `type.${target.mediaType}`);
     return html`<div class="view detail" role="group" aria-label=${t(hass, "detail.label", { type, name })}>

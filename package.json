@@ -1,6 +1,6 @@
 {
   "name": "massha-card",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Browse your Music Assistant library, manage speakers and control playback from a theme-aware Home Assistant dashboard card.",
   "author": "agrestisdavid",

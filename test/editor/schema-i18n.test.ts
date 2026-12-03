@@ -16,7 +16,7 @@ import {
 } from "../../src/editor/schema.ts";
 import enStrings from "../../src/i18n/en.ts";
 import deStrings from "../../src/i18n/locales/de.ts";
-import { NAV_IDS } from "../../src/types.ts";
+import { DEFAULT_NAV_IDS } from "../../src/types.ts";
 
 const de = { locale: { language: "de" }, language: "de" };
 const en = { locale: { language: "en" }, language: "en" };
@@ -32,9 +32,9 @@ describe("editor schema", () => {
     const schema = buildSchema(en);
     assert.deepEqual(
       schema.map((f) => f.name),
-      ["entity", "players", "layout", "tabs", "default_tab", "home_title", "home_path", "search_limit", "advanced"],
+      ["entity", "players", "layout", "tabs", "default_tab", "home_title", "home_icon", "home_path", "search_limit", "advanced"],
     );
-    const advanced = schema[8] as ExpandableField;
+    const advanced = schema.find(f => f.name === "advanced") as ExpandableField;
     assert.equal(advanced.type, "expandable");
     assert.equal(advanced.flatten, true, "config_entry_id must stay a top-level key");
     assert.equal(advanced.expanded, false);
@@ -44,7 +44,7 @@ describe("editor schema", () => {
     );
     assert.deepEqual(
       selectorFields(schema).map((f) => f.name),
-      ["entity", "players", "layout", "tabs", "default_tab", "home_title", "home_path", "search_limit", "panel_height", "config_entry_id"],
+      ["entity", "players", "layout", "tabs", "default_tab", "home_title", "home_icon", "home_path", "search_limit", "panel_height", "config_entry_id"],
     );
   });
 
@@ -57,7 +57,7 @@ describe("editor schema", () => {
     });
   });
 
-  it("offers the six navigation entries as a sortable multi-select with localized names", () => {
+  it("offers the default navigation entries and library shortcuts as a sortable multi-select with localized names", () => {
     const sel = field(buildSchema(de), "tabs").selector.select as Record<string, unknown>;
     assert.equal(sel.multiple, true);
     assert.equal(sel.reorder, true);
@@ -68,11 +68,13 @@ describe("editor schema", () => {
       { value: "favorites", label: "Favoriten" },
       { value: "radio", label: "Radio" },
       { value: "audiobooks", label: "Hörbücher" },
+      { value: "playlists", label: "Wiedergabelisten" },
+      { value: "podcasts", label: "Podcasts" },
     ]);
     const enOptions = (field(buildSchema(en), "tabs").selector.select as { options: { label: string }[] }).options;
     assert.deepEqual(
       enOptions.map((o) => o.label),
-      ["Discover", "Search", "Library", "Favorites", "Radio", "Audiobooks"],
+      ["Discover", "Search", "Library", "Favorites", "Radio", "Audiobooks", "Playlists", "Podcasts"],
     );
   });
 
@@ -81,9 +83,11 @@ describe("editor schema", () => {
     assert.equal(all.mode, "dropdown");
     assert.deepEqual(
       all.options.map((o) => o.value),
-      [...NAV_IDS, "now_playing"],
+      [...DEFAULT_NAV_IDS, "now_playing"],
     );
     assert.equal(all.options.at(-1)!.label, "Now playing (full screen)");
+    const direct = field(buildSchema(de, { tabs: ["podcasts", "playlists"] }), "default_tab").selector.select as { options: { value: string }[] };
+    assert.deepEqual(direct.options.map(o => o.value), ["podcasts", "playlists", "now_playing"]);
     const deOptions = field(buildSchema(de), "default_tab").selector.select as { options: { label: string }[] };
     assert.equal(deOptions.options.at(-1)!.label, "Läuft (Vollbild-Player)");
     const some = field(buildSchema(en, { tabs: ["library", "search"] }), "default_tab").selector.select as {
@@ -108,7 +112,7 @@ describe("editor schema", () => {
   });
 
   it("opens 'Advanced' on request and keys the cache by language, tabs and section state", () => {
-    assert.equal((buildSchema(en, { advancedExpanded: true })[8] as ExpandableField).expanded, true);
+    assert.equal((buildSchema(en, { advancedExpanded: true }).find(f => f.name === "advanced") as ExpandableField).expanded, true);
     const keys = new Set([
       schemaKey(en),
       schemaKey(de),

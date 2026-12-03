@@ -1,13 +1,14 @@
 // Builds the localized HA form schema, including the flattened advanced settings.
 
-import { CARD_FIELDS, DEFAULT_HOME_TITLE, DEFAULT_SEARCH_LIMIT, MAX_SEARCH_LIMIT } from "../config.ts";
+import { CARD_FIELDS, DEFAULT_HOME_ICON, DEFAULT_HOME_TITLE, DEFAULT_SEARCH_LIMIT, MAX_SEARCH_LIMIT } from "../config.ts";
 import { MA_PLATFORM } from "../core/players.ts";
 import { t as tCommon } from "../i18n/common.ts";
+import { t as tPanel } from "../i18n/panel.ts";
 import { isOneOf } from "../core/values.ts";
 import { t } from "../i18n/editor.ts";
 import { languageOf } from "../i18n/index.ts";
 import { TABLET_MIN_PX } from "../panel/layout/mode.ts";
-import { LAYOUT_SETTINGS, NAV_IDS, type HomeAssistant, type PanelNavId } from "../types.ts";
+import { DEFAULT_NAV_IDS, LAYOUT_SETTINGS, NAV_IDS, type HomeAssistant, type PanelNavId } from "../types.ts";
 
 type Hass = Pick<HomeAssistant, "locale" | "language"> | undefined;
 
@@ -45,11 +46,14 @@ export const MA_PLAYER_FILTER = { domain: "media_player", integration: MA_PLATFO
 
 /** Localized navigation entries in the canonical order, or in the order of `tabs`. */
 function tabOptions(hass: Hass, tabs: readonly PanelNavId[] = NAV_IDS): SelectOption[] {
-  return tabs.map((id) => ({ value: id, label: tCommon(hass, `tab.${id}`) }));
+  return tabs.map((id) => ({
+    value: id,
+    label: id === "playlists" || id === "podcasts" ? tPanel(hass, `nav.${id}`) : tCommon(hass, `tab.${id}`),
+  }));
 }
 
 /** Start views: the visible entries, then the full-card player. */
-export function startOptions(hass: Hass, tabs: readonly PanelNavId[] = NAV_IDS): SelectOption[] {
+export function startOptions(hass: Hass, tabs: readonly PanelNavId[] = DEFAULT_NAV_IDS): SelectOption[] {
   return [...tabOptions(hass, tabs), { value: "now_playing", label: t(hass, "start.now_playing") }];
 }
 
@@ -67,7 +71,7 @@ export interface SchemaOptions {
 
 /** Builds the ha-form schema in the language of `hass`. */
 export function buildSchema(hass: Hass, options: SchemaOptions = {}): EditorField[] {
-  const visible = options.tabs && options.tabs.length > 0 ? options.tabs : NAV_IDS;
+  const visible = options.tabs && options.tabs.length > 0 ? options.tabs : DEFAULT_NAV_IDS;
   return [
     { name: "entity", selector: { entity: { filter: { ...MA_PLAYER_FILTER } } } },
     { name: "players", selector: { entity: { multiple: true, reorder: true, filter: { ...MA_PLAYER_FILTER } } } },
@@ -75,6 +79,7 @@ export function buildSchema(hass: Hass, options: SchemaOptions = {}): EditorFiel
     { name: "tabs", selector: { select: { multiple: true, reorder: true, options: tabOptions(hass) } } },
     { name: "default_tab", selector: { select: { mode: "dropdown", options: startOptions(hass, visible) } } },
     { name: "home_title", selector: { text: {} }, default: DEFAULT_HOME_TITLE },
+    { name: "home_icon", selector: { icon: { placeholder: DEFAULT_HOME_ICON } } },
     { name: "home_path", selector: { text: {} } },
     {
       name: "search_limit",
@@ -97,7 +102,7 @@ export function buildSchema(hass: Hass, options: SchemaOptions = {}): EditorFiel
 
 /** Cache key for buildSchema(): language and options. */
 export function schemaKey(hass: Hass, options: SchemaOptions = {}): string {
-  return `${languageOf(hass)}|${(options.tabs ?? NAV_IDS).join(",")}|${options.advancedExpanded ? 1 : 0}`;
+  return `${languageOf(hass)}|${(options.tabs ?? DEFAULT_NAV_IDS).join(",")}|${options.advancedExpanded ? 1 : 0}`;
 }
 
 function isFieldName(name: unknown): name is FieldName {
@@ -110,9 +115,12 @@ export function fieldLabel(hass: Hass, name: string | undefined): string {
   return t(hass, `label.${name}`);
 }
 
+export const HOME_ICON_EXAMPLES = `${DEFAULT_HOME_ICON}, mdi:home-assistant`;
+
 /** Helper text for a schema entry (ha-form `computeHelper`); undefined for unknown names. */
 export function fieldHelper(hass: Hass, name: string | undefined): string | undefined {
   if (!isFieldName(name)) return undefined;
+  if (name === "home_icon") return HOME_ICON_EXAMPLES;
   return t(hass, `helper.${name}`, {
     max: MAX_SEARCH_LIMIT,
     default: DEFAULT_SEARCH_LIMIT,

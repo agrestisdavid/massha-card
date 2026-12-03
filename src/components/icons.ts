@@ -24,6 +24,8 @@ export const ICONS = {
   play: "mdi:play",
   pause: "mdi:pause",
   more: "mdi:dots-vertical",
+  menu: "mdi:menu",
+  queue: "mdi:playlist-music",
   next: "mdi:skip-next",
   previous: "mdi:skip-previous",
   playNext: "mdi:playlist-play",

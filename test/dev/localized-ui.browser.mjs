@@ -43,13 +43,15 @@ test("mixed-direction status follows the metadata's truncation side on all playe
           };
           await settle();
           const bar = describe(query('massha-player-bar').querySelector('.sub'));
-          const queue = describe(query('massha-queue').querySelector('.now .sub'));
+          if (query('massha-queue').querySelector('.now')) throw Error('Duplicate now-playing summary beside the player bar');
           card.openTab('speakers');
           await settle();
           const speakers = describe(card.pool.peek('speakers').shadowRoot.querySelector('.row.selected .status'));
           card.openTab('now_playing');
           await settle();
-          const full = describe(query('massha-now-playing-full').querySelector('.sub'));
+          const overlay = query('massha-now-playing-full');
+          const full = describe(overlay.querySelector('.sub'));
+          const queue = describe(overlay.querySelector('massha-queue').shadowRoot.querySelector('.now .sub'));
           return { bar, queue, speakers, full };
         })()`);
         for (const [surface, line] of Object.entries(lines)) {

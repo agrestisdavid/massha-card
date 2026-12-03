@@ -154,6 +154,18 @@ describe("basic mode (HA 2026.11)", () => {
     assert.equal(m.root().querySelectorAll(".note").length, 1, "once");
   });
 
+  it("can omit the separate current-track summary without removing the next item or current list row", async () => {
+    for (const m of [await mount({ version: "2026.11" }), await mount({})]) {
+      m.el.showNowPlaying = false;
+      await m.el.updateComplete;
+      assertSame(m.root().querySelector(".now"), null);
+      assert.ok(m.root().querySelector(m.el.mode === "basic" ? ".next-row" : ".row.current"));
+      m.el.showNowPlaying = true;
+      await m.el.updateComplete;
+      assert.ok(m.root().querySelector(".now-row"));
+    }
+  });
+
   it("lets basic and full queue metadata follow the text rather than the card direction", async () => {
     const basic = await mount({ version: "2026.11", language: "ar" });
     const full = await mount({ language: "ar" });

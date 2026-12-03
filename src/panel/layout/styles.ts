@@ -68,6 +68,12 @@ export const layoutStyles = [
         "side content queue"
         "bar bar bar";
     }
+    .shell[nav-folded] {
+      --massha-nav-width: 46px;
+    }
+    .shell[queue-folded] {
+      --massha-queue-width: 46px;
+    }
     :host([mode="phone"]) .shell {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto minmax(0, 1fr) auto auto;
@@ -111,9 +117,6 @@ export const layoutStyles = [
       display: flex;
       color: var(--secondary-text-color);
     }
-    .home ha-icon:dir(rtl) {
-      transform: scaleX(-1);
-    }
     /* One line, then an ellipsis (a narrow tablet column, a long home_title); the full text stays
        the link's name and its tooltip (title). */
     .home .home-title {
@@ -142,19 +145,68 @@ export const layoutStyles = [
       flex-direction: column;
       min-width: 0;
       min-height: 0;
-      overflow-y: auto;
-      overscroll-behavior: contain;
       border-inline-end: 1px solid var(--divider-color);
     }
-    /* The link's middle lines up with the search field of the content (16 px + 22 px). */
+    .side .nav {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .nav-head {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      box-sizing: border-box;
+      min-height: 56px;
+      gap: 2px;
+      padding: 4px;
+    }
+    .nav-head .brand {
+      color: var(--primary-text-color);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
     .side .home-row {
       flex: none;
       display: flex;
-      padding: 14px 8px 10px 6px;
-      border-bottom: 1px solid var(--divider-color);
+      align-items: center;
+      padding: 4px;
+      border-block-start: 1px solid var(--divider-color);
     }
-    :host([mode="tablet"]) .side .home-row {
-      padding-inline: 2px 4px;
+    .side .home {
+      gap: 8px;
+    }
+    .shell[nav-folded] .home-row {
+      justify-content: center;
+      padding-inline: 2px;
+    }
+    .shell[nav-folded] .nav-head {
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 0;
+    }
+    .shell[nav-folded] .home {
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      width: 40px;
+      min-height: 40px;
+    }
+    .shell[nav-folded] .brand,
+    .shell[nav-folded] .home-title,
+    .shell[nav-folded] .label {
+      display: none;
+    }
+    .shell[nav-folded] .nav-list {
+      padding-inline: 2px;
+    }
+    .shell[nav-folded] .ind {
+      justify-content: center;
+      padding: 0;
+      gap: 0;
     }
     /* Narrow column: little room at the end, so "Home Assistant" fits from 152 px. */
     :host([mode="tablet"]) .home {
@@ -398,7 +450,14 @@ export const layoutStyles = [
       min-height: 0;
       border-inline-start: 1px solid var(--divider-color);
     }
+    .queue > .column-toggle {
+      position: absolute;
+      z-index: 1;
+      inset-inline-start: 2px;
+      top: 8px;
+    }
     massha-queue {
+      --massha-queue-header-start: 46px;
       flex: 1 1 0;
       min-height: 0;
     }

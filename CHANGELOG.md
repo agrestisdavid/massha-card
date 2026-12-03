@@ -2,6 +2,23 @@
 
 Notable changes are recorded here in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.2] - 2026-12-03
+
+### Added
+
+- Optional `playlists` and `podcasts` navigation entries open those library categories directly, even without the Library tab. Add them to `tabs` or select them in the visual editor; the default navigation is unchanged.
+- `home_icon` sets the icon of the return link, with an icon picker in the visual editor.
+- On larger cards, the menu button folds the navigation into an icon rail with tooltips, and the queue button collapses the queue column independently.
+
+### Changed
+
+- Only the artwork or track information in the player bar opens the full-card player; empty space in the bar no longer does.
+- The sidebar shows the Music Assistant name next to the menu button, and the return link sits at the bottom of the sidebar, also in the icon rail.
+- The side queue no longer repeats the current track above the list.
+- The queue uses the same icon everywhere, and the full-card player's queue button sits beside the queue heading.
+
+[0.1.2]: https://github.com/agrestisdavid/massha-card/releases/tag/v0.1.2
+
 ## [0.1.1] - 2026-12-03
 
 ### Added
