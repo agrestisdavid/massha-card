@@ -7,7 +7,7 @@
 import { MaApiError, errorMessage, type MaApi, type MaApiErrorCode } from "../../api/ma.ts";
 import type { LibraryOrder, LibraryParams, MediaItem } from "../../api/types.ts";
 import { LatestOnly } from "../../core/sequencer.ts";
-import type { CommonKey } from "../../i18n/common.ts";
+import type { CategoryLabel } from "../../i18n/common.ts";
 import { uniqueByUri, type LibraryCategory } from "../library/model.ts";
 
 type GroupView = "tiles" | "list";
@@ -15,7 +15,7 @@ type GroupView = "tiles" | "list";
 interface FavoriteGroup {
   readonly mediaType: LibraryCategory;
   /** Plural name in common.ts. */
-  readonly label: CommonKey;
+  readonly label: CategoryLabel;
   readonly view: GroupView;
   /** Items asked for (the view shows them all; "Show all" leads to the library). */
   readonly limit: number;

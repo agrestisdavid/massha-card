@@ -265,6 +265,20 @@ describe("<massha-search> results", () => {
     assertSame(el.shadowRoot!.querySelector(".more"), null, "12 of limit 20: nothing more");
   });
 
+  for (const [query, groups, announcement] of [
+    ["test track 01", 1, "1 result"],
+    ["test track", 1, "5 results"],
+    ["test tr", 2, "Results in 2 categories"],
+  ] as const) {
+    it(`'All' announces ${announcement} for '${query}'`, async () => {
+      const { el } = await mount({ hass: searchHass(undefined, "en") });
+      await search(el, query);
+      assert.equal(el.filter, "all");
+      assert.equal(headings(el).length, groups);
+      assert.equal($(el, "[role=status][aria-live=polite]").textContent, announcement);
+    });
+  }
+
   it("shows the category's rows from 'All' while the full list loads", async () => {
     let release: (() => void) | undefined;
     const hass = searchHass((call) =>

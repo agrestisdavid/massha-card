@@ -117,10 +117,13 @@ export const scrollRowStyles = css`
     background: color-mix(in srgb, var(--primary-text-color) 8%, ${CARD_BG});
   }
   .scroll-btn.prev {
-    left: 4px;
+    inset-inline-start: 4px;
   }
   .scroll-btn.next {
-    right: 4px;
+    inset-inline-end: 4px;
+  }
+  .scroll-btn ha-icon:dir(rtl) {
+    transform: scaleX(-1);
   }
   @media (hover: hover) and (pointer: fine) {
     .scroll-row:hover .scroll-btn {

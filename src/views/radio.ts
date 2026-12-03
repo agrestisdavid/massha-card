@@ -9,7 +9,7 @@ import { ICONS } from "../components/icons.ts";
 import { fieldStyles } from "../components/styles.ts";
 import { debounce } from "../core/sequencer.ts";
 import { t as td } from "../i18n/discover.ts";
-import { t } from "../i18n/radio.ts";
+import { t, tp } from "../i18n/radio.ts";
 import type { ShelfDef, ShelfState } from "./shelves/shelf.ts";
 import { MasshaShelfView, REFRESH_ICON } from "./shelves/shelf-view.ts";
 import { RADIO_DEBOUNCE_MS, RADIO_SHELVES, StationSearch, isSearchable, normalizeQuery, type RadioShelfId } from "./radio/model.ts";
@@ -266,13 +266,13 @@ export class MasshaRadio extends MasshaShelfView {
       if (search.status === "error") return t(hass, "search.error");
       const count = search.shown?.items.length ?? 0;
       if (search.status !== "ready") return "";
-      return count === 1 ? t(hass, "search.count.one") : t(hass, "search.count.other", { count });
+      return tp(hass, "search.count", count);
     }
     if (this.store.loading) return t(hass, "loading");
     if (!this.store.settled) return "";
     if (this.store.all().some((s) => s.status === "error")) return t(hass, "status.partial");
     const count = this.store.get("mine").items.length;
-    return count === 1 ? t(hass, "count.one") : t(hass, "count.other", { count });
+    return tp(hass, "count", count);
   }
 
   protected override render() {

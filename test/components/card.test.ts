@@ -50,6 +50,18 @@ describe("<massha-card> registration and Lovelace API", () => {
     assert.equal(entry!.preview, false);
   });
 
+  it("scopes HA language and script direction to the card, including a live language change", async () => {
+    const documentDirection = document.dir;
+    const { el } = await card({}, fakeHass({ language: "IW" }));
+    assert.equal(el.getAttribute("lang"), "he");
+    assert.equal(el.getAttribute("dir"), "rtl");
+    assert.equal(document.dir, documentDirection);
+    el.hass = fakeHass({ language: "PT_br" });
+    await el.updateComplete;
+    assert.equal(el.lang, "pt-BR");
+    assert.equal(el.dir, "ltr");
+  });
+
   it("setConfig throws on invalid config", () => {
     const el = document.createElement("massha-card") as MasshaCard;
     assert.throws(() => el.setConfig({ type: "custom:massha-card", tabs: [] as never[] }), /tabs/);

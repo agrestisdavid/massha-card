@@ -7,10 +7,10 @@ coverage/
 *.tgz
 *.tsbuildinfo
 
-# Local deploy target (private; see deploy.config.example.json)
+# Private local configuration (including legacy checkouts)
 deploy.config.json
 
-# Owner-only notes (internal plan, publish checklist, private scan patterns); never committed
+# Owner-only notes, tools and settings; never committed
 private/
 
 # Local credentials and environment (never committed)

@@ -218,7 +218,9 @@ export class MasshaSlider extends LitElement {
 
   private onKeyDown(ev: KeyboardEvent): void {
     if (this.disabled) return;
-    const next = valueForKey(ev.key, this.shownValue, this.min, this.max, this.step, this.keyStep);
+    const rtl = getComputedStyle(this).direction === "rtl";
+    const key = rtl && ev.key === "ArrowLeft" ? "ArrowRight" : rtl && ev.key === "ArrowRight" ? "ArrowLeft" : ev.key;
+    const next = valueForKey(key, this.shownValue, this.min, this.max, this.step, this.keyStep);
     if (next === undefined) return;
     ev.preventDefault();
     this.keying = true;
@@ -288,12 +290,16 @@ export class MasshaSlider extends LitElement {
       --massha-slider-thumb: 14px;
     }
     .slider {
+      --slider-center-x: -50%;
       position: relative;
       height: var(--massha-slider-height);
       touch-action: pan-y;
       cursor: pointer;
       outline: none;
       -webkit-tap-highlight-color: transparent;
+    }
+    .slider:dir(rtl) {
+      --slider-center-x: 50%;
     }
     :host([disabled]) .slider {
       cursor: default;
@@ -320,12 +326,12 @@ export class MasshaSlider extends LitElement {
     .thumb {
       position: absolute;
       top: 50%;
-      left: calc(var(--ratio) * 100%);
+      inset-inline-start: calc(var(--ratio) * 100%);
       width: var(--massha-slider-thumb);
       height: var(--massha-slider-thumb);
       border-radius: 50%;
       background: var(--primary-color);
-      transform: translate(-50%, -50%);
+      transform: translate(var(--slider-center-x), -50%);
       transition: transform 120ms ease;
     }
     :host([disabled]) .thumb {
@@ -333,7 +339,7 @@ export class MasshaSlider extends LitElement {
     }
     .slider:hover .thumb,
     .slider:active .thumb {
-      transform: translate(-50%, -50%) scale(1.2);
+      transform: translate(var(--slider-center-x), -50%) scale(1.2);
     }
     .slider:focus-visible .thumb {
       ${focusRingRule}
@@ -341,8 +347,8 @@ export class MasshaSlider extends LitElement {
     .bubble {
       position: absolute;
       bottom: calc(100% + 2px);
-      left: calc(var(--ratio) * 100%);
-      transform: translateX(-50%);
+      inset-inline-start: calc(var(--ratio) * 100%);
+      transform: translateX(var(--slider-center-x));
       padding: 2px 8px;
       border-radius: 6px;
       /* Labelled, so tinted like a pressed chip instead of filled with the accent. */
@@ -361,7 +367,7 @@ export class MasshaSlider extends LitElement {
       }
       .slider:hover .thumb,
       .slider:active .thumb {
-        transform: translate(-50%, -50%);
+        transform: translate(var(--slider-center-x), -50%);
       }
     }
   `;

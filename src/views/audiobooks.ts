@@ -4,7 +4,8 @@ import { html, nothing, type TemplateResult } from "lit";
 import { errorDetail } from "../api/ma.ts";
 import { ICONS } from "../components/icons.ts";
 import { t as td } from "../i18n/discover.ts";
-import { t } from "../i18n/audiobooks.ts";
+import { t, tp } from "../i18n/audiobooks.ts";
+import { formatNumber } from "../i18n/index.ts";
 import { AUDIOBOOK_SHELVES, type AudiobookShelfId } from "./audiobooks/model.ts";
 import type { ShelfDef } from "./shelves/shelf.ts";
 import { MasshaShelfView, REFRESH_ICON } from "./shelves/shelf-view.ts";
@@ -29,8 +30,9 @@ export class MasshaAudiobooks extends MasshaShelfView {
     if (this.store.all().some((s) => s.status === "error")) return t(hass, "status.partial");
     const all = this.store.get("all");
     const count = all.items.length;
-    if (all.hasMore) return t(hass, "count.other", { count: `${count}+` });
-    return count === 1 ? t(hass, "count.one") : t(hass, "count.other", { count });
+    // A lower bound: there is at least one further item, but the display still says N+.
+    if (all.hasMore) return tp(hass, "count", count + 1, `${formatNumber(hass, count)}+`);
+    return tp(hass, "count", count);
   }
 
   private renderBody(): TemplateResult {

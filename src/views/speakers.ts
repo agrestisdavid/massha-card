@@ -3,6 +3,7 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { ICONS } from "../components/icons.ts";
+import { mediaLine } from "../components/media-line.ts";
 import { MasshaPanel } from "../components/panel.ts";
 import "../components/slider.ts";
 import type { SliderChangeDetail } from "../components/slider.ts";
@@ -215,11 +216,6 @@ export class MasshaSpeakers extends MasshaPanel {
     };
   }
 
-  private statusText(view: SpeakerView): string {
-    const status = t(this.hass, `status.${view.status}`);
-    return view.nowPlaying ? `${status} · ${view.nowPlaying}` : status;
-  }
-
   private renderNotes(view: SpeakerView, selected: boolean, sel: Selection) {
     const hass = this.hass;
     const notes: TemplateResult[] = [];
@@ -357,10 +353,10 @@ export class MasshaSpeakers extends MasshaPanel {
         <span class="icon"><ha-icon icon=${view.icon}></ha-icon></span>
         <span class="text">
           <span class="name-line">
-            <span class="name">${view.name}</span>
+            <span class="name" dir="auto">${view.name}</span>
             ${view.group ? html`<span class="badge" id="bd-${key}">${t(hass, "group.badge")}</span>` : nothing}
           </span>
-          <span class="status" id="st-${key}">${this.statusText(view)}</span>
+          <span class="status" id="st-${key}" dir=${view.nowPlaying ? "auto" : nothing}>${mediaLine(hass, view.nowPlaying ?? "", t(hass, `status.${view.status}`))}</span>
           ${notes.length > 0 ? html`<span class="notes" id="nt-${key}">${notes}</span>` : nothing}
         </span>
       </button>

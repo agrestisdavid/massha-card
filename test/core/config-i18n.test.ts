@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { DEFAULT_SEARCH_LIMIT, validateConfig } from "../../src/config.ts";
-import { commonStrings, t } from "../../src/i18n/common.ts";
+import { t } from "../../src/i18n/common.ts";
 import { format, languageOf } from "../../src/i18n/index.ts";
 
 describe("config validation", () => {
@@ -84,7 +84,8 @@ describe("i18n", () => {
     assert.equal(languageOf({ locale: { language: "de" } }), "de");
     assert.equal(languageOf({ locale: { language: "de-AT" } }), "de");
     assert.equal(languageOf({ language: "de" }), "de");
-    assert.equal(languageOf({ locale: { language: "fr" } }), "en");
+    assert.equal(languageOf({ locale: { language: "fr" } }), "fr");
+    assert.equal(languageOf({ locale: { language: "XX" } }), "en");
     assert.equal(languageOf(undefined), "en");
   });
 
@@ -99,8 +100,4 @@ describe("i18n", () => {
     assert.equal(format("{a} and {b}", { a: 1 }), "1 and {b}");
   });
 
-  it("German has every English key and no empty text", () => {
-    assert.deepEqual(Object.keys(commonStrings.de).sort(), Object.keys(commonStrings.en).sort());
-    for (const [key, value] of Object.entries(commonStrings.de)) assert.ok(value.length > 0, key);
-  });
 });

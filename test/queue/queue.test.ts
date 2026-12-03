@@ -4,10 +4,13 @@
 import "../helpers/dom.ts";
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
+import { catalogs } from "../../src/i18n/catalogs.ts";
+import ja from "../../src/i18n/locales/ja.ts";
+import { packCatalog } from "../../src/i18n/schema.ts";
 import { HINT_STORAGE_KEY } from "../../src/panel/queue.ts";
 import { assertSame } from "../components/same.ts";
 import type { ServiceCall } from "../helpers/fixtures.ts";
-import { LIVING, flush, haError, longQueue, mountQueue, row, rowIndices, sleep, text, type MountedQueue } from "./setup.ts";
+import { LIVING, flush, haError, longQueue, mountQueue, queueResponder, row, rowIndices, sleep, text, type MountedQueue } from "./setup.ts";
 
 const mounted: MountedQueue[] = [];
 async function mount(...args: Parameters<typeof mountQueue>): Promise<MountedQueue> {
@@ -151,6 +154,19 @@ describe("basic mode (HA 2026.11)", () => {
     assert.equal(m.root().querySelectorAll(".note").length, 1, "once");
   });
 
+  it("lets basic and full queue metadata follow the text rather than the card direction", async () => {
+    const basic = await mount({ version: "2026.11", language: "ar" });
+    const full = await mount({ language: "ar" });
+    for (const [root, rowSelector] of [[basic.root(), ".next-row"], [full.root(), ".row.current"]] as const) {
+      for (const group of [".now", rowSelector]) {
+        for (const line of [".name", ".sub"]) {
+          assert.equal(root.querySelector(`${group} ${line}`)?.getAttribute("dir"), "auto", `${group} ${line}`);
+        }
+      }
+      assert.equal(root.querySelector(".scroll")?.hasAttribute("dir"), false);
+    }
+  });
+
   it("the note can be hidden for good; the focus stays in the column", async () => {
     const m = await mount({ version: "2026.11" });
     const dismiss = m.root().querySelector<HTMLButtonElement>(".note .dismiss")!;
@@ -259,6 +275,31 @@ describe("full mode (HA 2026.12)", () => {
     await flush(m.el);
     assert.deepEqual(m.queueCalls().at(-1), { limit: 50, offset: 20 });
     assert.equal(rowIndices(m.root())[0], 20);
+  });
+
+  it("uses a direction-neutral Japanese busy label for earlier and later pages", async (test) => {
+    catalogs.ja = packCatalog(ja);
+    test.after(() => { delete catalogs.ja; });
+    const queues = { [LIVING]: longQueue(500, 120) };
+    const respond = queueResponder(() => queues, true);
+    const pending = new Map<number, ReturnType<typeof deferred<unknown>>>([[20, deferred()], [170, deferred()]]);
+    const m = await mount({ language: "ja", queues, responses: {
+      "music_assistant.get_queue": (call: ServiceCall) => pending.get(Number(call.data?.offset))?.promise ?? respond(call),
+    } });
+    m.root().querySelector<HTMLButtonElement>(".earlier-toggle")!.click();
+    await flush(m.el);
+    for (const [selector, offset] of [[".load-earlier", 20], [".more", 170]] as const) {
+      const button = m.root().querySelector<HTMLButtonElement>(selector)!;
+      button.click();
+      try {
+        await flush(m.el);
+        assert.equal(button.getAttribute("aria-disabled"), "true");
+        assert.equal(text(button, "span"), "追加の曲を読み込み中");
+      } finally {
+        pending.get(offset)!.resolve(respond(m.calls("music_assistant.get_queue").at(-1)!));
+        await flush(m.el);
+      }
+    }
   });
 });
 

@@ -4,6 +4,7 @@
 import { LitElement, css, html, nothing } from "lit";
 import { isRecord } from "../core/values.ts";
 import { t } from "../i18n/editor.ts";
+import { setLocaleAttributes } from "../i18n/languages.ts";
 import type { HomeAssistant } from "../types.ts";
 import { cleanConfig, formData, sameValue, visibleTabs, type ConfigObject } from "./clean.ts";
 import { buildSchema, fieldHelper, fieldLabel, schemaKey, type EditorField, type SchemaOptions } from "./schema.ts";
@@ -112,6 +113,10 @@ export class MasshaCardEditor extends LitElement {
     }
     this._config = next;
     this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: next }, bubbles: true, composed: true }));
+  }
+
+  protected override willUpdate(): void {
+    setLocaleAttributes(this, this.hass);
   }
 
   protected override render() {

@@ -109,7 +109,7 @@ export const libraryStyles = css`
   .menu {
     position: absolute;
     top: calc(100% + 4px);
-    right: 0;
+    inset-inline-end: 0;
     z-index: 3;
     min-width: 13rem;
     max-height: calc(var(--massha-body-height, 26rem) - 6rem);
@@ -183,6 +183,9 @@ export const libraryStyles = css`
     cursor: pointer;
     --mdc-icon-size: 22px;
     -webkit-tap-highlight-color: transparent;
+  }
+  .back ha-icon:dir(rtl) {
+    transform: scaleX(-1);
   }
   .back span {
     overflow: hidden;

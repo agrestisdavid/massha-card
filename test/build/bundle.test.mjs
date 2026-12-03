@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { gzipSync } from "node:zlib";
 import { rollup } from "rollup";
 import config from "../../rollup.config.mjs";
 import { scanPaths, scanText } from "../../tools/check-colors.mjs";
@@ -41,10 +42,19 @@ after(() => {
 describe("build smoke test", () => {
   it("produces a single minified ES module", () => {
     const size = statSync(bundle).size;
-    assert.ok(size > 10_000 && size < 400_000, `unexpected size ${size}`);
+    // Keep all 65 languages in one asset. Allow headroom for translation edits while
+    // capping the size clients may need to download and parse without compression.
+    assert.ok(size > 10_000 && size < 1_900_000, `unexpected raw size: ${size} bytes`);
     const code = readFileSync(bundle, "utf8");
     assert.doesNotMatch(code, /^\s*import\s/m, "no imports left in the bundle");
     assert.doesNotMatch(code, /sourceMappingURL/);
+    assert.doesNotMatch(code, /Card name in the Home Assistant card picker/, "no translator notes");
+  });
+
+  it("fits the gzip transfer budget", () => {
+    // Use Node's default compression to catch transfer-size regressions even below the raw cap.
+    const size = gzipSync(readFileSync(bundle)).length;
+    assert.ok(size < 360_000, `unexpected gzip size: ${size} bytes`);
   });
 
   it("ships the full card license and third-party notices in one preserved comment", () => {

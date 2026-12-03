@@ -408,7 +408,7 @@ export class MasshaTransport extends MasshaPanel {
       @click=${this.onSpeakers}
     >
       <ha-icon class="lead" icon=${icon}></ha-icon>
-      ${name ? html`<span class="pname">${id ? label : t(hass, "speakers.none")}</span>` : nothing}
+      ${name ? html`<span class="pname" dir=${id ? "auto" : nothing}>${id ? label : t(hass, "speakers.none")}</span>` : nothing}
       ${chevron ? html`<ha-icon class="chevron" icon="mdi:chevron-up"></ha-icon>` : nothing}
     </button>`;
   }

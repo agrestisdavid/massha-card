@@ -28,19 +28,14 @@
     "build": "rollup -c",
     "dev": "rollup -c -w",
     "typecheck": "tsc -p tsconfig.json",
+    "i18n:check": "node tools/i18n/check.mjs",
     "test": "node --test --disable-warning=ExperimentalWarning \"test/**/*.test.ts\" \"test/**/*.test.mjs\"",
     "check:colors": "node tools/check-colors.mjs",
     "check:private": "node tools/check-private.mjs",
     "preview": "npm run build && node dev/server.mjs",
     "screenshot": "node tools/screenshot.mjs",
     "screenshots:readme": "node tools/screenshots-readme.mjs",
-    "check:browser": "node tools/check-browser.mjs",
-    "live": "npm run build && node tools/live-preview/server.mjs",
-    "live:shots": "npm run build && node tools/live-preview/shots.mjs",
-    "deploy": "npm run build && node tools/deploy.mjs",
-    "deploy:dry": "npm run build && node tools/deploy.mjs --dry-run",
-    "deploy:status": "node tools/deploy.mjs --status",
-    "deploy:rollback": "node tools/deploy.mjs --rollback"
+    "check:browser": "node tools/check-browser.mjs"
   },
   "dependencies": {
     "lit": "^3.3.3"

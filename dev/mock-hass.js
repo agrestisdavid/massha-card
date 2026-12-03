@@ -94,7 +94,7 @@ function queueItemOf(item, id) {
 
 /**
  * @param fx fixtures from loadFixtures()
- * @param options { language, darkMode, latency, queue: "basic"|"full"|"jump", onLog(entry), onChange(hass) }
+ * @param options { language, darkMode, latency, queue: "basic"|"full"|"jump", queuePaging, onLog(entry), onChange(hass) }
  */
 export function createMockHass(fx, options = {}) {
   const latency = options.latency ?? 150;
@@ -115,7 +115,18 @@ export function createMockHass(fx, options = {}) {
     for (const [id, q] of Object.entries(fx.queue)) {
       const full = fx.queueFull?.[id];
       const { queue_items: list, ...details } = structuredClone(full ?? { ...q, queue_items: [q.current_item, q.next_item].filter(Boolean) });
-      out[id] = { details, list };
+      const current = list[details.current_index];
+      if (options.queuePaging && current) {
+        // Unfolding fetches one page back; leave further pages in both directions.
+        const index = 125;
+        details.current_index = index;
+        const items = Array.from({ length: 250 }, (_, i) => ({
+          ...(i === index ? current : list[i % list.length]), queue_item_id: `paged-${i}`,
+        }));
+        out[id] = { details, list: items };
+      } else {
+        out[id] = { details, list };
+      }
     }
     return out;
   }

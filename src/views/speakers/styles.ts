@@ -37,11 +37,12 @@ export const speakersStyles = css`
   .row.selected::before {
     content: "";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 14px;
     width: 3px;
     height: 28px;
-    border-radius: 0 3px 3px 0;
+    border-start-end-radius: 3px;
+    border-end-end-radius: 3px;
     background: var(--primary-color);
   }
 

@@ -6,11 +6,13 @@ import { NEEDS } from "../api/ma.ts";
 import { SUBTITLE_SEPARATOR } from "../api/normalize.ts";
 import "../components/cover.ts";
 import { FULLSCREEN_EVENT, fire, type ToggleEventDetail } from "../components/events.ts";
-import { isIdleWithMedia, nowPlaying, type NowPlayingInfo } from "../components/player-info.ts";
+import { mediaLine } from "../components/media-line.ts";
+import { isIdleWithMedia, nowPlaying } from "../components/player-info.ts";
 import { iconButtonStyles, menuStyles, textButtonStyles } from "../components/styles.ts";
 import { supports } from "../core/features.ts";
 import { playerName } from "../core/players.ts";
 import { mediaDuration } from "../core/progress.ts";
+import { directionOf, languageOf } from "../i18n/languages.ts";
 import { t as tf } from "../i18n/now-playing-full.ts";
 import { t } from "../i18n/player-bar.ts";
 import type { HassEntity } from "../types.ts";
@@ -166,23 +168,17 @@ export class MasshaPlayerBar extends MasshaTransport {
   private stateText(view: PlayerView): { title: string; sub: string; icon: string } {
     const hass = this.hass;
     const name = this.playerId ? playerName(hass, this.playerId) : "";
+    const rtl = directionOf(languageOf(hass)) === "rtl";
     switch (view) {
       case "none":
-        return { title: t(hass, "none.title"), sub: t(hass, "none.text"), icon: "mdi:speaker-off" };
+        return { title: t(hass, "none.title"), sub: rtl ? tf(hass, "no_player.text") : t(hass, "none.text"), icon: "mdi:speaker-off" };
       case "unavailable":
-        return { title: t(hass, "unavailable.title", { name }), sub: t(hass, "unavailable.text"), icon: "mdi:speaker-off" };
+        return { title: t(hass, "unavailable.title", { name }), sub: rtl ? tf(hass, "unavailable.text") : t(hass, "unavailable.text"), icon: "mdi:speaker-off" };
       case "off":
         return { title: t(hass, "off.title", { name }), sub: "", icon: "mdi:power-off" };
       default:
         return { title: t(hass, "empty.title"), sub: t(hass, "empty.text", { name }), icon: "mdi:music-note-off" };
     }
-  }
-
-  /** "Artist · Album" (mini: the artist); idle with the last medium: "Ready · …". */
-  private subtitle(stateObj: HassEntity, media: NowPlayingInfo): string {
-    const base = this.mini ? (media.artist ?? media.subtitle) : media.subtitle;
-    if (!isIdleWithMedia(stateObj)) return base;
-    return [tf(this.hass, "ready"), base].filter(Boolean).join(SUBTITLE_SEPARATOR);
   }
 
   /** Cover and title as one button that opens the full-card player (every view). */
@@ -191,29 +187,32 @@ export class MasshaPlayerBar extends MasshaTransport {
     let title: string;
     let sub: string;
     let cover: TemplateResult;
-    let quiet = false;
-    if (view === "media") {
+    let ready = "";
+    const hasMedia = view === "media";
+    if (hasMedia) {
       const media = nowPlaying(stateObj)!;
       title = media.title;
-      sub = this.subtitle(stateObj!, media);
+      // "Artist · Album" (mini: just the artist), preceded by "Ready" when idle.
+      sub = this.mini ? (media.artist ?? media.subtitle) : media.subtitle;
+      if (isIdleWithMedia(stateObj)) ready = tf(hass, "ready");
       cover = html`<massha-cover .src=${this.coverSrc(stateObj)} .size=${120} .icon=${"mdi:music"}></massha-cover>`;
     } else {
       const state = this.stateText(view);
       title = state.title;
       sub = state.sub;
-      quiet = true;
       cover = html`<massha-cover .icon=${state.icon}></massha-cover>`;
     }
+    const subtitle = [ready, sub].filter(Boolean).join(SUBTITLE_SEPARATOR);
     return html`<button
       class="open"
       type="button"
-      aria-label=${t(hass, "open.label", { title: [title, sub].filter(Boolean).join(SUBTITLE_SEPARATOR) })}
+      aria-label=${t(hass, "open.label", { title: [title, subtitle].filter(Boolean).join(SUBTITLE_SEPARATOR) })}
       @click=${this.openFullscreen}
     >
       ${cover}
       <span class="text">
-        <span class="title ${quiet ? "quiet" : ""}" title=${title}>${title}</span>
-        ${sub ? html`<span class="sub" title=${sub}>${sub}</span>` : nothing}
+        <span class="title ${hasMedia ? "" : "quiet"}" dir=${hasMedia ? "auto" : nothing} title=${title}>${title}</span>
+        ${subtitle ? html`<span class="sub" dir=${hasMedia && sub ? "auto" : nothing} title=${subtitle}>${mediaLine(hass, sub, ready)}</span>` : nothing}
       </span>
     </button>`;
   }

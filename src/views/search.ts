@@ -14,7 +14,7 @@ import { uniqueKeys } from "../core/keys.ts";
 import { LatestOnly, debounce, type SequencedResult } from "../core/sequencer.ts";
 import { t as tc } from "../i18n/common.ts";
 import { languageOf } from "../i18n/index.ts";
-import { t } from "../i18n/search.ts";
+import { t, tp } from "../i18n/search.ts";
 import type { HomeAssistant } from "../types.ts";
 import {
   DEBOUNCE_MS,
@@ -419,11 +419,13 @@ export class MasshaSearch extends MasshaPanel {
   private show(set: ResultSet): void {
     this._shown = set;
     const preview = previewSize(this.searchLimit);
-    const count = resultCount(set, preview);
-    if (count === 0) this._status = t(this.hass, "status.no_results");
-    else if (set.key.filter === "all") {
-      this._status = t(this.hass, "status.groups", { count: groupResults(set.results, preview).length });
-    } else this._status = count === 1 ? t(this.hass, "status.one_result") : t(this.hass, "status.results", { count });
+    const groups = set.key.filter === "all" ? groupResults(set.results, preview) : undefined;
+    if (groups && groups.length > 1) {
+      this._status = t(this.hass, "status.groups", { count: groups.length });
+      return;
+    }
+    const count = groups ? (groups[0]?.items.length ?? 0) : resultCount(set, preview);
+    this._status = count === 0 ? t(this.hass, "status.no_results") : tp(this.hass, "status.results", count);
   }
 
   private loadMore(): void {

@@ -9,6 +9,7 @@ import type { MediaItem, RawSearchResponse } from "../../src/api/types.ts";
 import type { PlayEventDetail } from "../../src/components/events.ts";
 import { MasshaHint } from "../../src/components/hint.ts";
 import { LONG_PRESS_MS, MasshaMediaRow, resolveTapAction } from "../../src/components/media-row.ts";
+import "../../src/components/media-tile.ts";
 import { MENU_ACTIONS, MasshaPlayMenu, menuActionsFor } from "../../src/components/play-menu.ts";
 import "../../src/components/cover.ts";
 import type { MasshaCover } from "../../src/components/cover.ts";
@@ -68,6 +69,22 @@ describe("<massha-media-row>", () => {
     assert.equal($(el, ".badge").getAttribute("aria-label"), "Explizit");
     assert.equal($(el, ".play").getAttribute("aria-label"), "City Lights abspielen");
     assert.equal($(el, ".more").getAttribute("aria-haspopup"), "menu");
+  });
+
+  it("gives provider titles and subtitles independent directions in rows and tiles", async () => {
+    const item = { ...track, name: "Long title in English", subtitle: "اسم الفنان" };
+    const mediaRow = await row(item, { hass: fakeHass({ language: "ar" }) });
+    const tile = document.createElement("massha-media-tile");
+    Object.assign(tile, { item, hass: mediaRow.hass });
+    document.body.append(tile);
+    await settle(tile);
+    for (const [el, subtitleSelector] of [[mediaRow, ".sub-text"], [tile, ".sub"]] as const) {
+      assert.equal($(el, ".name").getAttribute("dir"), "auto");
+      assert.equal($(el, subtitleSelector).getAttribute("dir"), "auto");
+      assert.equal($(el, ".name").textContent, item.name);
+      assert.equal($(el, subtitleSelector).textContent, item.subtitle);
+      assert.equal($(el, ".main").hasAttribute("dir"), false, "artwork and controls still follow the card");
+    }
   });
 
   it("focus() lands on the main button; the shadow root delegates focus", async () => {
@@ -252,20 +269,29 @@ describe("<massha-play-menu>", () => {
 });
 
 describe("<massha-hint>", () => {
-  it("is a polite live region and hides after the duration", async () => {
+  it("is a polite live region and hides after the duration", async (t) => {
     const el = document.createElement("massha-hint") as MasshaHint;
     document.body.append(el);
-    await settle(el);
+    await el.updateComplete;
     const region = $(el, "[role=status]");
     assert.equal(region.getAttribute("aria-live"), "polite");
+
+    const clock = t.mock.timers;
+    clock.enable({ apis: ["setTimeout"] });
     el.show("Kitchen is unavailable", "warning", 50);
-    await settle(el);
+    await el.updateComplete;
+    await el.updateComplete; // The live-region announcement schedules a second render.
+    clock.tick(49);
     assert.equal(el.visible, true);
+    assert.equal(el.hasAttribute("visible"), true);
     assert.equal(el.getAttribute("level"), "warning");
     assert.match(region.textContent ?? "", /Kitchen is unavailable/);
-    await new Promise((r) => setTimeout(r, 80));
-    await settle(el);
+
+    clock.tick(1);
+    await el.updateComplete;
     assert.equal(el.visible, false);
+    assert.equal(el.hasAttribute("visible"), false);
+    assert.equal(region.textContent, "");
   });
 });
 

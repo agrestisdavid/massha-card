@@ -136,7 +136,7 @@ export const playerBarStyles = css`
   .vol-pop {
     position: absolute;
     z-index: 3;
-    right: 0;
+    inset-inline-end: 0;
     bottom: calc(100% + 8px);
     display: flex;
     align-items: center;

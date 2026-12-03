@@ -394,6 +394,9 @@ export const groupHeadingActions = css`h3 {
   .show-all ha-icon {
     display: flex;
   }
+  .show-all ha-icon:dir(rtl) {
+    transform: scaleX(-1);
+  }
   .show-all:hover {
     color: var(--primary-text-color);
     background: color-mix(in srgb, var(--primary-text-color) 6%, transparent);

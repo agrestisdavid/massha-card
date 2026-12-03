@@ -85,6 +85,44 @@ describe("players: discovery", () => {
     assert.deepEqual(getPlayers({ ...source, devices: { ...source.devices, a: { ...source.devices.a, name: "Zzz" } } }), [z, a]);
   });
 
+  const idleSpeaker = (entity_id: string, friendly_name: string) => ({
+    ...hass.states["media_player.living_room"]!, entity_id, state: "idle",
+    attributes: { friendly_name, mass_player_type: "player" },
+  });
+
+  it("keeps Unicode collation extensions for discovery and the default speaker", () => {
+    const a = "media_player.a", b = "media_player.b";
+    const source = {
+      ...hass,
+      entities: {},
+      states: { [a]: idleSpeaker(a, "Ähre"), [b]: idleSpeaker(b, "Affen") },
+      locale: { language: "de-DE" },
+    };
+    const standard = getPlayers(source);
+    assert.deepEqual(standard, [b, a]);
+    assert.equal(defaultPlayer(source, standard), b);
+
+    const phonebook = { ...source, locale: { language: "de-DE-u-co-phonebk" } };
+    const sorted = getPlayers(phonebook);
+    assert.deepEqual(sorted, [a, b]);
+    assert.equal(defaultPlayer(phonebook, sorted), a);
+    assert.equal(getPlayers({ ...source, locale: { language: "DE-de-u-co-phonebk" } }), sorted);
+  });
+
+  it("falls back to the catalog language for an invalid collation tag", () => {
+    const a = "media_player.a", z = "media_player.z";
+    const source = {
+      ...hass,
+      entities: {},
+      states: { [a]: idleSpeaker(a, "Ångström"), [z]: idleSpeaker(z, "Zulu") },
+      locale: { language: "sv_SE" },
+    };
+    const sorted = getPlayers(source);
+    assert.deepEqual(sorted, [z, a]);
+    assert.equal(defaultPlayer(source, sorted), z);
+    assert.equal(getPlayers({ ...source, locale: { language: "sv" } }), sorted);
+  });
+
   it("works without hass", () => {
     assert.deepEqual(getPlayers(undefined), []);
     assert.deepEqual(getPlayers(undefined, ["media_player.a"]), ["media_player.a"]);

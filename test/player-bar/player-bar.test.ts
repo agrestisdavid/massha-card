@@ -118,6 +118,17 @@ describe("player bar: now playing", () => {
     assert.equal($(en.el, "button.open").getAttribute("aria-label"), "Night Drive · Demo Artist · Night Drive – open full-screen player");
   });
 
+  it("uses the media text direction in both bars, independent of the ready status", async () => {
+    const m = await bar({ playerId: "media_player.studio", language: "ar" });
+    for (const variant of ["bar", "mini"] as const) {
+      m.el.variant = variant;
+      await settle(m.el);
+      assert.equal($(m.el, ".title").getAttribute("dir"), "auto");
+      assert.equal($(m.el, ".sub").getAttribute("dir"), "auto");
+      assert.ok($(m.el, ".sub bdi").textContent?.trim(), "the localized status is isolated");
+    }
+  });
+
   it("the cover button works with the keyboard: a real, focusable button", async () => {
     const { el } = await bar();
     const open = $(el, "button.open") as HTMLButtonElement;

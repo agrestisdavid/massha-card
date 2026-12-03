@@ -26,8 +26,8 @@ import {
 import { canRun } from "../core/guard.ts";
 import { getPlayers } from "../core/players.ts";
 import { LatestOnly, debounce, type Debounced } from "../core/sequencer.ts";
-import { inSentence, t as tc, type CommonKey } from "../i18n/common.ts";
-import { t } from "../i18n/library.ts";
+import { categoryWord, t as tc, type CategoryLabel } from "../i18n/common.ts";
+import { t, tp } from "../i18n/library.ts";
 import { NoPlayerError, loadDetail, type ArtistData, type ContainerData, type DetailData } from "./library/detail.ts";
 import { LibraryListStore, type CategoryState } from "./library/list-store.ts";
 import {
@@ -52,7 +52,7 @@ import { libraryStyles } from "./library/styles.ts";
 const CONTAINER_MENU_ACTIONS: readonly MenuActionId[] = ["next", "add", "replace", "radio"];
 
 /** Plural category names shared with the search (common.ts). */
-const CATEGORY_LABELS: Record<LibraryCategory, CommonKey> = {
+const CATEGORY_LABELS: Record<LibraryCategory, CategoryLabel> = {
   playlist: "types.playlists",
   album: "types.albums",
   artist: "types.artists",
@@ -578,7 +578,7 @@ export class MasshaLibrary extends MasshaPanel {
 
   /** Category name inside a sentence ("Filter playlists"). */
   private categoryWord(category: LibraryCategory): string {
-    return inSentence(this.hass, this.categoryLabel(category));
+    return categoryWord(this.hass, CATEGORY_LABELS[category]);
   }
 
   private renderOverview(hidden: boolean): TemplateResult {
@@ -763,7 +763,7 @@ export class MasshaLibrary extends MasshaPanel {
       <div class="bar">
         <button class="back" type="button" aria-label=${backLabel} @click=${() => this.back()}>
           <ha-icon icon=${LIB_ICONS.back}></ha-icon>
-          <span aria-hidden="true">${backTo}</span>
+          <span aria-hidden="true" dir=${previous ? "auto" : nothing}>${backTo}</span>
         </button>
       </div>
       <div class="scroll" @scroll=${this.onDetailScroll}>
@@ -782,16 +782,14 @@ export class MasshaLibrary extends MasshaPanel {
     // Display only: the API checks again when the button is used.
     const playable = canRun(hass, this.playerId, NEEDS.playMedia).ok;
     const count = container
-      ? container.total === 1
-        ? t(hass, "detail.tracks_one")
-        : t(hass, "detail.tracks_other", { count: container.total })
+      ? tp(hass, "detail.tracks", container.total)
       : "";
     return html`<div class="hero">
       <massha-cover .src=${image} .icon=${typeIcon(target.mediaType)} ?round=${isArtist}></massha-cover>
       <div class="meta">
         <div class="kind">${type}</div>
-        <h2 class="title">${name}</h2>
-        ${!isArtist && target.item.subtitle ? html`<div class="sub">${target.item.subtitle}</div>` : nothing}
+        <h2 class="title" dir="auto">${name}</h2>
+        ${!isArtist && target.item.subtitle ? html`<div class="sub" dir="auto">${target.item.subtitle}</div>` : nothing}
         ${!isArtist ? html`<div class="count">${count || "\u00a0"}</div>` : nothing}
         <div class="actions">
           <button

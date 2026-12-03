@@ -141,8 +141,8 @@ export class MasshaPlayMenu extends LitElement {
         <div class="head" aria-hidden="true">
           <massha-cover .src=${item.image} .icon=${typeIcon(item.mediaType)} ?round=${item.mediaType === "artist"}></massha-cover>
           <div class="text">
-            <div class="name">${item.name}</div>
-            <div class="sub">${item.subtitle || t(this.hass, `type.${item.mediaType}`)}</div>
+            <div class="name" dir="auto">${item.name}</div>
+            <div class="sub" dir=${item.subtitle ? "auto" : nothing}>${item.subtitle || t(this.hass, `type.${item.mediaType}`)}</div>
           </div>
         </div>
         ${menuActionsFor(item, this.actions).map(

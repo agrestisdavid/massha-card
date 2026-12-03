@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { QueueInfo } from "../../src/api/types.ts";
 import { hasMaQueue, isGroupPlayer, mediaKey, nowPlaying, playerStatus } from "../../src/components/player-info.ts";
-import { strings as fullStrings } from "../../src/i18n/now-playing-full.ts";
-import { strings as barStrings } from "../../src/i18n/player-bar.ts";
+import en from "../../src/i18n/en.ts";
+import de from "../../src/i18n/locales/de.ts";
 import {
   SEEK_HOLD_MS,
   SWIPE_CLOSE_PX,
@@ -187,20 +187,19 @@ describe("full player: source line and swipe", () => {
 
 describe("texts of the full player and the player bar", () => {
   it("German and English have the same keys and no empty texts", () => {
-    for (const dict of [fullStrings, barStrings]) {
-      assert.deepEqual(Object.keys(dict.de).sort(), Object.keys(dict.en).sort());
-      for (const lang of ["en", "de"] as const) {
-        for (const [k, v] of Object.entries(dict[lang])) assert.ok(v.trim().length > 0, `${lang}.${k}`);
-      }
+    for (const area of ["now-playing-full.", "player-bar."]) {
+      const entries = (dict: typeof en | typeof de) => Object.entries(dict).filter(([key]) => key.startsWith(area));
+      assert.deepEqual(entries(de).map(([key]) => key).sort(), entries(en).map(([key]) => key).sort());
+      for (const dict of [en, de]) for (const [k, v] of entries(dict)) assert.ok(v.trim(), k);
     }
   });
 
   it("terms: speaker = Lautsprecher, queue = Warteschlange (no 'Player' in German texts except the product term)", () => {
-    for (const dict of [fullStrings, barStrings]) {
-      for (const [k, v] of Object.entries(dict.de)) assert.doesNotMatch(v.replace("Vollbild-Player", ""), /Player/, `de.${k}`);
+    for (const [k, v] of Object.entries(de)) {
+      if (/^(now-playing-full|player-bar)\./.test(k)) assert.doesNotMatch(v.replace("Vollbild-Player", ""), /Player/, `de.${k}`);
     }
-    assert.equal(fullStrings.de.queue, "Warteschlange");
-    assert.equal(fullStrings.de.close, "Vollbild-Player schließen");
-    assert.equal(fullStrings.en.close, "Close full-screen player");
+    assert.equal(de["now-playing-full.queue"], "Warteschlange");
+    assert.equal(de["now-playing-full.close"], "Vollbild-Player schließen");
+    assert.equal(en["now-playing-full.close"], "Close full-screen player");
   });
 });

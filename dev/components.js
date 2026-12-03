@@ -1,8 +1,9 @@
 // Gallery of the shared components (dev only). URL parameters:
-//   theme=light|dark|mocha|latte  lang=de|en  shot=1  menu=1 (opens the play menu)  width=<px>
+//   theme=light|dark|mocha|latte  lang=<HA code>  shot=1  menu=1 (opens the play menu)  width=<px>
 
 import "./shims.js";
 import { THEMES, applyTheme } from "./themes.js";
+import { populateLanguages, previewLanguage } from "./languages.js";
 import { createMockHass, loadFixtures } from "./mock-hass.js";
 import "/dist/massha-card.js";
 // Pure src modules without bare imports are served transpiled by dev/server.mjs.
@@ -15,7 +16,7 @@ import { prepareGallery, showBars, showQueue } from "./panel-gallery.js";
 const params = scenarioParams(location.search);
 const gallery = params.get("gallery") ?? "components";
 const themeName = params.get("theme") ?? "light";
-const lang = params.get("lang") ?? "de";
+const lang = previewLanguage(params.get("lang"));
 if (params.get("shot") === "1") document.body.classList.add("shot");
 if (params.get("width")) document.documentElement.style.setProperty("--stage-width", `${params.get("width")}px`);
 
@@ -29,7 +30,7 @@ function formatTime(seconds) {
 async function main() {
   for (const [key, theme] of Object.entries(THEMES)) $("theme").add(new Option(theme.label, key));
   $("theme").value = themeName;
-  $("lang").value = lang;
+  populateLanguages($("lang"), lang);
   const theme = applyTheme(themeName);
   const fixtures = await loadFixtures();
 
@@ -58,7 +59,7 @@ async function main() {
   Object.assign(menu, { hass: mock.hass, api: card.api, playerId: "media_player.living_room", ctx });
 
   $("theme").addEventListener("change", (ev) => mock.setDarkMode(applyTheme(ev.target.value).darkMode));
-  $("lang").addEventListener("change", (ev) => mock.setLanguage(ev.target.value));
+  $("lang").addEventListener("change", (ev) => mock.setLanguage(previewLanguage(ev.target.value)));
   if (gallery !== "components") {
     document.body.classList.add("panel-gallery");
     const stage = $("gallery");

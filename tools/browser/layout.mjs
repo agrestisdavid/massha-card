@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { rtlChecks } from "./rtl.mjs";
 const PAGE_HELPERS = `
   const card = window.masshaPreview.card;
   const layout = () => card.shadowRoot.querySelector("massha-panel-layout");
@@ -254,5 +255,6 @@ export async function layoutChecks({ open, out }) {
   report.failures = failures;
   writeFileSync(join(out, "layout.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(`layout: ${report.modes.length} mode steps, ${report.stillness.reduce((n, r) => n + r.clicks.length, 0)} navigation clicks, ${report.rows.length} row cases, ${report.center.length} widths`);
+  failures.push(...await rtlChecks({ open, out }));
   return failures;
 }

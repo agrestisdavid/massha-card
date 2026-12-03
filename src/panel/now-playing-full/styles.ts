@@ -4,6 +4,10 @@ import { css } from "lit";
 import { RAIL, focusRingRule } from "../../components/styles.ts";
 
 export const transportStyles = css`
+  /* Skip icons follow the reading order of the transport; the play symbol is unchanged. */
+  :is(.previous, .next) ha-icon:dir(rtl) {
+    transform: scaleX(-1);
+  }
   .icon-btn.active {
     color: var(--primary-color);
   }

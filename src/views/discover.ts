@@ -5,7 +5,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { errorDetail } from "../api/ma.ts";
 import { ICONS } from "../components/icons.ts";
 import { refreshMediaAvailability } from "../core/media-availability.ts";
-import { t } from "../i18n/discover.ts";
+import { t, tp } from "../i18n/discover.ts";
 import { DISCOVER_ROWS, type DiscoverRowId } from "./discover/model.ts";
 import type { ShelfDef, ShelfState } from "./shelves/shelf.ts";
 import { MasshaShelfView, REFRESH_ICON } from "./shelves/shelf-view.ts";
@@ -43,7 +43,7 @@ export class MasshaDiscover extends MasshaShelfView {
     if (!this.store.settled) return "";
     if (states.some((s) => s.status === "error")) return t(hass, "status.partial");
     const count = states.filter((s) => s.items.length > 0).length;
-    return count === 1 ? t(hass, "status.ready.one") : t(hass, "status.ready.other", { count });
+    return tp(hass, "status.ready", count);
   }
 
   private renderBody(states: readonly ShelfState[]): TemplateResult {

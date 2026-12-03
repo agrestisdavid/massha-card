@@ -8,16 +8,14 @@ Use Node.js 24 or newer and npm. From the repository root, run `npm ci`, then `n
 | --- | --- |
 | `npm run build` / `npm run dev` | Build for production / watch and rebuild the development bundle with a source map |
 | `npm run typecheck` | Strict TypeScript checks, no emitted files |
-| `npm test` | Run the Node unit and integration tests, including the mock, deploy and read-only bridge tests |
+| `npm test` | Run the Node unit and integration tests, including tests for the mock preview |
 | `npm run check:colors` | Check `src/` and the built bundle for fixed colors |
 | `npm run check:private` | Check tracked files for private data before a release; see [Releasing](RELEASING.md#privacy-check) |
 | `npm run preview` | Build and start the offline, fixture-backed preview |
+| `npm run i18n:check` | Validate locale keys, plural categories, placeholders and whitespace; see [Translating](TRANSLATING.md) |
 | `npm run screenshot -- --help` | Capture one or more views, sizes and themes from the local preview |
 | `npm run screenshots:readme` | Regenerate just the seven checked-in PNGs in `docs/images/` |
 | `npm run check:browser` | Run the real-browser layout, sizing and player checks |
-| `npm run live` / `npm run live:shots` | Optional read-only preview / private evaluation with a real HA instance; see [Live preview](LIVE-PREVIEW.md) |
-| `npm run deploy:dry` / `npm run deploy` | Build and preview a manual installation without writing to HA / build and install it; see [Deploying](DEPLOY.md) |
-| `npm run deploy:status` / `npm run deploy:rollback` | Read-only check of an installation / restore the previous version |
 
 ## Preview without Home Assistant
 
@@ -37,14 +35,14 @@ Pick a scenario from the preview toolbar or add `?scenario=…` to the URL. Scen
 
 ### Parameters
 
-- **Card:** `tab=discover|search|library|favorites|radio|audiobooks|now_playing`, `nav=<view>` (switch after startup), `config=<URL-encoded JSON>`, `layout=auto|phone|wide`, `lang=de|en`, `width=<card px>`, `height=<CSS length>`, `root=<root font px>`. `shot=1` hides tools and logs.
+- **Card:** `tab=discover|search|library|favorites|radio|audiobooks|now_playing`, `nav=<view>` (switch after startup), `config=<URL-encoded JSON>`, `layout=auto|phone|wide`, `lang=<HA language code>`, `width=<card px>`, `height=<CSS length>`, `root=<root font px>`. `shot=1` hides tools and logs.
 - **Theme:** `theme=light|dark` approximates the corresponding default HA theme. `mocha` and `latte` simulate Catppuccin. `flat-light` and `flat-dark` exercise themes whose secondary background equals the card background and whose divider is weak.
 - **Containers:** `view=sections|masonry|panel` includes a simulated HA toolbar. In sections, `span=1..4` sets the column span and `rows=<n>` sets fixed grid rows. Without `view`, `height=calc(100vh - 16px)` fills a screenshot stage without dashboard chrome.
 - **Search/library:** `search=<term>`, `filter=<result group>`, `library=1`, `recent=<comma-separated terms>`, `more=1`, `open=<album/playlist/artist URI>`, `show=library&filter=<media type>`, `scroll=<px>`. `cover=loading|lan` holds images open or exercises unavailable HTTP thumbnails.
 - **Shelves:** `data=fixtures|demo|empty|loading|error|failall|noradio`. The default without a preset is `fixtures`. `error` fails selected reads, `failall` all catalog reads and `loading` leaves catalog requests pending. `mine=1` adds library stations; `query=<text>` searches in the radio view. `media=radio,audiobooks|none` overrides the navigation availability probe. To replay your own **sanitized** catalog offline, put an untracked `preview-catalog.json` in `dist/` and use `data=snapshot`. Its `library` keys are `<type>:<order>:fav|all` (arrays), its `search` keys `<lowercase query>:<comma-separated types>` (grouped results). Use only publishable synthetic data for screenshots.
 - **Player and panels:** `player=<media_player entity>|none`, `join=<leader>,<member>,…`, `queue=basic|full|jump` (summary, list, list with jump support), `panel=speakers|fullscreen|fullscreen-queue|more`, `then=speakers`.
 
-The [component gallery](http://127.0.0.1:5173/dev/components.html) shows rows, sliders, hints and menus. `menu=1` opens the menu; `hint=<text>&level=info|warning|error` shows a notification. In `scenario=bars|mini`, use `names=long` and `volume=open` (narrow bar). In `scenario=queue`, choose `queue`, `player`, `expanded=1`, `focus=<one-based row>`, `long=<item count>`, `scroll`, `width` and `height`. Reset, next and append are simulated locally. Gallery pages also support `theme`, `lang` and `shot=1`.
+The [component gallery](http://127.0.0.1:5173/dev/components.html) shows rows, sliders, hints and menus. `menu=1` opens the menu; `hint=<text>&level=info|warning|error` shows a notification. In `scenario=bars|mini`, use `names=long` and `volume=open` (narrow bar). In `scenario=queue`, choose `queue`, `player`, `expanded=1`, `focus=<one-based row>`, `long=<item count>`, `scroll`, `width` and `height`. Reset, next and append are simulated locally. Gallery pages also support `theme`, `lang` and `shot=1`. All Home Assistant language codes work in the preview and `npm run screenshot -- --lang <code>`; for RTL try `ar`, `fa`, `he` or `ur`. The layout browser check exercises RTL navigation, scrolling, sliders, queue and speaker controls.
 
 ## Screenshots and real-browser checks
 

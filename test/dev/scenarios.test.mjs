@@ -17,6 +17,24 @@ test("explicit preview parameters override only the requested scenario fields", 
   assert.throws(() => scenarioParams("scenario=missing"), /Unknown scenario/);
 });
 
+test("the paged queue scenario starts far enough into the queue to page in both directions", async () => {
+  const params = scenarioParams("scenario=player-queue-paged");
+  assert.equal(params.get("panel"), "fullscreen-queue");
+  assert.equal(params.get("queuePaging"), "1");
+  const id = "media_player.demo";
+  const item = { queue_item_id: "one", media_item: { uri: "library://track/1" } };
+  const q = { current_index: 0, current_item: item };
+  const fx = { ...fixtures(), queue: { [id]: q }, queueFull: { [id]: { ...q, queue_items: [item] } } };
+  const mock = createMockHass(fx, { queue: params.get("queue"), queuePaging: true, latency: 0 });
+  const response = await mock.hass.callService("music_assistant", "get_queue", { limit: 50, offset: 125 }, { entity_id: id }, false, true);
+  const page = response.response[id];
+  assert.equal(page.current_index, 125);
+  assert.equal(page.items, 250);
+  assert.equal(page.current_item.media_item.uri, item.media_item.uri);
+  assert.equal(page.queue_items.length, 50);
+  assert.equal(new Set(page.queue_items.map(i => i.queue_item_id)).size, 50);
+});
+
 test("the rich, empty and partial failure catalog all use the same mock service", async () => {
   for (const mode of ["demo", "empty", "error", "failall", "noradio"]) {
     const fx = fixtures();

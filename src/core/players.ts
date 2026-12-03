@@ -1,6 +1,7 @@
 // Discovery of Music Assistant players and related registry lookups. Everything here
 // works without admin rights: it only reads hass.states, hass.entities and hass.devices.
 
+import { languageOf } from "../i18n/languages.ts";
 import type { HomeAssistant } from "../types.ts";
 import { isUnavailableState } from "./guard.ts";
 
@@ -23,7 +24,20 @@ export function isMaSpeaker(hass: HomeAssistant, entityId: string, includeHidden
 }
 
 type Registry = Pick<HomeAssistant, "states" | "entities" | "devices">;
-let lastScan: (Registry & { language: string | undefined; result: string[] }) | undefined;
+let lastScan: (Registry & { locale: string; result: string[] }) | undefined;
+
+function collationLocale(hass: HomeAssistant): string {
+  const raw = hass.locale?.language || hass.language;
+  if (raw) {
+    try {
+      // Canonicalize without losing the extensions that Intl.Collator uses for sorting.
+      return Intl.getCanonicalLocales(raw)[0];
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+    }
+  }
+  return languageOf(hass);
+}
 
 /**
  * Players offered by the card.
@@ -36,8 +50,8 @@ export function getPlayers(hass: HomeAssistant | undefined, players?: readonly s
   if (players?.length) return [...new Set(players)];
   if (!hass) return [];
   const { states, entities, devices } = hass;
-  const language = hass.locale?.language;
-  if (lastScan && lastScan.states === states && lastScan.entities === entities && lastScan.devices === devices && lastScan.language === language) {
+  const locale = collationLocale(hass);
+  if (lastScan && lastScan.states === states && lastScan.entities === entities && lastScan.devices === devices && lastScan.locale === locale) {
     return lastScan.result;
   }
   const ids = new Set<string>();
@@ -47,10 +61,9 @@ export function getPlayers(hass: HomeAssistant | undefined, players?: readonly s
   for (const id of Object.keys(hass.states)) {
     if (!ids.has(id) && isMaSpeaker(hass, id)) ids.add(id);
   }
-  const result = [...ids].sort((a, b) =>
-    playerName(hass, a).localeCompare(playerName(hass, b), language),
-  );
-  lastScan = { states, entities, devices, language, result };
+  const collator = new Intl.Collator(locale);
+  const result = [...ids].sort((a, b) => collator.compare(playerName(hass, a), playerName(hass, b)));
+  lastScan = { states, entities, devices, locale, result };
   return result;
 }
 

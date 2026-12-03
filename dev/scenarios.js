@@ -15,6 +15,7 @@ export const scenarios = {
   "speakers-group-player": { panel: "speakers", player: "media_player.everywhere" },
   player: { tab: "discover", panel: "fullscreen" },
   "player-queue": { panel: "fullscreen-queue" },
+  "player-queue-paged": { tab: "discover", panel: "fullscreen-queue", queue: "full", queuePaging: "1" },
   "player-speakers": { panel: "fullscreen", then: "speakers" },
   more: { tab: "radio", panel: "more", media: "radio,audiobooks" },
   bars: { gallery: "bars" },

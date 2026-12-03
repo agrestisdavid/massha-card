@@ -148,8 +148,8 @@ export class MasshaMediaTile extends LitElement {
       >
         <massha-cover .src=${item.image} .size=${300} .icon=${typeIcon(item.mediaType)} ?round=${item.mediaType === "artist"}></massha-cover>
         <span class="text">
-          <span class="name">${item.name}</span>
-          ${subtitle ? html`<span class="sub">${subtitle}</span>` : nothing}
+          <span class="name" dir="auto">${item.name}</span>
+          ${subtitle ? html`<span class="sub" dir=${item.subtitle ? "auto" : nothing}>${subtitle}</span>` : nothing}
         </span>
       </button>
       <button
@@ -237,7 +237,7 @@ export class MasshaMediaTile extends LitElement {
       }
       .more {
         position: absolute;
-        right: 0;
+        inset-inline-end: 0;
         bottom: 2px;
         --mdc-icon-size: 20px;
       }

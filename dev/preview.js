@@ -1,6 +1,7 @@
 // Interactive fixture preview. Parameters and named scenarios: docs/DEVELOPMENT.md.
 import "./shims.js";
 import { THEMES, applyTheme } from "./themes.js";
+import { populateLanguages, previewLanguage } from "./languages.js";
 import { createMockHass, loadFixtures } from "./mock-hass.js";
 import { mediaAvailabilitySource } from "/dist/massha-card.js";
 
@@ -15,7 +16,7 @@ document.documentElement.style.fontSize = `${rootFont}px`;
 
 const state = {
   theme: params.get("theme") ?? "light",
-  lang: params.get("lang") ?? "de",
+  lang: previewLanguage(params.get("lang")),
   tab: params.get("tab") ?? "search",
   width: params.get("width") ?? "",
   layout: params.get("layout") ?? "",
@@ -240,8 +241,16 @@ async function applyPanel(card, mock) {
     else card.openTab(panel === "speakers" ? "speakers" : "now_playing");
     await settle(card, mock);
     if (panel === "fullscreen-queue") {
-      card.pool.peek("now_playing")?.shadowRoot?.querySelector(".queue-toggle")?.click();
+      const player = card.pool.peek("now_playing")?.shadowRoot;
+      player?.querySelector(".queue-toggle")?.click();
       await settle(card, mock);
+      if (params.get("queuePaging") === "1") {
+        const queue = player?.querySelector("massha-queue")?.shadowRoot;
+        queue?.querySelector('.earlier-toggle[aria-expanded="false"]')?.click();
+        await settle(card, mock);
+        const scroll = queue?.querySelector(".scroll");
+        if (scroll) scroll.scrollTop = 0;
+      }
     }
     // then=speakers: the speaker panel on top (e.g. above the full-card player).
     if (params.get("then") === "speakers") {
@@ -268,7 +277,7 @@ async function main() {
   for (const [key, theme] of Object.entries(THEMES)) $("theme").add(new Option(theme.label, key));
   for (const tab of ["discover", "search", "library", "favorites", "radio", "audiobooks", "now_playing"]) $("tab").add(new Option(tab, tab));
   $("theme").value = state.theme;
-  $("lang").value = state.lang;
+  populateLanguages($("lang"), state.lang);
   $("tab").value = state.tab;
   $("width").value = state.width;
   $("layout").value = state.layout;
@@ -302,6 +311,7 @@ async function main() {
     darkMode: theme.darkMode,
     // queue=basic|full|jump: Home Assistant 2026.11 / with get_queue lists / with play_queue_item.
     queue: params.get("queue") ?? "basic",
+    queuePaging: params.get("queuePaging") === "1",
     catalog,
     onLog: addLog,
     onChange: (hass) => {
@@ -323,7 +333,7 @@ async function main() {
     updateUrl();
   });
   $("lang").addEventListener("change", (ev) => {
-    state.lang = ev.target.value;
+    state.lang = previewLanguage(ev.target.value);
     mock.setLanguage(state.lang);
     updateUrl();
   });

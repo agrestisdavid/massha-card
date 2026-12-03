@@ -231,12 +231,12 @@ export class MasshaMediaRow extends LitElement {
         >
           <massha-cover .src=${item.image} .icon=${typeIcon(item.mediaType)} ?round=${item.mediaType === "artist"}></massha-cover>
           <span class="text">
-            <span class="name">${item.name}</span>
+            <span class="name" dir="auto">${item.name}</span>
             <span class="sub">
               ${item.explicit
                 ? html`<span class="badge" role="img" aria-label=${t(this.hass, "label.explicit")}>E</span>`
                 : nothing}
-              <span class="sub-text">${subtitle}</span>
+              <span class="sub-text" dir=${item.subtitle ? "auto" : nothing}>${subtitle}</span>
             </span>
           </span>
         </button>

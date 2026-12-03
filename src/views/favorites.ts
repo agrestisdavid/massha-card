@@ -11,8 +11,8 @@ import { MasshaPanel } from "../components/panel.ts";
 import { scrollRow, scrollRowStyles } from "../components/scroll-row.ts";
 import { collectionStyles, iconButtonStyles, placeholderStyles, skeletonStyles, textButtonStyles, visuallyHidden } from "../components/styles.ts";
 import { collectionHassRelevant, rowHassFor } from "./collection-updates.ts";
-import { inSentence, t as tc } from "../i18n/common.ts";
-import { t } from "../i18n/favorites.ts";
+import { categoryWord, t as tc } from "../i18n/common.ts";
+import { t, tp } from "../i18n/favorites.ts";
 import type { LibraryCategory } from "./library/model.ts";
 import type { HomeAssistant } from "../types.ts";
 import { FavoritesStore, groupDisplay, type GroupState } from "./favorites/model.ts";
@@ -188,7 +188,7 @@ export class MasshaFavorites extends MasshaPanel {
           ? html`<button
               class="show-all"
               type="button"
-              aria-label=${t(hass, "show_all.label", { type: inSentence(hass, label) })}
+              aria-label=${t(hass, "show_all.label", { type: categoryWord(hass, state.group.label) })}
               @click=${() => this.showAll(mediaType)}
             >
               <span>${t(hass, "show_all")}</span><ha-icon icon=${ICONS.open}></ha-icon>
@@ -205,7 +205,7 @@ export class MasshaFavorites extends MasshaPanel {
     if (!this.store.settled) return "";
     if (states.some((s) => s.status === "error")) return t(hass, "status.partial");
     const count = states.reduce((sum, s) => sum + s.items.length, 0);
-    return count === 1 ? t(hass, "count.one") : t(hass, "count.other", { count });
+    return tp(hass, "count", count);
   }
 
   private renderBody(states: readonly GroupState[]): TemplateResult {

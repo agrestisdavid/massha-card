@@ -13,7 +13,7 @@ The card uses your existing **Home Assistant connection**: no Music Assistant to
 - **Find something to play.** Search across providers, browse albums and playlists, revisit favorites, or use Discover for recently played, newly added and less-heard music. Radio and Audiobooks appear only when stations or books are found in your library or from a provider.
 - **See what's next.** Tap the player bar to open the full-card player. On larger cards the queue sits alongside the artwork; on a phone you can switch between the two.
 - **Move the music.** Open Speakers from the player to choose an output, adjust volume, group compatible speakers or transfer the queue. Controls check the current entity state and supported features when pressed, so a stale button won't send an unsupported command.
-- **Use a keyboard or screen reader.** Controls have accessible names; arrow keys navigate chip rows, Escape closes overlays and focus returns to the opener. The UI follows Home Assistant's language (German or English, with English as the fallback).
+- **Use a keyboard or screen reader.** Controls have accessible names; arrow keys navigate chip rows, Escape closes overlays and focus returns to the opener. The UI follows Home Assistant’s language and supports [all Home Assistant frontend languages](docs/TRANSLATING.md), with English as the fallback.
 
 | Search | Full-card player | Speakers |
 | --- | --- | --- |

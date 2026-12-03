@@ -206,6 +206,9 @@ export const queueStyles = css`
   .earlier-toggle ha-icon {
     display: flex;
   }
+  .earlier-toggle[aria-expanded="false"] ha-icon:dir(rtl) {
+    transform: scaleX(-1);
+  }
   .list {
     position: relative;
     margin: 0;
@@ -289,11 +292,12 @@ export const queueStyles = css`
   .row.current .row-body::before {
     content: "";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 14px;
     width: 3px;
     height: 28px;
-    border-radius: 0 3px 3px 0;
+    border-start-end-radius: 3px;
+    border-end-end-radius: 3px;
     background: var(--primary-color);
   }
   .row.current button.row-body:hover,

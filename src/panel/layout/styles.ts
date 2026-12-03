@@ -111,6 +111,9 @@ export const layoutStyles = [
       display: flex;
       color: var(--secondary-text-color);
     }
+    .home ha-icon:dir(rtl) {
+      transform: scaleX(-1);
+    }
     /* One line, then an ellipsis (a narrow tablet column, a long home_title); the full text stays
        the link's name and its tooltip (title). */
     .home .home-title {
@@ -141,7 +144,7 @@ export const layoutStyles = [
       min-height: 0;
       overflow-y: auto;
       overscroll-behavior: contain;
-      border-right: 1px solid var(--divider-color);
+      border-inline-end: 1px solid var(--divider-color);
     }
     /* The link's middle lines up with the search field of the content (16 px + 22 px). */
     .side .home-row {
@@ -393,7 +396,7 @@ export const layoutStyles = [
       flex-direction: column;
       min-width: 0;
       min-height: 0;
-      border-left: 1px solid var(--divider-color);
+      border-inline-start: 1px solid var(--divider-color);
     }
     massha-queue {
       flex: 1 1 0;
@@ -448,7 +451,7 @@ export const layoutStyles = [
     :host([mode="phone"]) .speakers-scrim {
       background: color-mix(in srgb, var(--primary-background-color) 70%, transparent);
     }
-    /* Wide and tablet: bottom right, just above the player bar (grid row 1 = the columns). */
+    /* Wide and tablet: bottom inline-end, just above the player bar (grid row 1 = the columns). */
     .speakers {
       grid-row: 1;
       grid-column: 1 / -1;
@@ -459,7 +462,8 @@ export const layoutStyles = [
       flex-direction: column;
       width: min(${px(SPEAKERS_WIDTH_PX)}, calc(100% - 24px));
       max-height: calc(100% - 16px);
-      margin: 0 12px 8px 0;
+      margin-block-end: 8px;
+      margin-inline-end: 12px;
       overflow: hidden;
     }
     /* Phone: a bottom sheet over the full width, also over mini player and navigation. */

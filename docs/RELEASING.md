@@ -8,10 +8,13 @@
    npm ci
    npm run typecheck
    npm test
+   npm run i18n:check -- --require-all
    npm run build
    npm run check:colors
    npm run check:private
    ```
+
+   Both CI and the release workflow require all supported language catalogs after the tests.
 
    Check the mock preview, README images and `dist/massha-card.js`. Review screenshots visually: the privacy scan is not OCR and does not inspect binary metadata. See [Development](DEVELOPMENT.md) for the preview.
 4. Commit, review and merge. On the exact commit to publish, run `node tools/check-private.mjs --ref HEAD`. Verify that the GitHub repository is public, has a description and topics, and has issues enabled for HACS validation.

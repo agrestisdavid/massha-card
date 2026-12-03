@@ -9,6 +9,7 @@ import type { QueueInfo, QueueItem } from "../api/types.ts";
 import "../components/cover.ts";
 import { coverSource, hasMaQueue, isIdleWithMedia, mediaKey, nowPlaying, queueKey } from "../components/player-info.ts";
 import { ICONS, typeIcon } from "../components/icons.ts";
+import { mediaLine } from "../components/media-line.ts";
 import { MasshaPanel } from "../components/panel.ts";
 import { iconButtonStyles, placeholderStyles, skeletonStyles, textButtonStyles, visuallyHidden } from "../components/styles.ts";
 import { queueItems as announcesQueueItems } from "../core/capabilities.ts";
@@ -17,8 +18,8 @@ import { isUnavailableState } from "../core/guard.ts";
 import { playerName } from "../core/players.ts";
 import { formatTime } from "../core/progress.ts";
 import { LatestOnly } from "../core/sequencer.ts";
-import { languageOf } from "../i18n/index.ts";
-import { t } from "../i18n/queue.ts";
+import { formatNumber, languageOf } from "../i18n/index.ts";
+import { t, tp } from "../i18n/queue.ts";
 import type { HassEntity, HomeAssistant } from "../types.ts";
 import {
   PAGE_SIZE,
@@ -580,7 +581,7 @@ export class MasshaQueue extends MasshaPanel {
     return html`<div class="head">
       <h2 tabindex="-1">${t(hass, "title")}</h2>
       ${count !== undefined && count > 0
-        ? html`<span class="count" aria-hidden="true">${t(hass, count === 1 ? "short.one" : "short", { count })}</span>`
+        ? html`<span class="count" aria-hidden="true">${tp(hass, "short", count)}</span>`
         : nothing}
       ${stateObj && info && this._status === "ready" && supports(stateObj, NEEDS.clearPlaylist) ? this.renderClear(info) : nothing}
     </div>`;
@@ -608,15 +609,16 @@ export class MasshaQueue extends MasshaPanel {
     const media = nowPlaying(stateObj);
     if (!media) return nothing;
     const artist = media.artist ?? media.subtitle;
-    const sub = isIdleWithMedia(stateObj) ? [t(hass, "ready"), artist].filter(Boolean).join(SUBTITLE_SEPARATOR) : artist;
+    const ready = isIdleWithMedia(stateObj) ? t(hass, "ready") : "";
+    const sub = [ready, artist].filter(Boolean).join(SUBTITLE_SEPARATOR);
     const cover = coverSource(stateObj, this.api?.peekQueue(this.playerId, queueKey(this.playerId, stateObj)));
     return html`<div class="now">
       <h3 class="label">${t(hass, "now_playing")}</h3>
       <div class="now-row">
         <massha-cover .src=${cover} .size=${120} .icon=${"mdi:music"}></massha-cover>
         <div class="titles">
-          <span class="name" title=${media.title}>${media.title}</span>
-          ${sub ? html`<span class="sub" title=${sub}>${sub}</span>` : nothing}
+          <span class="name" dir="auto" title=${media.title}>${media.title}</span>
+          ${sub ? html`<span class="sub" dir=${artist ? "auto" : nothing} title=${sub}>${mediaLine(hass, artist, ready)}</span>` : nothing}
         </div>
       </div>
     </div>`;
@@ -634,7 +636,7 @@ export class MasshaQueue extends MasshaPanel {
   }
 
   private countText(count: number): string {
-    return count === 1 ? t(this.hass, "count.one") : t(this.hass, "count", { count });
+    return tp(this.hass, "count", count);
   }
 
   private renderBasic(info: QueueInfo) {
@@ -649,8 +651,8 @@ export class MasshaQueue extends MasshaPanel {
           ${name
             ? html`<massha-cover .src=${next?.media?.image} .size=${120} .icon=${typeIcon(next?.media?.mediaType)}></massha-cover>
                 <div class="titles">
-                  <span class="name" title=${name}>${name}</span>
-                  ${sub ? html`<span class="sub" title=${sub}>${sub}</span>` : nothing}
+                  <span class="name" dir="auto" title=${name}>${name}</span>
+                  ${sub ? html`<span class="sub" dir="auto" title=${sub}>${sub}</span>` : nothing}
                 </div>`
             : html`<span class="sub">${t(hass, "next_up.none")}</span>`}
         </div>
@@ -680,15 +682,15 @@ export class MasshaQueue extends MasshaPanel {
     const sub = item.media?.subtitle ?? "";
     const duration = item.duration !== undefined ? formatTime(item.duration) : "";
     return html`<span class="pos" aria-hidden="true">
-        ${current ? html`<ha-icon icon="mdi:volume-high"></ha-icon>` : index + 1}
+        ${current ? html`<ha-icon icon="mdi:volume-high"></ha-icon>` : formatNumber(hass, index + 1)}
       </span>
       ${jump
         ? nothing
         : html`<span class="visually-hidden">${t(hass, current ? "row.current" : "row.position", { position: index + 1 })}</span>`}
       <massha-cover .src=${item.media?.image} .size=${120} .icon=${typeIcon(item.media?.mediaType)}></massha-cover>
       <span class="titles">
-        <span class="name">${name}</span>
-        ${sub ? html`<span class="sub">${sub}</span>` : nothing}
+        <span class="name" dir="auto">${name}</span>
+        ${sub ? html`<span class="sub" dir="auto">${sub}</span>` : nothing}
       </span>
       ${duration ? html`<span class="dur" aria-hidden=${jump ? "true" : nothing}>${duration}</span>` : nothing}`;
   }
@@ -702,7 +704,7 @@ export class MasshaQueue extends MasshaPanel {
     const rovingAbs = this.rovingIndex(list, from, to);
     const indices = renderedIndices(window, jump && rovingAbs !== undefined ? rovingAbs - from : undefined).map((i) => i + from);
     const current = list.currentIndex;
-    const label = list.total === 1 ? t(hass, "list.label_one") : t(hass, "list.label", { count: list.total });
+    const label = tp(hass, "list.label", list.total);
     return html`<div
       class="list"
       role="list"

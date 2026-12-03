@@ -18,7 +18,7 @@ const help = `Usage: npm run screenshot -- [options]
   --layout <mode>         auto, wide or phone
   --query <querystring>   override preview parameters (see docs/DEVELOPMENT.md)
   --config <json>         additional Lovelace card config
-  --lang <de|en>          card language (default de)
+  --lang <HA code>        card language, e.g. de, es-419 or ar (default de)
   --scale <number>        device scale (default 1)
   --stable 1              freeze playback time and reduce motion
   --prefix <text>         filename prefix (default shot); --state adds a label

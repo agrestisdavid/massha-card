@@ -22,7 +22,7 @@ function findBrowser(explicit) {
   return candidates.find((path) => existsSync(path));
 }
 
-// Only the Node bridge authenticates to HA. Windows environment names are case-insensitive.
+// Do not pass an inherited Home Assistant credential to Chrome. Windows environment names are case-insensitive.
 export function browserEnvironment(env) {
   return Object.fromEntries(Object.entries(env).filter(([key]) => key.toUpperCase() !== "HOMEASSISTANT_TOKEN"));
 }
@@ -125,7 +125,7 @@ async function evaluate(cdp, sessionId, expression) {
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-/** One isolated browser profile per run. Live preview has its own server and never uses the fixture server. */
+/** One isolated browser profile per run. */
 export async function withBrowser({ chrome = process.env.CHROME_PATH, stable = false, hideScrollbars = true } = {}, run) {
   const executable = findBrowser(chrome);
   if (!executable) throw new Error("no Chrome/Edge/Chromium found; set CHROME_PATH or --chrome");

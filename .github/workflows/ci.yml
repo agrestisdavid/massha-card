@@ -20,6 +20,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - run: npm run i18n:check -- --require-all
       - run: npm run build
       - run: npm run check:colors
       - run: node tools/check-private.mjs

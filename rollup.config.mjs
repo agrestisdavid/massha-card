@@ -3,6 +3,7 @@ import { nodeResolve } from "@rollup/plugin-node-resolve";
 import esbuild, { minify } from "rollup-plugin-esbuild";
 import { readLicenseBanner } from "./tools/license-banner.mjs";
 import { minifyLitTemplates } from "./tools/minify-templates.mjs";
+import { bundleLocales } from "./tools/i18n/rollup.mjs";
 
 const banner = readLicenseBanner(import.meta.dirname);
 const watch = Boolean(process.env.ROLLUP_WATCH);
@@ -17,6 +18,7 @@ export default {
     inlineDynamicImports: true,
   },
   plugins: [
+    bundleLocales(),
     // Browser builds of Lit only; never the Node/SSR builds.
     nodeResolve({ browser: true }),
     // TypeScript -> JavaScript only; the template tags keep their names for the next step.

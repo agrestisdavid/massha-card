@@ -92,7 +92,7 @@ const tabStyles = css`
   .knob {
     position: absolute;
     top: 50%;
-    left: 3px;
+    inset-inline-start: 3px;
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -112,6 +112,9 @@ const tabStyles = css`
     height: 12px;
     background: var(--primary-text-color);
     transform: translate(13px, -50%);
+  }
+  .lib[aria-checked="true"] .knob:dir(rtl) {
+    transform: translate(-13px, -50%);
   }
 
   /* Hairline under the sticky area while results scroll beneath it (no layout change). */

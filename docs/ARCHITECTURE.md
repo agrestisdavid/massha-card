@@ -38,7 +38,9 @@ Views call `ctx.openTab("library", params)` to open an item or a filtered list:
 
 `panel/layout/size.ts` computes height independently of rendered content. Panel views supply the height. Sections default to full width and automatic rows; a fixed row count supplies height (`rows × 64 − 8` px, six-row minimum by default). Otherwise `panel_height` wins over the automatic height. Auto height is `width × 1.95` on phones and `width ÷ 1.6` with columns, capped by the available viewport below the header minus 48 px, but not below 376 or 504 px respectively. Masonry's `getCardSize()` reports the estimated height in 50 px units.
 
-Styles in `src/` use HA theme variables rather than fixed colors. Shared surface and interaction colors in `components/styles.ts` mix theme colors so controls remain distinguishable even when two theme backgrounds coincide. `src/i18n/` pairs English and German dictionaries by feature, including accessible names and editor help; the compiler checks the German keys against English. The language comes from the HA locale, with English as fallback.
+Styles in `src/` use HA theme variables rather than fixed colors. Shared surface and interaction colors in `components/styles.ts` mix theme colors so controls remain distinguishable even when two theme backgrounds coincide.
+
+`src/i18n/en.ts` defines the typed, flat message keys; feature wrappers expose `t` for text and `tp` for plural messages. Other languages live in one file each under `src/i18n/locales/`. Rollup validates the files and embeds only their ordered values in the single JS asset. Translator notes are not bundled. The card and editor scope `lang` and `dir` to their hosts. Locale resolution uses `hass.locale.language` (or `hass.language`) and resolves aliases before falling back to shorter codes. Message lookup falls back per key via the base catalog to English. `Intl.PluralRules` selects forms for the catalog supplying the text; `Intl.NumberFormat` formats displayed numbers for the resolved locale, without changing playback times. See [Translating](TRANSLATING.md).
 
 ## Verifying changes
 

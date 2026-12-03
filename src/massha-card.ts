@@ -32,6 +32,7 @@ import {
 } from "./core/media-availability.ts";
 import { defaultPlayer, findFavoriteButton, getPlayers, resolveConfigEntryId } from "./core/players.ts";
 import { t } from "./i18n/common.ts";
+import { setLocaleAttributes } from "./i18n/languages.ts";
 import { LAYOUT_TAG, type MasshaPanelLayout } from "./panel/layout.ts";
 import { activeIn } from "./panel/layout/focus.ts";
 import { isColumnsMode, pickMode, type LayoutMode } from "./panel/layout/mode.ts";
@@ -600,6 +601,7 @@ export class MasshaCard extends LitElement {
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
+    if (!this.lang || changed.has("hass")) setLocaleAttributes(this, this.hass);
     if (changed.has("hass") || changed.has("_config") || changed.has("_playerId")) {
       const players = this.players();
       const current = this._playerId;

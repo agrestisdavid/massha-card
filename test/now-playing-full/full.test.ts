@@ -556,6 +556,13 @@ describe("full player: language", () => {
     assert.equal($(studio.el, ".queue-toggle").getAttribute("aria-label"), "Queue");
   });
 
+  it("uses separate directions for the media title and artist/album line", async () => {
+    const { el } = await full({ language: "ar" });
+    assert.equal($(el, ".titles .title").getAttribute("dir"), "auto");
+    assert.equal($(el, ".titles .sub").getAttribute("dir"), "auto");
+    assert.equal($(el, ".titles").hasAttribute("dir"), false, "favorite control keeps the card direction");
+  });
+
   it("a new hass object with another language re-renders", async () => {
     const m = await full();
     await m.setHass(fakeHass({ language: "en", responses: { "music_assistant.get_queue": queueResponder() } }));

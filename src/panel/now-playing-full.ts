@@ -5,6 +5,7 @@ import { NEEDS } from "../api/ma.ts";
 import { SUBTITLE_SEPARATOR } from "../api/normalize.ts";
 import "../components/cover.ts";
 import { FULLSCREEN_EVENT, fire, type ToggleEventDetail } from "../components/events.ts";
+import { mediaLine } from "../components/media-line.ts";
 import { hasMaQueue, isIdleWithMedia, nowPlaying } from "../components/player-info.ts";
 import { ICONS } from "../components/icons.ts";
 import {
@@ -199,7 +200,7 @@ export class MasshaNowPlayingFull extends MasshaTransport {
         <ha-icon icon="mdi:chevron-down"></ha-icon>
       </button>
       <div class="where">
-        <span class="where-name" title=${name || nothing}>${name || t(hass, "heading")}</span>
+        <span class="where-name" dir=${name ? "auto" : nothing} title=${name || nothing}>${name || t(hass, "heading")}</span>
         ${source ? html`<span class="where-source" title=${source}>${source}</span>` : nothing}
       </div>
       <span class="head-end" aria-hidden="true"></span>
@@ -261,11 +262,12 @@ export class MasshaNowPlayingFull extends MasshaTransport {
   private renderTitles(stateObj: HassEntity) {
     const media = nowPlaying(stateObj)!;
     // Ready with the last medium: the title stays (Play resumes), the subtitle says "Ready".
-    const sub = isIdleWithMedia(stateObj) ? [t(this.hass, "ready"), media.subtitle].filter(Boolean).join(SUBTITLE_SEPARATOR) : media.subtitle;
+    const ready = isIdleWithMedia(stateObj) ? t(this.hass, "ready") : "";
+    const sub = [ready, media.subtitle].filter(Boolean).join(SUBTITLE_SEPARATOR);
     return html`<div class="titles">
       <div class="text">
-        <div class="title" title=${media.title}>${media.title}</div>
-        <div class="sub" title=${sub || nothing}>${sub}</div>
+        <div class="title" dir="auto" title=${media.title}>${media.title}</div>
+        <div class="sub" dir=${media.subtitle ? "auto" : nothing} title=${sub || nothing}>${mediaLine(this.hass, media.subtitle, ready)}</div>
       </div>
       ${this.renderFavorite(stateObj)}
     </div>`;

@@ -14,7 +14,8 @@ import {
   type ExpandableField,
   type SelectorField,
 } from "../../src/editor/schema.ts";
-import { editorStrings } from "../../src/i18n/editor.ts";
+import enStrings from "../../src/i18n/en.ts";
+import deStrings from "../../src/i18n/locales/de.ts";
 import { NAV_IDS } from "../../src/types.ts";
 
 const de = { locale: { language: "de" }, language: "de" };
@@ -115,7 +116,10 @@ describe("editor schema", () => {
       schemaKey(en, { advancedExpanded: true }),
     ]);
     assert.equal(keys.size, 4);
-    assert.equal(schemaKey(en), schemaKey({ locale: { language: "en-GB" }, language: "en-GB" }));
+    assert.equal(schemaKey(en), schemaKey({ locale: { language: "en-AU" }, language: "en-AU" }));
+    const britishKey = schemaKey({ locale: { language: "en-GB" }, language: "en-GB" });
+    assert.notEqual(schemaKey(en), britishKey);
+    assert.equal(schemaKey({ language: "EN_gb" }), britishKey);
   });
 
   it("is JSON-serializable (ha-form only needs plain data)", () => {
@@ -158,12 +162,12 @@ describe("editor labels and helper texts", () => {
   });
 
   it("dictionaries are complete, non-empty and German differs from English", () => {
-    const enKeys = Object.keys(editorStrings.en).sort();
-    assert.deepEqual(Object.keys(editorStrings.de).sort(), enKeys);
+    const enKeys = (Object.keys(enStrings) as (keyof typeof enStrings)[]).filter(key => key.startsWith("editor.")).sort();
+    assert.deepEqual(Object.keys(deStrings).filter(key => key.startsWith("editor.")).sort(), enKeys);
     let differs = 0;
     for (const key of enKeys) {
-      const e = editorStrings.en[key as keyof typeof editorStrings.en];
-      const d = editorStrings.de[key as keyof typeof editorStrings.de];
+      const e = enStrings[key];
+      const d = deStrings[key];
       assert.ok(e.trim() && d.trim(), key);
       if (e !== d) differs++;
     }

@@ -86,6 +86,9 @@ export const shelfStyles = css`
     padding: 0 6px 0 12px;
     gap: 2px;
   }
+  .head-btn.show-all ha-icon:dir(rtl) {
+    transform: scaleX(-1);
+  }
   .head-btn:hover {
     color: var(--primary-text-color);
     background: color-mix(in srgb, var(--primary-text-color) 6%, transparent);
