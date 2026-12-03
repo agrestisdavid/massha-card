@@ -66,9 +66,9 @@ describe("full player: theme colors", () => {
 });
 
 describe("full player: layout rules", () => {
-  it("one grid: phone head / art / info; wide adds the queue column over the full height", () => {
+  it("one grid: only the split layout adds the queue column below the shared header", () => {
     assert.match(css, /\.full \{[^}]*display: grid;[^}]*grid-template-areas:\s*"head"\s*"art"\s*"info";/);
-    assert.match(css, /:host\(\[wide\]\) \.full \{[^}]*grid-template-columns: minmax\(0, 1fr\) var\(--np-queue-width\);[^}]*"head queue"\s*"art queue"\s*"info queue";/);
+    assert.match(css, /\.full\.split \{[^}]*grid-template-columns: minmax\(0, 1fr\) var\(--np-queue-width\);[^}]*"head head"\s*"art queue"\s*"info queue";/);
     // About as wide as the panel's queue column (clamp(300px, 25%, 360px)) or a little wider.
     assert.match(css, /--np-queue-width: clamp\(320px, 28%, 440px\);/);
     // Phone: the queue takes the cover's place.
@@ -81,7 +81,12 @@ describe("full player: layout rules", () => {
     assert.match(css, /:host \{[^}]*container: np \/ size;/);
     const start = css.indexOf(`@container np (max-height: ${SHORT_MAX_PX}px)`);
     assert.ok(start >= 0, "short query");
-    assert.match(css.slice(start + 1), /^[^@]*:host\(\[wide\]\) \.full \{[^}]*"head head queue"\s*"art info queue";/);
+    assert.match(css.slice(start + 1), /^[^@]*\.full\.split \{[^}]*"head head head"\s*"art info queue";/);
+  });
+
+  it("a short, queue-free player balances the cover with equal side tracks and symmetric padding", () => {
+    assert.match(css, /:host\(\[wide\]\) \.full:not\(\.split\) \{[^}]*grid-template-columns:\s*minmax\(var\(--np-short-info-min\), 1fr\)[^;]+minmax\(var\(--np-short-info-min\), 1fr\);[^}]*"\. art info";/);
+    assert.match(css, /\.full:not\(\.split\) \.art\.cover \{[^}]*padding: 8px 0 16px;/);
   });
 
   it("the cover is as large as its area allows (square, container units)", () => {

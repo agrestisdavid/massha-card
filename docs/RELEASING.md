@@ -27,6 +27,12 @@
 
 6. The release workflow checks the tag against `package.json`, tests and builds the tagged source, and attaches **`massha-card.js`** to the GitHub Release. Check the asset and notes on the release page. Marketplace/HACS can then pick up the published release for users who have added the repository; a tag alone is not a downloadable release. Do not commit `dist/` or publish an npm package.
 
+## After publishing
+
+- On the release page, confirm the tag `vX.Y.Z`, this version's changelog section as the notes, and the asset name **`massha-card.js`**.
+- Download the asset and compare its SHA-256 with the locally built `dist/massha-card.js`. For a manual install, update the resource URL to `?v=X.Y.Z`; for Marketplace/HACS, confirm the new version is offered and install it.
+- Re-run HACS validation after repository metadata changes.
+
 ## First release
 
 The default branch contains no built JavaScript and is not offered for installation in HACS. HACS validation can only pass once the first GitHub Release includes `massha-card.js`. After publishing it, confirm that the asset has that exact name and downloads successfully, re-run HACS validation, and install the tagged release through Marketplace/HACS as a custom repository.

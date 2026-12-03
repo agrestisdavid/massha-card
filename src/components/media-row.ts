@@ -7,6 +7,7 @@ import type { HomeAssistant } from "../types.ts";
 import "./cover.ts";
 import { MENU_EVENT, OPEN_EVENT, PLAY_EVENT, fire, type ItemEventDetail, type PlayEventDetail } from "./events.ts";
 import { ICONS, typeIcon } from "./icons.ts";
+import { guardGestureClick } from "./gesture-click.ts";
 import { focusRingInsetRule, iconButtonStyles } from "./styles.ts";
 
 type TapAction = "auto" | "play" | "open" | "menu";
@@ -16,43 +17,6 @@ export const LONG_PRESS_MS = 500;
 export const MOVE_TOLERANCE_PX = 10;
 /** Long press and the browser's contextmenu gesture may both open the menu: one wins. */
 export const MENU_DEDUPE_MS = 700;
-/** After the release of a long press, its click is swallowed for this long. */
-export const CLICK_GUARD_MS = 400;
-/** Upper bound of the click guard while the finger stays down. */
-const CLICK_GUARD_MAX_MS = 15000;
-
-/**
- * Swallows the next click on the page once: after a long press opened the play menu, the
- * release still produces a click where the finger is, and that spot now shows the sheet.
- * The guard ends CLICK_GUARD_MS after the pointer goes up (at once counted when no pointer is
- * down, e.g. a right click), or after one swallowed click.
- */
-export function guardNextClick(doc: Document = document, pressed = true, onEnd?: () => void): () => void {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const stop = (): void => {
-    if (timer !== undefined) clearTimeout(timer);
-    timer = undefined;
-    doc.removeEventListener("click", swallow, true);
-    doc.removeEventListener("pointerup", released, true);
-    doc.removeEventListener("pointercancel", released, true);
-    onEnd?.();
-  };
-  const swallow = (ev: Event): void => {
-    ev.preventDefault();
-    ev.stopPropagation();
-    ev.stopImmediatePropagation();
-    stop();
-  };
-  const released = (): void => {
-    if (timer !== undefined) clearTimeout(timer);
-    timer = setTimeout(stop, CLICK_GUARD_MS);
-  };
-  doc.addEventListener("click", swallow, true);
-  doc.addEventListener("pointerup", released, true);
-  doc.addEventListener("pointercancel", released, true);
-  timer = setTimeout(stop, pressed ? CLICK_GUARD_MAX_MS : CLICK_GUARD_MS);
-  return stop;
-}
 
 /** What a tap does for this item. `auto`: album/playlist/artist open, everything else plays. */
 export function resolveTapAction(action: TapAction | undefined, item: Pick<MediaItem, "mediaType">): "play" | "open" | "menu" {
@@ -88,9 +52,8 @@ export class MasshaMediaRow extends LitElement {
   declare disabled: boolean;
 
   private pressTimer: ReturnType<typeof setTimeout> | undefined;
-  private pressStart: { x: number; y: number } | undefined;
+  private pressStart: { x: number; y: number; pointerId: number } | undefined;
   private lastMenuAt = 0;
-  private stopGuard: (() => void) | undefined;
 
   constructor() {
     super();
@@ -143,11 +106,14 @@ export class MasshaMediaRow extends LitElement {
    * main button). Only pointer gestures are deduplicated (long press + contextmenu); a keyboard
    * user may reopen the menu at once.
    */
-  openMenu(origin?: HTMLElement, pointer = false): void {
+  openMenu(origin?: HTMLElement, gesture?: { pointerId?: number }): void {
     if (!this.item || this.disabled) return;
-    const now = Date.now();
-    if (pointer && now - this.lastMenuAt < MENU_DEDUPE_MS) return;
-    if (pointer) this.lastMenuAt = now;
+    if (gesture) {
+      const now = Date.now();
+      if (now - this.lastMenuAt < MENU_DEDUPE_MS) return;
+      this.lastMenuAt = now;
+      guardGestureClick(this, gesture.pointerId);
+    }
     fire<ItemEventDetail>(origin ?? this.mainButton() ?? this, MENU_EVENT, { item: this.item });
   }
 
@@ -164,13 +130,11 @@ export class MasshaMediaRow extends LitElement {
   private onPointerDown(ev: PointerEvent): void {
     if (ev.button !== 0 || this.disabled) return;
     this.cancelPress();
-    this.pressStart = { x: ev.clientX, y: ev.clientY };
+    const { clientX: x, clientY: y, pointerId } = ev;
+    this.pressStart = { x, y, pointerId };
     this.pressTimer = setTimeout(() => {
-      this.pressTimer = undefined;
-      this.pressStart = undefined;
-      // The release clicks where the finger is, which may now be the sheet.
-      this.guardClick(true);
-      this.openMenu(this.mainButton(), true);
+      this.cancelPress();
+      this.openMenu(this.mainButton(), { pointerId });
     }, LONG_PRESS_MS);
   }
 
@@ -187,18 +151,9 @@ export class MasshaMediaRow extends LitElement {
 
   private onContextMenu(ev: MouseEvent): void {
     ev.preventDefault();
-    const pressed = this.pressStart !== undefined;
+    const pointerId = this.pressStart?.pointerId;
     this.cancelPress();
-    this.guardClick(pressed);
-    this.openMenu(this.mainButton(), true);
-  }
-
-  /** Starts the click guard unless one is running (the long press may come before contextmenu). */
-  private guardClick(pressed: boolean): void {
-    if (this.stopGuard) return;
-    this.stopGuard = guardNextClick(this.ownerDocument, pressed, () => {
-      this.stopGuard = undefined;
-    });
+    this.openMenu(this.mainButton(), { pointerId });
   }
 
   private onKeyDown(ev: KeyboardEvent): void {

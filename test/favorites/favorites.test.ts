@@ -302,18 +302,18 @@ describe("<massha-favorites> tiles", () => {
     main.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, composed: true, cancelable: true }));
     assert.equal(events.length, 3);
     assert.equal((events.at(-1)!.detail as ItemEventDetail).item.uri, "library://album/1000");
-    // The right click guards the next click; a click elsewhere uses it up.
-    document.body.click();
+    // The context-menu click from the same gesture is suppressed on the tile.
+    assert.equal(main.dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true, cancelable: true, detail: 1 })), false);
 
     mock.timers.enable({ apis: ["setTimeout", "Date"], now: 1_000_000 });
     const other = tileButton(tiles(m.el, "album")[2]!);
-    other.dispatchEvent(new PointerEvent("pointerdown", { button: 0, clientX: 10, clientY: 10, bubbles: true, composed: true }));
+    other.dispatchEvent(new PointerEvent("pointerdown", { button: 0, clientX: 10, clientY: 10, pointerId: 7, bubbles: true, composed: true }));
     mock.timers.tick(500);
     assert.equal(events.length, 4, "long press");
     assert.equal((events.at(-1)!.detail as ItemEventDetail).item.uri, "library://album/1002");
     // The release click is swallowed (it would land in the sheet).
-    other.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, composed: true }));
-    other.click();
+    other.dispatchEvent(new PointerEvent("pointerup", { pointerId: 7, bubbles: true, composed: true }));
+    assert.equal(other.dispatchEvent(new PointerEvent("click", { pointerId: 7, bubbles: true, composed: true, cancelable: true, detail: 1 })), false);
     assert.equal(events.length, 4, "no open after the long press");
     other.click();
     assert.equal(events.at(-1)!.type, "massha-open", "the next click works again");

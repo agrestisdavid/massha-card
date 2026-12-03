@@ -123,8 +123,8 @@ describe("<massha-media-row>", () => {
     const main = $(el, ".main");
     main.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
     assert.equal(events.filter(([t]) => t === "massha-menu").length, 1);
-    // A click right after the context menu does not also play.
-    main.click();
+    // The pointer click following the context menu does not also play.
+    main.dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true, cancelable: true, detail: 1 }));
     assert.equal(events.filter(([t]) => t === "massha-play").length, 0);
 
     const el2 = await row(album);
@@ -139,8 +139,8 @@ describe("<massha-media-row>", () => {
     const main4 = $(el4, ".main");
     main4.dispatchEvent(new PointerEvent("pointerdown", { button: 0, clientX: 10, clientY: 10, bubbles: true }));
     await new Promise((r) => setTimeout(r, LONG_PRESS_MS + 60));
-    main4.dispatchEvent(new PointerEvent("pointerup", { button: 0, bubbles: true }));
-    main4.click();
+    main4.dispatchEvent(new PointerEvent("pointerup", { button: 0, bubbles: true, composed: true }));
+    main4.dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true, cancelable: true, detail: 1 }));
     const menus = events.filter(([t]) => t === "massha-menu");
     assert.equal(menus.length, 4);
     assert.equal(events.filter(([t]) => t === "massha-open").length, 0, "the click after a long press is swallowed");

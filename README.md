@@ -11,7 +11,7 @@ The card uses your existing **Home Assistant connection**: no Music Assistant to
 ## What you can do
 
 - **Find something to play.** Search across providers, browse albums and playlists, revisit favorites, or use Discover for recently played, newly added and less-heard music. Radio and Audiobooks appear only when stations or books are found in your library or from a provider.
-- **See what's next.** Tap the player bar to open the full-card player. On larger cards the queue sits alongside the artwork; on a phone you can switch between the two.
+- **See what's next.** Tap the player bar to open the full-card player. On larger cards the queue sits alongside the artwork, and a queue button can hide it to center the artwork; on a phone you can switch between the two.
 - **Move the music.** Open Speakers from the player to choose an output, adjust volume, group compatible speakers or transfer the queue. Controls check the current entity state and supported features when pressed, so a stale button won't send an unsupported command.
 - **Use a keyboard or screen reader.** Controls have accessible names; arrow keys navigate chip rows, Escape closes overlays and focus returns to the opener. The UI follows Home Assistant’s language and supports [all Home Assistant frontend languages](docs/TRANSLATING.md), with English as the fallback.
 
@@ -48,7 +48,7 @@ No configuration switch is needed. The card detects the actions Home Assistant o
 
 1. Download **`massha-card.js`** (not the source archive) from [Releases](https://github.com/agrestisdavid/massha-card/releases).
 2. Copy it to `www/massha-card/massha-card.js` inside your Home Assistant configuration directory. Create the directories if needed.
-3. In **Settings → Dashboards → ⋮ → Resources**, add `/local/massha-card/massha-card.js?v=0.1.0` as a **JavaScript module**. Enable Advanced Mode in your profile if Resources is hidden. If you manage resources in YAML, register the same URL with `type: module` instead.
+3. In **Settings → Dashboards → ⋮ → Resources**, add `/local/massha-card/massha-card.js?v=0.1.1` as a **JavaScript module**. Enable Advanced Mode in your profile if Resources is hidden. If you manage resources in YAML, register the same URL with `type: module` instead.
 4. Reload the dashboard and add the card. When updating manually, replace the file and change `?v=` to the new version.
 
 ## Configuration

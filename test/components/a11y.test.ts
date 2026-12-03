@@ -6,7 +6,8 @@ import { normalizeItem } from "../../src/api/normalize.ts";
 import type { MediaItem, RawSearchResponse } from "../../src/api/types.ts";
 import type { MasshaChipRow } from "../../src/components/chip-row.ts";
 import { HINT_DURATION_MS, HINT_ERROR_DURATION_MS, type MasshaHint } from "../../src/components/hint.ts";
-import { CLICK_GUARD_MS, LONG_PRESS_MS, MasshaMediaRow } from "../../src/components/media-row.ts";
+import { CLICK_GUARD_MS } from "../../src/components/gesture-click.ts";
+import { LONG_PRESS_MS, MasshaMediaRow } from "../../src/components/media-row.ts";
 import type { MasshaPlayMenu } from "../../src/components/play-menu.ts";
 import { MasshaSlider } from "../../src/components/slider.ts";
 import "../../src/components/chip-row.ts";
@@ -69,42 +70,42 @@ describe("media row", () => {
     assert.equal(events.length, 3, "two context menu gestures within 700 ms count once");
   });
 
-  it("the click of a long-press release is swallowed, also on the sheet that now covers the row", async () => {
+  it("a standalone row waits for the matching release, swallows one click, then expires normally", async () => {
     const events = menuEvents();
     const el = await row(normalizeItem(search.playlists![0]!));
-    const sheetItem = document.createElement("button");
-    let sheetClicks = 0;
-    sheetItem.addEventListener("click", () => sheetClicks++);
-    document.body.append(sheetItem);
     const main = $(el, ".main");
-    main.dispatchEvent(new PointerEvent("pointerdown", { button: 0, clientX: 10, clientY: 10, bubbles: true }));
+    const pointer = (type: string, pointerId: number) => new PointerEvent(type, {
+      button: 0, clientX: 10, clientY: 10, bubbles: true, composed: true, cancelable: true, detail: 1, pointerId,
+    });
+    main.dispatchEvent(pointer("pointerdown", 7));
     await wait(LONG_PRESS_MS + 60);
     assert.equal(events.length, 1, "the long press opened the menu");
-    // The finger is still down for a while: the guard waits for the release.
-    await wait(50);
-    document.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
-    sheetItem.click();
-    assert.equal(sheetClicks, 0, "the ghost click on the sheet is swallowed");
-    sheetItem.click();
-    assert.equal(sheetClicks, 1, "only one click");
-    // After the guard time everything is normal again.
-    main.dispatchEvent(new PointerEvent("pointerdown", { button: 0, clientX: 10, clientY: 10, bubbles: true }));
+    document.dispatchEvent(pointer("pointerup", 9));
+    assert.equal(main.dispatchEvent(pointer("click", 9)), true, "another pointer is not swallowed");
+    assert.equal(main.dispatchEvent(pointer("click", 7)), true, "not armed for a click before matching release");
+    document.dispatchEvent(pointer("pointerup", 7));
+    assert.equal(main.dispatchEvent(pointer("click", 7)), false, "swallows the matching ghost click");
+    assert.equal(main.dispatchEvent(pointer("click", 7)), true, "only one click");
+
+    main.dispatchEvent(pointer("pointerdown", 7));
     await wait(LONG_PRESS_MS + 60);
-    document.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
+    document.dispatchEvent(pointer("pointerup", 7));
     await wait(CLICK_GUARD_MS + 60);
-    sheetItem.click();
-    assert.equal(sheetClicks, 2, "no click is lost after the guard time");
+    assert.equal(main.dispatchEvent(pointer("click", 7)), true, "no click is lost after the guard time");
   });
 
-  it("a right click does not swallow a later keyboard activation", async () => {
+  it("a right click does not swallow a keyboard activation or a new pointer press", async () => {
     const plays: Event[] = [];
     document.body.addEventListener("massha-play", (e) => plays.push(e));
     const el = await row(track);
     const main = $(el, ".main");
     main.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
-    await wait(CLICK_GUARD_MS + 60);
     main.click();
     assert.equal(plays.length, 1);
+    main.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, composed: true }));
+    main.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, composed: true }));
+    main.dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true, cancelable: true, detail: 1 }));
+    assert.equal(plays.length, 2);
   });
 
   it("rows whose tap plays take ▶ out of the tab order; album rows keep it", async () => {

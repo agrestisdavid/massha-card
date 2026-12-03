@@ -290,23 +290,89 @@ describe("full player: media and controls through the api", () => {
 });
 
 describe("full player: wide layout and the phone toggle", () => {
-  it("wide: the queue column on the right, no toggle", async () => {
+  it("wide: one queue toggle in the header, pressed by default", async () => {
     const m = await full({ wide: true });
     const { el } = m;
+    const toggle = $(el, ".head .queue-toggle");
+    const queueRegion = $(el, "aside.queue");
     assert.ok(el.hasAttribute("wide"), "reflected for the host styles");
+    assert.ok($(el, ".full").classList.contains("split"));
     assert.ok(shown(el, "aside.queue"), "queue shown");
-    assert.equal($(el, "aside.queue").getAttribute("aria-label"), "Warteschlange");
+    assert.equal(toggle.tagName, "BUTTON");
+    assert.equal(toggle.getAttribute("type"), "button");
+    assert.equal(toggle.getAttribute("aria-pressed"), "true");
+    assert.equal(toggle.getAttribute("aria-label"), "Warteschlange");
+    assert.equal(toggle.getAttribute("aria-label"), queueRegion.getAttribute("aria-label"));
+    assert.equal(toggle.getAttribute("aria-controls"), queueRegion.id);
+    assert.equal(el.shadowRoot!.querySelectorAll(".queue-toggle").length, 1);
     const queue = $(el, "aside.queue massha-queue") as HTMLElement & { playerId?: string; api?: unknown };
     assert.equal(queue.playerId, LIVING);
     assertSame(queue.api, m.api, "the card's api");
     assert.ok(shown(el, ".art.cover"), "and the cover");
-    assert.equal(has(el, ".queue-toggle"), false);
+  });
+
+  it("wide: hides and restores the split without changing playback, focus or the queue element", async () => {
+    const m = await full({ wide: true });
+    const { el } = m;
+    const toggle = $(el, ".head .queue-toggle");
+    const queue = $(el, "aside.queue massha-queue");
+    const cover = $(el, ".art.cover massha-cover");
+    const calls = m.calls().slice();
+    toggle.focus();
+    toggle.click();
+    await settle(el);
+    assert.equal(toggle.getAttribute("aria-pressed"), "false");
+    assert.equal(shown(el, "aside.queue"), false);
+    assert.equal($(el, ".full").classList.contains("split"), false);
+    assert.equal($(el, ".full").classList.contains("queue-view"), false);
+    assert.ok(shown(el, ".art.cover") && shown(el, ".titles"));
+    assertSame(el.shadowRoot!.activeElement, toggle);
+    assertSame($(el, "aside.queue massha-queue"), queue);
+    assert.deepEqual(m.calls(), calls, "hiding the queue does not call any services");
+
+    await m.patch(LIVING, undefined, { volume_level: 0.6 });
+    assert.equal(slider(el, "volume-slider").value, 60, "the player still updates");
+    assert.equal(shown(el, "aside.queue"), false, "hass updates do not restore the queue");
+    assertSame(el.shadowRoot!.activeElement, toggle);
+
+    toggle.click();
+    await settle(el);
+    assert.equal(toggle.getAttribute("aria-pressed"), "true");
+    assert.ok(shown(el, "aside.queue"));
+    assert.ok($(el, ".full").classList.contains("split"));
+    assertSame($(el, "aside.queue massha-queue"), queue);
+    assertSame($(el, ".art.cover massha-cover"), cover);
+    assertSame(el.shadowRoot!.activeElement, toggle);
+    assert.deepEqual(m.calls(), calls, "restoring the queue does not call any services");
+  });
+
+  it("wide visibility is per instance and independent of the phone queue view", async () => {
+    const { el } = await full({ wide: true });
+    $(el, ".head .queue-toggle").click();
+    await settle(el);
+    const other = await full({ wide: true, playerId: "media_player.patio", language: "en" });
+    assert.ok(shown(other.el, "aside.queue"), "wide queues start visible even without a Music Assistant source");
+    assert.equal($(other.el, ".head .queue-toggle").getAttribute("aria-label"), "Queue");
+    el.wide = false;
+    await settle(el);
+    assert.equal(el.shadowRoot!.querySelectorAll(".queue-toggle").length, 1);
+    $(el, ".tools .queue-toggle").click();
+    await settle(el);
+    assert.ok(shown(el, "aside.queue"), "phone can show its own queue view");
+    el.wide = true;
+    await settle(el);
+    assert.equal(shown(el, "aside.queue"), false, "wide preference is unchanged");
+    assert.ok(shown(el, ".art.cover"));
+    el.wide = false;
+    await settle(el);
+    assert.ok(shown(el, "aside.queue"), "the phone queue view is also retained");
   });
 
   it("phone: the toggle swaps the cover with the queue and back; the focus stays on it", async () => {
     const { el } = await full();
     assert.equal(has(el, "aside.queue"), false, "the queue is made when first shown");
-    const toggle = $(el, ".queue-toggle");
+    const toggle = $(el, ".tools .queue-toggle");
+    assert.equal(el.shadowRoot!.querySelectorAll(".queue-toggle").length, 1);
     assert.equal(toggle.getAttribute("aria-label"), "Warteschlange");
     assert.equal(toggle.getAttribute("aria-pressed"), "false");
     toggle.focus();

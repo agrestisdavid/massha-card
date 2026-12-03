@@ -32,10 +32,7 @@ const TAG = "massha-now-playing-full";
 
 /** Apple artwork size of the large cover (it can be ~700 px wide on a big screen). */
 export const FULL_COVER_SIZE = 1000;
-/**
- * Height (px) below which the wide player puts title and controls next to the cover instead of
- * below it (landscape phones, low cards); the cover would get too small otherwise.
- */
+/** Height (px) below which a wide player can move the controls next to the cover. */
 export const SHORT_MAX_PX = 600;
 /** After a swipe closed the player, its offset is cleared once the shell has slid it away. */
 export const SWIPE_RESET_MS = 600;
@@ -54,12 +51,15 @@ export class MasshaNowPlayingFull extends MasshaTransport {
     ...MasshaTransport.properties,
     wide: { type: Boolean, reflect: true },
     _showQueue: { state: true },
+    _hideWideQueue: { state: true },
   };
 
-  /** Two columns (player and queue side by side); set by the layout shell. */
+  /** Room for the player and queue side by side; set by the layout shell. */
   declare wide: boolean;
   /** Phone: the queue is shown in place of the cover. */
   declare _showQueue: boolean;
+  /** Wide: hide the queue without changing the phone view. */
+  declare private _hideWideQueue: boolean;
 
   /** The queue element exists once it was shown (then it stays, hidden, with its state). */
   private queueMounted = false;
@@ -70,6 +70,7 @@ export class MasshaNowPlayingFull extends MasshaTransport {
     super();
     this.wide = false;
     this._showQueue = false;
+    this._hideWideQueue = false;
   }
 
   override disconnectedCallback(): void {
@@ -102,14 +103,13 @@ export class MasshaNowPlayingFull extends MasshaTransport {
     if (this.queueShown(this.stateObj())) this.queueMounted = true;
   }
 
-  /** True when the queue toggle is offered (phone, a medium from a MA queue). */
-  private queueToggle(stateObj: HassEntity | undefined): boolean {
+  /** On the phone, offer the alternate queue view only for a medium from a MA queue. */
+  private phoneQueueToggle(stateObj: HassEntity | undefined): boolean {
     return !this.wide && playerView(this.playerId, stateObj) === "media" && hasMaQueue(stateObj);
   }
 
-  /** True when the queue is on screen: always in the wide layout, on the phone by the toggle. */
   private queueShown(stateObj: HassEntity | undefined): boolean {
-    return this.wide || (this._showQueue && this.queueToggle(stateObj));
+    return this.wide ? !this._hideWideQueue : this._showQueue && this.phoneQueueToggle(stateObj);
   }
 
   /* ---------------------------------------------------------------- */
@@ -121,8 +121,14 @@ export class MasshaNowPlayingFull extends MasshaTransport {
     fire<ToggleEventDetail>(button, FULLSCREEN_EVENT, { open: false });
   }
 
-  private toggleQueue(): void {
-    this._showQueue = !this._showQueue;
+  private toggleQueue(ev: MouseEvent): void {
+    if (this.wide) {
+      // Some browsers don't focus buttons on click; focus must not be left in the hidden queue.
+      (ev.currentTarget as HTMLButtonElement).focus();
+      this._hideWideQueue = !this._hideWideQueue;
+    } else {
+      this._showQueue = !this._showQueue;
+    }
   }
 
   private openSearch(): void {
@@ -192,7 +198,7 @@ export class MasshaNowPlayingFull extends MasshaTransport {
     return info.kind === "position" ? t(this.hass, "position", { index: info.index, count: info.count }) : info.name;
   }
 
-  private renderHead(stateObj: HassEntity | undefined, name: string) {
+  private renderHead(stateObj: HassEntity | undefined, name: string, queueShown: boolean) {
     const hass = this.hass;
     const source = this.sourceText(stateObj, name);
     return html`<div class="head">
@@ -203,7 +209,7 @@ export class MasshaNowPlayingFull extends MasshaTransport {
         <span class="where-name" dir=${name ? "auto" : nothing} title=${name || nothing}>${name || t(hass, "heading")}</span>
         ${source ? html`<span class="where-source" title=${source}>${source}</span>` : nothing}
       </div>
-      <span class="head-end" aria-hidden="true"></span>
+      ${this.wide ? this.renderQueueToggle(queueShown) : html`<span aria-hidden="true"></span>`}
     </div>`;
   }
 
@@ -273,22 +279,24 @@ export class MasshaNowPlayingFull extends MasshaTransport {
     </div>`;
   }
 
-  private renderTools(stateObj: HassEntity | undefined, view: PlayerView, toggle: boolean, queueShown: boolean) {
+  private renderQueueToggle(queueShown: boolean) {
+    return html`<button
+      class="icon-btn queue-toggle secondary"
+      type="button"
+      aria-pressed=${queueShown ? "true" : "false"}
+      aria-controls=${this.queueMounted ? "np-queue" : nothing}
+      aria-label=${t(this.hass, "queue")}
+      @click=${this.toggleQueue}
+    >
+      <ha-icon icon="mdi:playlist-music"></ha-icon>
+    </button>`;
+  }
+
+  private renderTools(stateObj: HassEntity | undefined, view: PlayerView, queueShown: boolean) {
     const volume = stateObj && (view === "media" || view === "empty");
     return html`<div class="tools">
       ${volume ? html`${this.renderMute(stateObj)} ${this.renderVolumeSlider(stateObj)}` : nothing} ${this.renderSpeaker(stateObj)}
-      ${toggle
-        ? html`<button
-            class="icon-btn queue-toggle secondary"
-            type="button"
-            aria-pressed=${queueShown ? "true" : "false"}
-            aria-controls=${this.queueMounted ? "np-queue" : nothing}
-            aria-label=${t(this.hass, "queue")}
-            @click=${this.toggleQueue}
-          >
-            <ha-icon icon="mdi:playlist-music"></ha-icon>
-          </button>`
-        : nothing}
+      ${this.phoneQueueToggle(stateObj) ? this.renderQueueToggle(queueShown) : nothing}
     </div>`;
   }
 
@@ -298,22 +306,22 @@ export class MasshaNowPlayingFull extends MasshaTransport {
     const stateObj = this.stateObj();
     const view = playerView(id, stateObj);
     const name = id ? playerName(hass, id) : "";
-    const toggle = this.queueToggle(stateObj);
     const queueShown = this.queueShown(stateObj);
     const media = view === "media";
     const queueView = queueShown && !this.wide;
+    const split = queueShown && this.wide;
     return html`<div
-      class="full ${queueView ? "queue-view" : ""}"
+      class="full ${split ? "split" : queueView ? "queue-view" : ""}"
       role="dialog"
       aria-modal="true"
       aria-label=${id ? t(hass, "dialog", { name }) : t(hass, "dialog.none")}
     >
-      ${this.renderHead(stateObj, name)}
+      ${this.renderHead(stateObj, name, queueShown)}
       <h2 class="visually-hidden">${t(hass, "heading")}</h2>
       ${media ? this.renderCover(stateObj!, queueView) : this.renderPlaceholder(stateObj, view, name)}
       <div class="info">
         ${media ? html`${this.renderTitles(stateObj!)} ${this.renderProgress(stateObj!)} ${this.renderControls(stateObj!)}` : nothing}
-        ${this.renderTools(stateObj, view, toggle, queueShown)}
+        ${this.renderTools(stateObj, view, queueShown)}
       </div>
       ${this.queueMounted
         ? html`<aside class="queue" id="np-queue" aria-label=${t(hass, "queue")} ?hidden=${!queueShown}>
@@ -341,12 +349,14 @@ export class MasshaNowPlayingFull extends MasshaTransport {
         color: var(--primary-text-color);
         --np-pad: max(var(--massha-gutter, 16px), 16px);
         --np-queue-width: clamp(320px, 28%, 440px);
+        --np-head-height: 56px;
+        --np-short-info-min: 300px;
       }
       [hidden] {
         display: none !important;
       }
-      /* One grid for both layouts, so cover and queue stay the same elements. Wide: the queue
-         column runs the full height on the right. */
+      /* One grid so cover and queue stay mounted. The wide header spans the grid, keeping
+         the toggle at the inline end without competing with any of the queue's controls. */
       .full {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -358,10 +368,10 @@ export class MasshaNowPlayingFull extends MasshaTransport {
         box-sizing: border-box;
         height: 100%;
       }
-      :host([wide]) .full {
+      .full.split {
         grid-template-columns: minmax(0, 1fr) var(--np-queue-width);
         grid-template-areas:
-          "head queue"
+          "head head"
           "art queue"
           "info queue";
       }
@@ -369,15 +379,16 @@ export class MasshaNowPlayingFull extends MasshaTransport {
         transition: transform 200ms ease;
       }
 
-      /* Head: close, speaker and source */
+      /* Head: close, speaker and source, and the wide queue toggle */
       .head {
         grid-area: head;
         display: grid;
         grid-template-columns: 40px minmax(0, 1fr) 40px;
         align-items: center;
         gap: 8px;
-        min-height: 56px;
-        padding: 8px var(--np-pad) 0 calc(var(--np-pad) - 4px);
+        min-height: var(--np-head-height);
+        padding: 8px var(--np-pad) 0;
+        padding-inline-start: calc(var(--np-pad) - 4px);
         box-sizing: border-box;
       }
       .close {
@@ -596,24 +607,47 @@ export class MasshaNowPlayingFull extends MasshaTransport {
           0 0 0 2px var(--primary-text-color);
       }
 
-      /* Wide but low (below SHORT_MAX_PX): cover and info side by side, the queue stays. */
+      /* Wide but low: cover and controls side by side, with or without the queue. */
       @container np (max-height: ${unsafeCSS(SHORT_MAX_PX)}px) {
-        :host([wide]) .full {
-          grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr) var(--np-queue-width);
+        .full.split {
+          grid-template-columns: minmax(0, 1fr) minmax(var(--np-short-info-min), 1fr) var(--np-queue-width);
           grid-template-rows: auto minmax(0, 1fr);
           grid-template-areas:
-            "head head queue"
+            "head head head"
             "art info queue";
         }
-        :host([wide]) .art.cover {
-          padding: 8px 8px 16px var(--np-pad);
+        .full.split .art.cover {
+          padding: 8px 8px 16px;
+          padding-inline-start: var(--np-pad);
         }
-        :host([wide]) .info {
+        .full.split .info {
           align-self: center;
           padding: 0 12px 16px;
         }
         :host([wide]) .controls {
           column-gap: 8px;
+        }
+      }
+
+      /* Short and without a queue: equal space on both sides keeps the artwork on the
+         player's center line. On narrower cards keep the controls below instead. */
+      @container np (max-height: ${unsafeCSS(SHORT_MAX_PX)}px) and (min-width: 680px) {
+        :host([wide]) .full:not(.split) {
+          grid-template-columns:
+            minmax(var(--np-short-info-min), 1fr)
+            min(calc(100% - 2 * var(--np-short-info-min)), calc(100cqh - var(--np-head-height)))
+            minmax(var(--np-short-info-min), 1fr);
+          grid-template-rows: auto minmax(0, 1fr);
+          grid-template-areas:
+            "head head head"
+            ". art info";
+        }
+        :host([wide]) .full:not(.split) .art.cover {
+          padding: 8px 0 16px;
+        }
+        :host([wide]) .full:not(.split) .info {
+          place-self: center start;
+          padding: 0 12px 16px;
         }
       }
 

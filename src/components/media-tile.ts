@@ -5,7 +5,8 @@ import type { MediaItem } from "../api/types.ts";
 import "./cover.ts";
 import { MENU_EVENT, OPEN_EVENT, PLAY_EVENT, fire, type ItemEventDetail, type PlayEventDetail } from "./events.ts";
 import { ICONS, typeIcon } from "./icons.ts";
-import { LONG_PRESS_MS, MENU_DEDUPE_MS, MOVE_TOLERANCE_PX, guardNextClick, resolveTapAction } from "./media-row.ts";
+import { LONG_PRESS_MS, MENU_DEDUPE_MS, MOVE_TOLERANCE_PX, resolveTapAction } from "./media-row.ts";
+import { guardGestureClick } from "./gesture-click.ts";
 import { focusRingInsetRule, iconButtonStyles } from "./styles.ts";
 import { itemName, t } from "../i18n/common.ts";
 import type { HomeAssistant } from "../types.ts";
@@ -31,9 +32,8 @@ export class MasshaMediaTile extends LitElement {
   declare focusable: boolean;
 
   private pressTimer: ReturnType<typeof setTimeout> | undefined;
-  private pressStart: { x: number; y: number } | undefined;
+  private pressStart: { x: number; y: number; pointerId: number } | undefined;
   private lastMenuAt = 0;
-  private stopGuard: (() => void) | undefined;
 
   constructor() {
     super();
@@ -66,11 +66,14 @@ export class MasshaMediaTile extends LitElement {
   }
 
   /** Opens the play menu from `origin` (default: the tile button). */
-  openMenu(origin?: HTMLElement, pointer = false): void {
+  openMenu(origin?: HTMLElement, gesture?: { pointerId?: number }): void {
     if (!this.item) return;
-    const now = Date.now();
-    if (pointer && now - this.lastMenuAt < MENU_DEDUPE_MS) return;
-    if (pointer) this.lastMenuAt = now;
+    if (gesture) {
+      const now = Date.now();
+      if (now - this.lastMenuAt < MENU_DEDUPE_MS) return;
+      this.lastMenuAt = now;
+      guardGestureClick(this, gesture.pointerId);
+    }
     fire<ItemEventDetail>(origin ?? this.mainButton() ?? this, MENU_EVENT, { item: this.item });
   }
 
@@ -87,12 +90,11 @@ export class MasshaMediaTile extends LitElement {
   private onPointerDown(ev: PointerEvent): void {
     if (ev.button !== 0) return;
     this.cancelPress();
-    this.pressStart = { x: ev.clientX, y: ev.clientY };
+    const { clientX: x, clientY: y, pointerId } = ev;
+    this.pressStart = { x, y, pointerId };
     this.pressTimer = setTimeout(() => {
-      this.pressTimer = undefined;
-      this.pressStart = undefined;
-      this.guardClick(true);
-      this.openMenu(this.mainButton(), true);
+      this.cancelPress();
+      this.openMenu(this.mainButton(), { pointerId });
     }, LONG_PRESS_MS);
   }
 
@@ -103,17 +105,9 @@ export class MasshaMediaTile extends LitElement {
 
   private onContextMenu(ev: MouseEvent): void {
     ev.preventDefault();
-    const pressed = this.pressStart !== undefined;
+    const pointerId = this.pressStart?.pointerId;
     this.cancelPress();
-    this.guardClick(pressed);
-    this.openMenu(this.mainButton(), true);
-  }
-
-  private guardClick(pressed: boolean): void {
-    if (this.stopGuard) return;
-    this.stopGuard = guardNextClick(this.ownerDocument, pressed, () => {
-      this.stopGuard = undefined;
-    });
+    this.openMenu(this.mainButton(), { pointerId });
   }
 
   private onKeyDown(ev: KeyboardEvent): void {
