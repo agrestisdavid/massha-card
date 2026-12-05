@@ -122,7 +122,8 @@ views:
 
 These thresholds use **card width**, not screen width. When shrinking, the card allows 24 px before switching back so a scrollbar won't keep changing the layout.
 
-- **Panel:** fills the view. **Sections:** takes the full section width by default. Fixed `grid_options.rows` take priority over `panel_height` (default minimum six rows, unless overridden by dashboard grid options; 12 rows give 760 px).
+- **Panel:** fills the view. On phones, the background extends into the [gesture area](docs/images/phone-panel-safe-area.png), while the controls stay above it.
+- **Sections:** takes the full section width by default. Fixed `grid_options.rows` take priority over `panel_height` (default minimum six rows, unless overridden by dashboard grid options; 12 rows give 760 px).
 - **Sections with automatic rows, or masonry:** `panel_height` wins if set (minimum 376 px). Otherwise height is about 1.95 × width on phones, or width ÷ 1.6 with columns. It is capped at the space below the dashboard toolbar minus 48 px, unless that would be shorter than the minimum (376 px on phones, 504 px with columns).
 
 ## Troubleshooting

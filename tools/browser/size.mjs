@@ -29,6 +29,7 @@ const MEASURE = (frames = 20) => `(async () => {
     height: Math.round(r.height * 10) / 10,
     top: Math.round(r.top),
     bottom: Math.round(r.bottom),
+    layoutBottom: layout.getBoundingClientRect().bottom,
     innerHeight,
     stable: heights.size === 1,
     fill: haCard.classList.contains("fill"),
@@ -144,6 +145,17 @@ export async function sizeChecks({ open, out, shots, errors }) {
     report.panel.push({ window: `${vw}x${vh}`, ...m, expected: vh - 56 });
     expect(m.fill && m.source === "panel-view", `panel ${vw}x${vh}: fills`);
     expect(Math.abs(m.height - (vh - 56)) <= 0.5, `panel ${vw}x${vh}: ${m.height}, expected ${vh - 56}`);
+    if (vw === 390) {
+      // Companion app: the view reserves a gesture inset. Only the card surface should bleed into it.
+      for (const [property, inset] of [["--safe-area-inset-bottom", 34], ["--view-container-inset-bottom", 16]]) {
+        await page.eval(`document.documentElement.style.setProperty("${property}", "${inset}px")`);
+        const panel = await page.eval(MEASURE());
+        report.panel.push({ window: `${vw}x${vh}`, inset, ...panel });
+        expect(panel.bottom === vh, `panel with ${property}: bottom ${panel.bottom}, expected ${vh}`);
+        expect(Math.abs(panel.layoutBottom - (vh - inset)) <= 1, `panel with ${property}: controls end at ${panel.layoutBottom}, expected ${vh - inset}`);
+        expect(panel.pageScroll === 0, `panel with ${property}: unexpected page scroll ${panel.pageScroll}`);
+      }
+    }
     if (vw === 1500) await shot(page, `size-panel-light-${vw}x${vh}.png`);
     await page.close();
   }
