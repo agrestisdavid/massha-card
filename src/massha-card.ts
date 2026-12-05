@@ -650,7 +650,7 @@ export class MasshaCard extends LitElement {
     // property, so the value cannot reach other declarations.
     const style = fill || !height.css ? nothing : styleMap({ "--massha-card-height": height.css });
     return html`
-      <ha-card class="${mode}${fill ? " fill" : ""}" style=${style}>
+      <ha-card class="${mode}${fill ? " fill" : ""}" ?panel-view=${height.source === "panel-view"} style=${style}>
         <massha-panel-layout
           .hass=${hass}
           .config=${config}
@@ -703,6 +703,16 @@ export class MasshaCard extends LitElement {
     ha-card.fill {
       height: 100%;
       min-height: 0;
+    }
+    /* The HA panel ends above the system gesture area. Extend the surface, not the controls. */
+    ha-card[panel-view] {
+      --massha-panel-inset: var(--view-container-inset-bottom, var(--safe-area-inset-bottom, 0px));
+      height: calc(100% + var(--massha-panel-inset));
+      padding-bottom: var(--massha-panel-inset);
+    }
+    /* Absolutely positioned overlays use the padding box, unlike the layout in normal flow. */
+    ha-card[panel-view] > :is(massha-play-menu, massha-hint) {
+      margin-bottom: var(--massha-panel-inset);
     }
     massha-panel-layout {
       flex: 1 1 0;

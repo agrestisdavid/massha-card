@@ -328,11 +328,16 @@ describe("<massha-card> height", () => {
     await deepSettle(el);
     assert.ok(haCard(el).classList.contains("fill"));
     assert.equal(el.height.source, "panel-view");
+    assert.ok(haCard(el).hasAttribute("panel-view"));
     assert.equal(own(el), "");
     el.layout = undefined;
     el.isPanel = true;
     await deepSettle(el);
-    assert.ok(haCard(el).classList.contains("fill"));
+    assert.ok(haCard(el).hasAttribute("panel-view"));
+    el.isPanel = false;
+    await deepSettle(el);
+    assert.equal(haCard(el).hasAttribute("panel-view"), false);
+    assert.equal(own(el), "720px");
   });
 
   it("section (layout = 'grid'): fills fixed rows exactly; rows auto or no grid_options follow the width", async () => {
@@ -350,6 +355,7 @@ describe("<massha-card> height", () => {
       el.layout = "grid";
       await deepSettle(el);
       assert.ok(haCard(el).classList.contains("fill"), `rows ${rows}`);
+      assert.equal(haCard(el).hasAttribute("panel-view"), false, "fixed rows do not extend into the safe area");
       assert.equal(el.height.px, rows * 64 - 8);
       assert.equal(own(el), "");
     }

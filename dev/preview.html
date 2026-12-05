@@ -121,7 +121,10 @@
         padding: calc(var(--header-height) + 4px) 0 4px;
       }
       body.ha-panel main {
-        padding: var(--header-height) 0 0;
+        box-sizing: border-box;
+        height: 100vh;
+        /* hui-view-container reserves space for the system gesture area below the panel. */
+        padding: var(--header-height) 0 var(--view-container-inset-bottom, var(--safe-area-inset-bottom, 0px));
       }
       body.ha-view .stage {
         width: var(--stage-width, 100%);
@@ -130,7 +133,7 @@
       }
       body.ha-panel .stage {
         width: 100%;
-        height: calc(100vh - var(--header-height));
+        height: 100%;
       }
       /* hui-grid-section (frontend 20261028.8). */
       .ha-grid {
