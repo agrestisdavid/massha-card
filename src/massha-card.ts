@@ -67,7 +67,7 @@ import type {
 } from "./types.ts";
 
 export const CARD_TAG = "massha-card";
-export const CARD_VERSION = "0.1.2";
+export const CARD_VERSION = "0.1.3";
 
 /** Hints float this far above the bottom edge: 12 px above the player bar (wide, tablet). */
 const PANEL_HINT_BOTTOM_PX = PLAYER_BAR_MIN_HEIGHT_PX + 12;

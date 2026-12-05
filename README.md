@@ -52,7 +52,7 @@ No configuration switch is needed. The card detects the actions Home Assistant o
 
 1. Download **`massha-card.js`** (not the source archive) from [Releases](https://github.com/agrestisdavid/massha-card/releases).
 2. Copy it to `www/massha-card/massha-card.js` inside your Home Assistant configuration directory. Create the directories if needed.
-3. In **Settings → Dashboards → ⋮ → Resources**, add `/local/massha-card/massha-card.js?v=0.1.2` as a **JavaScript module**. Enable Advanced Mode in your profile if Resources is hidden. If you manage resources in YAML, register the same URL with `type: module` instead.
+3. In **Settings → Dashboards → ⋮ → Resources**, add `/local/massha-card/massha-card.js?v=0.1.3` as a **JavaScript module**. Enable Advanced Mode in your profile if Resources is hidden. If you manage resources in YAML, register the same URL with `type: module` instead.
 4. Reload the dashboard and add the card. When updating manually, replace the file and change `?v=` to the new version.
 
 ## Configuration
