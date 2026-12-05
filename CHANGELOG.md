@@ -2,11 +2,13 @@
 
 Notable changes are recorded here in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## [0.1.3] - 2026-12-05
 
 ### Fixed
 
 - In Home Assistant panel views, the card background now reaches the bottom edge on phones with a gesture area, while playback and navigation controls stay above it ([#1](https://github.com/agrestisdavid/massha-card/issues/1)).
+
+[0.1.3]: https://github.com/agrestisdavid/massha-card/releases/tag/v0.1.3
 
 ## [0.1.2] - 2026-12-03
 
