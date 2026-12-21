@@ -162,6 +162,26 @@ describe("service contract (HA schema fixture)", () => {
     for (const call of hass.calls) checkCall(call);
   });
 
+  it("a mapped MA user: the username rides the three calls that accept it and nothing else", async () => {
+    const hass = contractHass();
+    const notes: string[] = [];
+    const api = new MaApi({
+      hass: () => hass,
+      configEntryId: () => CONFIG_ENTRY_ID,
+      maUsername: () => "contract-user",
+      notify: (text) => notes.push(text),
+    });
+    await exerciseApi(api);
+    assert.deepEqual(notes, []);
+    for (const call of hass.calls) checkCall(call);
+    const mapped = hass.calls.filter((call) => "username" in (call.data ?? {}));
+    assert.deepEqual(
+      [...new Set(mapped.map((c) => `${c.domain}.${c.service}`))].sort(),
+      ["music_assistant.get_library", "music_assistant.play_media", "music_assistant.search"],
+    );
+    for (const call of mapped) assert.equal(call.data!.username, "contract-user");
+  });
+
   it("browse uses the keys of media_player.browse_media (WS form)", async () => {
     const hass = contractHass();
     const api = new MaApi({ hass: () => hass, configEntryId: () => CONFIG_ENTRY_ID, notify: () => {} });

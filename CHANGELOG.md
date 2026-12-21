@@ -2,6 +2,12 @@
 
 Notable changes are recorded here in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Optional `ma_users` maps Home Assistant users to Music Assistant users, so the library, favorites, search and playback show the Music Assistant library of whoever views the card. Without a match — or when Music Assistant does not know the mapped username — the card keeps its previous behavior. See the README for the YAML and the limitations.
+
 ## [0.1.3] - 2026-12-05
 
 ### Fixed

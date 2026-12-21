@@ -7,7 +7,7 @@ import { run, type GuardOptions, type GuardReason } from "../core/guard.ts";
 import { findFavoriteButton, playerName } from "../core/players.ts";
 import { t } from "../i18n/common.ts";
 import type { HomeAssistant, NotifyLevel, ServiceCallResponse } from "../types.ts";
-import { classifyError, errorMessage, type ErrorReason } from "./errors.ts";
+import { classifyError, errorMessage, isUserNotFoundError, type ErrorReason } from "./errors.ts";
 import { normalizeBrowse, normalizeLibrary, normalizeQueue, normalizeSearch } from "./normalize.ts";
 import { libraryData, playData, queuePaging, searchData } from "./service-data.ts";
 import { QueueCache, type QueueSnapshot } from "./queue-cache.ts";
@@ -38,6 +38,12 @@ interface ApiHost {
   hass(): HomeAssistant | undefined;
   /** MA config entry id (configured or derived). */
   configEntryId(): string | undefined;
+  /**
+   * Music Assistant user mapped to the current Home Assistant user (config `ma_users`),
+   * read at call time; undefined without a mapping or match — then the calls carry no
+   * username and act as before (the integration's linked or household user).
+   */
+  maUsername?(): string | undefined;
   notify(text: string, level?: NotifyLevel): void;
 }
 
@@ -225,19 +231,26 @@ export class MaApi {
       )) as ServiceCallResponse<T> | undefined;
       return res?.response;
     } catch (err) {
+      // The MA server does not know the mapped user (invalid_username): retry once without
+      // it — the linked/household user as before — and keep that error if it fails too.
+      if (data.username !== undefined && isUserNotFoundError(err)) {
+        const withoutUser: Record<string, unknown> = { ...data };
+        delete withoutUser.username;
+        return this.readService<T>(hass, service, withoutUser, entityId);
+      }
       throw new MaApiError("service", errorMessage(err), err);
     }
   }
 
   async search(params: SearchParams): Promise<SearchResults> {
     const hass = this.requireHass();
-    const data = searchData(this.requireEntry(hass), params);
+    const data = searchData(this.requireEntry(hass), params, this.host.maUsername?.());
     return normalizeSearch(await this.readService<RawSearchResponse>(hass, "search", data));
   }
 
   async getLibrary(params: LibraryParams): Promise<LibraryPage> {
     const hass = this.requireHass();
-    const data = libraryData(this.requireEntry(hass), params);
+    const data = libraryData(this.requireEntry(hass), params, this.host.maUsername?.());
     const raw = await this.readService<RawLibraryResponse>(hass, "get_library", data);
     return normalizeLibrary(raw, params);
   }
@@ -335,7 +348,16 @@ export class MaApi {
         needs,
         () => {
           // run() only invokes this callback after checking both the connection and this target.
-          return hass!.callService(domain, service, data, { entity_id: entityId! }, false);
+          const call = (payload: Record<string, unknown>): Promise<unknown> =>
+            hass!.callService(domain, service, payload, { entity_id: entityId! }, false);
+          // The MA server does not know the mapped user (invalid_username): retry once without
+          // it (the linked/household user as before). The first error is not reported.
+          return call(data).catch((err: unknown) => {
+            if (data.username === undefined || !isUserNotFoundError(err)) throw err;
+            const withoutUser: Record<string, unknown> = { ...data };
+            delete withoutUser.username;
+            return call(withoutUser);
+          });
         },
         this.onReject,
         guardOptions,
@@ -364,7 +386,7 @@ export class MaApi {
   }
 
   playMedia(entityId: string | undefined, media: MediaItem | string | readonly string[], options: PlayOptions = {}): Promise<boolean> {
-    return this.queueControl("play_media", entityId, NEEDS.playMedia, MA_DOMAIN, "play_media", playData(media, options));
+    return this.queueControl("play_media", entityId, NEEDS.playMedia, MA_DOMAIN, "play_media", playData(media, options, this.host.maUsername?.()));
   }
 
   /**

@@ -22,7 +22,7 @@ import {
   type MenuActionId,
   type PlayEventDetail,
 } from "./components/events.ts";
-import { validateConfig } from "./config.ts";
+import { resolveMaUsername, validateConfig } from "./config.ts";
 import { EDITOR_TAG } from "./editor/editor.ts";
 import {
   getMediaAvailability,
@@ -186,6 +186,8 @@ export class MasshaCard extends LitElement {
     this.api = new MaApi({
       hass: () => this.hass,
       configEntryId: () => resolveConfigEntryId(this.hass, this.players(), this._config?.config_entry_id),
+      // The MA user mapped to the current HA user (config `ma_users`); undefined without one.
+      maUsername: () => resolveMaUsername(this.hass, this._config?.ma_users),
       notify: (text, level) => this.notify(text, level),
     });
     this.ctx = Object.freeze({

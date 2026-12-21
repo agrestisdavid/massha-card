@@ -95,3 +95,14 @@ export function classifyError(err: unknown): ClassifiedError {
   }
   return { reason: "unknown", raw, haCode };
 }
+
+/**
+ * True when HA rejected the call because the Music Assistant username does not exist (the
+ * integration's `invalid_username` error: its translation key, or its message which contains
+ * the username). Callers use this only to retry the call without the username, never to show
+ * the message or the mapping.
+ */
+export function isUserNotFoundError(err: unknown): boolean {
+  if (field(err, "translation_key") === "invalid_username") return true;
+  return /the username .* does not exist on the music assistant server/i.test(errorMessage(err));
+}

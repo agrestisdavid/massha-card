@@ -79,8 +79,28 @@ The **visual editor** lets you select and reorder speakers and navigation views,
 | `search_limit` | integer | `20` | Results per category per search request, from 1 to 100. |
 | `panel_height` | CSS length or positive number | Automatic | Override the height when the dashboard does not supply one. Examples: `80vh`, `800px`; a number means pixels. |
 | `config_entry_id` | string | Detect from speaker devices | Override the Music Assistant integration entry used for search and library reads. Not a token. |
+| `ma_users` | mapping | No mapping | Map Home Assistant users to Music Assistant users so library, search and playback act as that user. YAML only; see below. |
 
 **Legacy tab lists:** `now_playing` and `speakers` are accepted in `tabs` but do not become navigation entries. When a list contains either, the card prepends Discover, adds Favorites after Library if missing, and appends Radio and Audiobooks (without duplicates). If there are no current entries in the list, it uses the default list.
+
+### A different library per Home Assistant user
+
+Music Assistant can serve several users, each with their own sources, library and playlists. `ma_users` maps a Home Assistant user to a Music Assistant user, so the card shows the library of whoever is looking at the dashboard:
+
+```yaml
+type: custom:massha-card
+ma_users:
+  # Home Assistant user id (stable; recommended):
+  "<ha-user-id>": "family_music"
+  # Or the display name as shown in Home Assistant:
+  "Kids Tablet": "kids_music"
+```
+
+- Keys are matched against the current user's id first, then their display name; the id wins when both match.
+- The mapping applies to the library, favorites, search and playback (`get_library`, `search`, `play_media`).
+- Without a mapping, without a match, or when Music Assistant does not know the mapped username, the card behaves exactly as before: the Music Assistant account linked to the Home Assistant user (or the household account). This fallback is silent.
+- The media browser used for browsing items (`media_player/browse_media`) has no username parameter; it always shows the default user's browse tree.
+- This is a YAML-only option: the visual editor does not show it, but keeps the value when saving.
 
 ### Panel view with a kiosk return link
 

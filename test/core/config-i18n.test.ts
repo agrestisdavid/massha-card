@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DEFAULT_SEARCH_LIMIT, validateConfig } from "../../src/config.ts";
+import { DEFAULT_SEARCH_LIMIT, resolveMaUsername, validateConfig } from "../../src/config.ts";
 import { t } from "../../src/i18n/common.ts";
 import { format, languageOf } from "../../src/i18n/index.ts";
 
@@ -17,6 +17,7 @@ describe("config validation", () => {
     assert.equal(c.search_limit, DEFAULT_SEARCH_LIMIT);
     assert.equal(c.entity, undefined);
     assert.equal(c.players, undefined);
+    assert.equal(c.ma_users, undefined);
   });
 
   it("accepts a full config", () => {
@@ -25,6 +26,7 @@ describe("config validation", () => {
       entity: "media_player.kitchen",
       players: ["media_player.kitchen", "media_player.office", "media_player.kitchen"],
       config_entry_id: " 01ABC ",
+      ma_users: { " id-1 ": " ma-one ", "": "x", "id-2": "  " },
       tabs: ["search", "now_playing"],
       default_tab: "now_playing",
       search_limit: 50,
@@ -35,6 +37,7 @@ describe("config validation", () => {
     assert.equal(c.entity, "media_player.kitchen");
     assert.deepEqual(c.players, ["media_player.kitchen", "media_player.office"]);
     assert.equal(c.config_entry_id, "01ABC");
+    assert.deepEqual(c.ma_users, { "id-1": "ma-one" }, "trimmed; blank keys and values dropped");
     assert.deepEqual(c.tabs, ["discover", "search", "radio", "audiobooks"], "former format: now_playing goes, the newer entries come");
     assert.equal(c.default_tab, "now_playing");
     assert.equal(c.search_limit, 50);
@@ -58,6 +61,9 @@ describe("config validation", () => {
     ["players type", { type: "x", players: "media_player.a" }],
     ["players entry", { type: "x", players: ["media_player.a", 3] }],
     ["config_entry_id empty", { type: "x", config_entry_id: "  " }],
+    ["ma_users type", { type: "x", ma_users: "id-1" }],
+    ["ma_users array", { type: "x", ma_users: ["id-1"] }],
+    ["ma_users value", { type: "x", ma_users: { "id-1": 5 } }],
     ["tabs empty", { type: "x", tabs: [] }],
     ["tabs unknown", { type: "x", tabs: ["queue"] }],
     ["tabs duplicate", { type: "x", tabs: ["search", "search"] }],
@@ -77,6 +83,27 @@ describe("config validation", () => {
       assert.throws(() => validateConfig(config), /massha-card/);
     });
   }
+});
+
+describe("ma_users mapping", () => {
+  it("drops blank keys and values and trims the rest; nothing left means no mapping", () => {
+    const c = validateConfig({ type: "x", ma_users: { " id-1 ": " ma-one ", "": "x", "id-2": "  ", "id-3": "ma-three" } });
+    assert.deepEqual(c.ma_users, { "id-1": "ma-one", "id-3": "ma-three" });
+    assert.equal(validateConfig({ type: "x", ma_users: {} }).ma_users, undefined);
+    assert.equal(validateConfig({ type: "x", ma_users: { "id-1": " " } }).ma_users, undefined, "the raw value never leaks through");
+  });
+
+  it("resolveMaUsername: the id wins over the display name; no match means no username", () => {
+    const mapping = { "id-1": "ma-one", "Display Name": "ma-display" };
+    assert.equal(resolveMaUsername({ user: { id: "id-1", name: "Display Name", is_admin: false } }, mapping), "ma-one");
+    assert.equal(resolveMaUsername({ user: { id: "id-2", name: "Display Name", is_admin: false } }, mapping), "ma-display");
+    assert.equal(resolveMaUsername({ user: { id: "id-2", name: "Other", is_admin: false } }, mapping), undefined);
+    assert.equal(resolveMaUsername({ user: { is_admin: false } }, mapping), undefined);
+    assert.equal(resolveMaUsername(undefined, mapping), undefined);
+    assert.equal(resolveMaUsername({ user: { id: "id-1", name: "x", is_admin: false } }, undefined), undefined);
+    // A key like "constructor" never matches through the prototype.
+    assert.equal(resolveMaUsername({ user: { id: "constructor", name: "x", is_admin: false } }, mapping), undefined);
+  });
 });
 
 describe("i18n", () => {
