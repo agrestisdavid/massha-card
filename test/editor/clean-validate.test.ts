@@ -143,6 +143,17 @@ describe("cleanConfig: key order and other keys", () => {
     });
   });
 
+  it("keeps ma_users untouched (YAML-only, like the other non-form keys)", () => {
+    const mapping = { "id-1": "ma-one" };
+    const out = cleanConfig({ type: TYPE, ma_users: mapping, grid_options: { columns: 12 } });
+    assert.deepEqual(out.ma_users, mapping);
+    assert.deepEqual(cleanConfig(formData(out)).ma_users, mapping, "the editor round trip keeps it");
+    // A wrong type survives cleaning so validation can report it.
+    const bad = cleanConfig({ type: TYPE, ma_users: "id-1" });
+    assert.equal(bad.ma_users, "id-1");
+    assert.throws(() => validateConfig(bad));
+  });
+
   it("cleaned editor output always passes validateConfig", () => {
     const samples = [
       { type: TYPE, tabs: [], default_tab: "library" },
@@ -150,6 +161,7 @@ describe("cleanConfig: key order and other keys", () => {
       { type: TYPE, tabs: ["speakers"], default_tab: "speakers", home_path: undefined },
       { type: TYPE, search_limit: 1000, config_entry_id: "" },
       { type: TYPE, tabs: ["search", "search"], entity: "" },
+      { type: TYPE, ma_users: { "id-1": "ma-one" } },
     ];
     for (const sample of samples) assert.doesNotThrow(() => validateConfig(cleanConfig(sample)), JSON.stringify(sample));
   });

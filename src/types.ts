@@ -150,6 +150,14 @@ export interface MasshaCardConfig {
   players?: string[];
   /** Music Assistant config entry. Default: derived from the device registry. */
   config_entry_id?: string;
+  /**
+   * Music Assistant user per Home Assistant user: key = Home Assistant user id (stable,
+   * preferred) or display name, value = Music Assistant username. Library, favorites, search
+   * and playback then act as that user; without a match the card acts as before (the
+   * integration's linked or household user). YAML only (the visual editor keeps the value);
+   * media_player/browse_media has no username and always stays on the default user.
+   */
+  ma_users?: Record<string, string>;
   /** Navigation entries in this order. Playlists and Podcasts are opt-in. */
   tabs?: TabValue[];
   /** View shown first (`now_playing`: the full-card player). Default: the first entry. */
@@ -177,6 +185,8 @@ export interface ResolvedConfig {
   entity?: string;
   players?: string[];
   config_entry_id?: string;
+  /** Normalized `ma_users` (trimmed, entries without a username dropped); undefined = no mapping. */
+  ma_users?: Record<string, string>;
   /** Navigation entries (legacy values resolved, never empty). */
   tabs: PanelNavId[];
   /** Start view: a visible navigation entry or `now_playing`. */

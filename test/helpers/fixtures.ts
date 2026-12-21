@@ -28,6 +28,8 @@ export interface FakeHass extends HomeAssistant {
 export interface FakeHassOptions {
   states?: Record<string, HassEntity>;
   language?: string;
+  /** The current user (default: a non-admin user without id or name). */
+  user?: HomeAssistant["user"];
   /** Response per "domain.service"; a function gets the call. Throwing rejects. */
   responses?: Record<string, unknown | ((call: ServiceCall) => unknown)>;
   ws?: (msg: { type: string; [key: string]: unknown }) => unknown;
@@ -45,7 +47,7 @@ export function fakeHass(options: FakeHassOptions = {}): FakeHass {
     locale: { language },
     language,
     themes: { darkMode: false },
-    user: { is_admin: false },
+    user: options.user ?? { is_admin: false },
     calls,
     wsCalls,
     async callService(domain, service, data, target, notifyOnError, returnResponse) {

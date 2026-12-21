@@ -8,6 +8,7 @@ import {
   LEGACY_TAB_IDS,
   NAV_IDS,
   TAB_VALUES,
+  type HomeAssistant,
   type LayoutSetting,
   type PanelNavId,
   type ResolvedConfig,
@@ -120,6 +121,25 @@ export function isExternalPath(path: string): boolean {
   return /^https?:\/\//i.test(path);
 }
 
+/**
+ * The Music Assistant username mapped to the current Home Assistant user by the `ma_users`
+ * option: the stable user id first, then the display name. Undefined without the option,
+ * without a user or without a match — the calls then carry no username and act as before
+ * (the integration's linked or household user).
+ */
+export function resolveMaUsername(
+  hass: Pick<HomeAssistant, "user"> | undefined,
+  maUsers: Record<string, string> | undefined,
+): string | undefined {
+  const user = hass?.user;
+  if (!user || !maUsers) return undefined;
+  // Own keys only: a key like "constructor" must never resolve through the prototype.
+  const byId = user.id !== undefined && Object.hasOwn(maUsers, user.id) ? maUsers[user.id] : undefined;
+  if (byId) return byId;
+  const byName = user.name !== undefined && Object.hasOwn(maUsers, user.name) ? maUsers[user.name] : undefined;
+  return byName || undefined;
+}
+
 /** Validates `config` and applies defaults. Throws Error on invalid input. */
 export function validateConfig(c: unknown): ResolvedConfig {
   if (!isRecord(c)) {
@@ -140,6 +160,24 @@ export function validateConfig(c: unknown): ResolvedConfig {
 
   if (c.config_entry_id !== undefined && (typeof c.config_entry_id !== "string" || c.config_entry_id.trim() === "")) {
     throw new Error("massha-card: 'config_entry_id' must be a non-empty string.");
+  }
+
+  // The messages quote 'ma_users' although it is no CARD_FIELD: localizeConfigError() only
+  // maps quoted CARD_FIELDS keys, so the editor shows these messages unchanged (no translation).
+  let maUsers: Record<string, string> | undefined;
+  if (c.ma_users !== undefined) {
+    if (!isRecord(c.ma_users)) {
+      throw new Error("massha-card: 'ma_users' must be a mapping of a Home Assistant user to a Music Assistant username.");
+    }
+    const entries: Record<string, string> = {};
+    for (const [key, value] of Object.entries(c.ma_users)) {
+      if (typeof value !== "string") {
+        throw new Error("massha-card: 'ma_users' values must be Music Assistant usernames (text).");
+      }
+      const name = value.trim();
+      if (key.trim() !== "" && name !== "") entries[key.trim()] = name;
+    }
+    if (Object.keys(entries).length > 0) maUsers = entries;
   }
 
   let tabs: PanelNavId[] = [...DEFAULT_NAV_IDS];
@@ -210,7 +248,8 @@ export function validateConfig(c: unknown): ResolvedConfig {
   }
 
   const resolved: ResolvedConfig = {
-    ...Object.fromEntries(Object.entries(c).filter(([key]) => !KNOWN_KEYS.has(key))),
+    // ma_users is validated and normalized above (and never passes through raw).
+    ...Object.fromEntries(Object.entries(c).filter(([key]) => !KNOWN_KEYS.has(key) && key !== "ma_users")),
     type: typeof c.type === "string" ? c.type : "custom:massha-card",
     tabs,
     default_tab: defaultTab ?? tabs[0] ?? NAV_IDS[0],
@@ -223,6 +262,7 @@ export function validateConfig(c: unknown): ResolvedConfig {
   if (c.entity) resolved.entity = c.entity;
   if (players) resolved.players = players;
   if (c.config_entry_id) resolved.config_entry_id = c.config_entry_id.trim();
+  if (maUsers) resolved.ma_users = maUsers;
   if (panelHeight) resolved.panel_height = panelHeight;
   return resolved;
 }
