@@ -2,11 +2,13 @@
 
 Notable changes are recorded here in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-21
 
 ### Added
 
 - Optional `ma_users` maps Home Assistant users to Music Assistant users, so the library, favorites, search and playback show the Music Assistant library of whoever views the card. Without a match — or when Music Assistant does not know the mapped username — the card keeps its previous behavior. See the README for the YAML and the limitations.
+
+[0.2.0]: https://github.com/agrestisdavid/massha-card/releases/tag/v0.2.0
 
 ## [0.1.3] - 2026-12-05
 
