@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "{name} ലോഡ് ചെയ്യാനായില്ല",
   "library.detail.no_player": "ഈ കാഴ്ച ലോഡ് ചെയ്യാൻ Music Assistant സ്പീക്കർ ലഭ്യമല്ല.",
   "library.detail.search_only": "ചില ആൽബങ്ങൾ ലോഡ് ചെയ്യാനായില്ല. തിരച്ചിൽ ഫലങ്ങൾ കാണിക്കുന്നു.",
+  "library.folders.missing.title": "ഫോൾഡറുകൾ ഇതുവരെ ലഭ്യമല്ല",
+  "library.folders.missing.text": "Music Assistant ഫോൾഡറുകൾ ബ്രൗസ് ചെയ്യാൻ Home Assistant {version} അല്ലെങ്കിൽ പുതിയ പതിപ്പ് വേണം.",
+  "library.folders.cut": "ആദ്യത്തെ {count} ഇനങ്ങൾ മാത്രം കാണിക്കുന്നു.",
 
   // now-playing-full
   "now-playing-full.dialog": "{name}-ൽ ഇപ്പോൾ പ്ലേ ചെയ്യുന്നു",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "ശ്രാവ്യപുസ്തകം",
   "panel.nav.playlists": "പ്ലേലിസ്റ്റുകൾ",
   "panel.nav.podcasts": "പോഡ്കാസ്റ്റുകൾ",
+  "panel.nav.folders": "ഫോൾഡറുകൾ",
   "panel.nav.more": "കൂടുതൽ",
   "panel.nav.more_current": "കൂടുതൽ, നിലവിലെ കാഴ്ച: {name}",
   "panel.more.title": "കൂടുതൽ",

@@ -236,6 +236,9 @@ export default {
   "library.detail.error_title": "No se ha podido cargar {name}",
   "library.detail.no_player": "No hay ningún altavoz de Music Assistant disponible para cargar esta vista.",
   "library.detail.search_only": "No se han podido cargar todos los álbumes. Se muestran los resultados de búsqueda.",
+  "library.folders.missing.title": "Las carpetas aún no están disponibles",
+  "library.folders.missing.text": "Para explorar las carpetas de Music Assistant se necesita Home Assistant {version} o posterior.",
+  "library.folders.cut": "Solo se muestran los primeros {count} elementos.",
   "library.detail.tracks.many": "{count} pistas",
 
   // now-playing-full
@@ -283,6 +286,7 @@ export default {
   "panel.nav.audiobooks": "Audiolibros",
   "panel.nav.playlists": "Playlists",
   "panel.nav.podcasts": "Pódcasts",
+  "panel.nav.folders": "Carpetas",
   "panel.nav.more": "Más",
   "panel.nav.more_current": "Más, sección actual: {name}",
   "panel.more.title": "Más",

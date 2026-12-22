@@ -83,6 +83,14 @@ describe("reads", () => {
     assert.equal(q!.current!.media!.name, "Night Drive");
   });
 
+  it("browse without a URI: the root, with neither id nor type (HA takes both or none)", async () => {
+    const hass = fakeHass({ ws: () => fixture<{ root: RawBrowseItem }>("ma/browse-tree.json").root });
+    const { api } = setup(hass);
+    const root = await api.browse("media_player.kitchen");
+    assert.deepEqual(hass.wsCalls, [{ type: "media_player/browse_media", entity_id: "media_player.kitchen" }]);
+    assert.equal(root.title, "Music Assistant");
+  });
+
   it("browse: WS media_player/browse_media", async () => {
     const hass = fakeHass({ ws: () => fixture<RawBrowseItem>("ma/browse-playlist.json") });
     const { api } = setup(hass);

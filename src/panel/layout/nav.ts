@@ -15,6 +15,7 @@ export const NAV_ICONS: Record<PanelNavId, string> = {
   audiobooks: "mdi:book-open-variant",
   playlists: "mdi:playlist-play",
   podcasts: "mdi:podcast",
+  folders: "mdi:folder-music-outline",
 };
 
 /** Icon of the "More" entry of the phone navigation bar. */

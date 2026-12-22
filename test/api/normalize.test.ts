@@ -178,6 +178,20 @@ describe("normalizeBrowse", () => {
     assert.equal(b.children[0]!.subtitle, "");
   });
 
+  it("browse tree: folders by their content type, other items by class or URI, no brand logos", () => {
+    const { folders, root } = fixture<{ root: RawBrowseItem; folders: Record<string, RawBrowseItem> }>("ma/browse-tree.json");
+    const files = normalizeBrowse(folders['["filesystem_local--demo5678://","Music files"]']!);
+    assert.equal(files.mediaType, "folder");
+    assert.deepEqual(files.children.map((c) => c.mediaType), ["folder", "folder", "track", "audiobook", "podcast_episode"]);
+    const rain = normalizeBrowse(folders['["soundscapes://browse/rain","Rain"]']!);
+    assert.deepEqual([rain.children[0]!.name, rain.children[0]!.mediaType], ["Rain on a Tent", "radio"]);
+    assert.ok(rain.children[0]!.image, "artwork of the provider stays");
+    const live = normalizeBrowse(folders['["live_sources://","Live sources"]']!);
+    assert.equal(live.children[0]!.mediaType, "unknown");
+    assert.ok(root.children!.some((c) => c.thumbnail?.startsWith("/api/brands/")));
+    assert.ok(normalizeBrowse(root).children.every((c) => c.image === undefined));
+  });
+
   it("track title without separator stays whole; later separators stay in the title", () => {
     const base = fixture<RawBrowseItem>("ma/browse-album.json");
     const child = base.children![0]!;

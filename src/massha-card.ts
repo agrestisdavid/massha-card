@@ -393,10 +393,12 @@ export class MasshaCard extends LitElement {
     const item = ev.detail?.item;
     if (!item) return;
     ev.stopPropagation();
+    const nav = this.panelNav;
+    // Folders open their albums, playlists and artists in place, so Back leads to the folder.
+    const view = nav === "folders" ? nav
+      : item.mediaType === "playlist" && (nav === "playlists" || !this.navItems.includes("library")) ? "playlists" : "library";
     // Focus anywhere in the card, the play menu included ("Open" in the menu).
-    const view = item.mediaType === "playlist" && (this.panelNav === "playlists" || !this.navItems.includes("library"))
-      ? "playlists" : "library";
-    if (this.panelNav !== view && activeIn(this.shadowRoot)) this.refocusPanel = true;
+    if (nav !== view && activeIn(this.shadowRoot)) this.refocusPanel = true;
     this.openTab(view, { open: { uri: item.uri, mediaType: item.mediaType, name: item.name, item } });
   }
 

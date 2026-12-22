@@ -237,6 +237,9 @@ export default {
   "library.detail.error_title": "Neizdevās ielādēt „{name}”",
   "library.detail.no_player": "Šī skata ielādei nav pieejams neviens Music Assistant skaļrunis.",
   "library.detail.search_only": "Neizdevās ielādēt visus albumus. Tiek rādīti meklēšanas rezultāti.",
+  "library.folders.missing.title": "Mapes vēl nav pieejamas",
+  "library.folders.missing.text": "Lai pārlūkotu Music Assistant mapes, nepieciešams Home Assistant {version} vai jaunāka versija.",
+  "library.folders.cut": "Tiek rādīts tikai mapes sākums ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Pašlaik skan skaļrunī {name}",
@@ -283,6 +286,7 @@ export default {
   "panel.nav.audiobooks": "Audiogrāmatas",
   "panel.nav.playlists": "Saraksti",
   "panel.nav.podcasts": "Raidieraksti",
+  "panel.nav.folders": "Mapes",
   "panel.nav.more": "Vairāk",
   "panel.nav.more_current": "Vairāk, pašlaik: {name}",
   "panel.more.title": "Vairāk",

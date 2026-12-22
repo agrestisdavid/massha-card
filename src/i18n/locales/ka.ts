@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "ვერ ჩაიტვირთა: {name}",
   "library.detail.no_player": "ამ ხედის ჩასატვირთად Music Assistant-ის ხელმისაწვდომი დინამიკი არ არის.",
   "library.detail.search_only": "ყველა ალბომის ჩატვირთვა ვერ მოხერხდა. ნაჩვენებია ძიების შედეგები.",
+  "library.folders.missing.title": "საქაღალდეები ჯერ ხელმისაწვდომი არ არის",
+  "library.folders.missing.text": "Music Assistant-ის საქაღალდეების დასათვალიერებლად საჭიროა Home Assistant {version} ან უფრო ახალი ვერსია.",
+  "library.folders.cut": "ნაჩვენებია მხოლოდ პირველი {count} ელემენტი.",
 
   // now-playing-full
   "now-playing-full.dialog": "ახლა უკრავს დინამიკზე {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "აუდიოწიგნები",
   "panel.nav.playlists": "სიები",
   "panel.nav.podcasts": "პოდკასტები",
+  "panel.nav.folders": "საქაღალდეები",
   "panel.nav.more": "მეტი",
   "panel.nav.more_current": "მეტი, ახლა: {name}",
   "panel.more.title": "მეტი",

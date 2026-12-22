@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "{name} kunde inte läsas in",
   "library.detail.no_player": "Ingen Music Assistant-högtalare är tillgänglig för att läsa in vyn.",
   "library.detail.search_only": "Alla album kunde inte läsas in. Visar sökresultat.",
+  "library.folders.missing.title": "Mappar är inte tillgängliga än",
+  "library.folders.missing.text": "För att bläddra i mapparna i Music Assistant krävs Home Assistant {version} eller senare.",
+  "library.folders.cut": "Bara de första {count} objekten visas.",
 
   // now-playing-full
   "now-playing-full.dialog": "Spelas nu på {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Ljudböcker",
   "panel.nav.playlists": "Spellistor",
   "panel.nav.podcasts": "Poddar",
+  "panel.nav.folders": "Mappar",
   "panel.nav.more": "Mer",
   "panel.nav.more_current": "Mer, aktiv: {name}",
   "panel.more.title": "Mer",

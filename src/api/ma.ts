@@ -255,15 +255,17 @@ export class MaApi {
     return normalizeLibrary(raw, params);
   }
 
-  /** WS media_player/browse_media through a player (album/playlist → tracks, artist → albums). */
-  async browse(entityId: string, uri: string, mediaType?: MediaType | string): Promise<BrowseResult> {
+  /**
+   * WS media_player/browse_media through a player (album/playlist → tracks, artist → albums,
+   * folder → its entries). Without `uri`: the root of the player's media browser.
+   */
+  async browse(entityId: string, uri?: string, mediaType?: MediaType | string): Promise<BrowseResult> {
     const hass = this.requireHass();
     try {
       const raw = await hass.callWS<RawBrowseItem>({
         type: "media_player/browse_media",
         entity_id: entityId,
-        media_content_id: uri,
-        media_content_type: mediaType ?? "",
+        ...(uri ? { media_content_id: uri, media_content_type: mediaType ?? "" } : {}),
       });
       return normalizeBrowse(raw);
     } catch (err) {

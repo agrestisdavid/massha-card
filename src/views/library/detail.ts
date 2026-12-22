@@ -1,7 +1,7 @@
-// Loads album, playlist and artist details through the selected browse-capable speaker.
+// Loads album, playlist, artist and folder contents through the selected browse-capable speaker.
 
 import { MaApiError, type MaApi } from "../../api/ma.ts";
-import type { BrowseResult, MediaItem, RawMediaItem, SearchResults } from "../../api/types.ts";
+import type { BrowseResult, MediaItem, RawBrowseItem, RawMediaItem, SearchResults } from "../../api/types.ts";
 import { uniqueByUri, type OpenTarget } from "./model.ts";
 
 /** Search size for an artist: about half of the hits belong to other artists. */
@@ -28,7 +28,29 @@ export interface ArtistData {
   searchOnly: boolean;
 }
 
-export type DetailData = ContainerData | ArtistData;
+export interface FolderData {
+  kind: "folder";
+  items: MediaItem[];
+  /** Music Assistant sent a full first page, so the folder may go on after these entries. */
+  cut: boolean;
+}
+
+export type DetailData = ContainerData | ArtistData | FolderData;
+
+/** Page of a folder in Music Assistant, including the way back up that HA leaves out. HA has no paging. */
+export const FOLDER_PAGE = 500;
+
+/** Content type of the library folders in the root of HA's media browser. */
+const LIBRARY_FOLDER = "music_assistant";
+const MEDIA_SOURCE = "media-source://";
+
+/** The top of Music Assistant's browse tree (its sources), which has no id of its own. */
+export const BROWSE_ROOT: OpenTarget = {
+  uri: "",
+  mediaType: "folder",
+  name: "",
+  item: { uri: "", mediaType: "folder", name: "", subtitle: "", favorite: false, explicit: false, raw: { media_type: "folder", uri: "", name: "" } },
+};
 
 /** Thrown when no player entity is available for browse. */
 export class NoPlayerError extends Error {
@@ -117,6 +139,25 @@ export async function loadArtist(api: MaApi, entityId: string | undefined, targe
   };
 }
 
+/**
+ * HA's root lists the library folders (the Library view has them), then Music Assistant's browse
+ * tree, then Home Assistant's own media sources, which Music Assistant cannot play.
+ */
+function inBrowseTree(item: MediaItem): boolean {
+  return (item.raw as RawBrowseItem).media_content_type !== LIBRARY_FOLDER && !item.uri.startsWith(MEDIA_SOURCE);
+}
+
+export async function loadFolder(api: MaApi, entityId: string | undefined, target: OpenTarget): Promise<FolderData> {
+  if (!entityId) throw new NoPlayerError();
+  if (!target.uri) {
+    const root = await api.browse(entityId);
+    return { kind: "folder", items: uniqueByUri(root.children.filter(inBrowseTree)), cut: false };
+  }
+  const { children } = await api.browse(entityId, target.uri, "folder");
+  return { kind: "folder", items: uniqueByUri(children), cut: children.length >= FOLDER_PAGE - 1 };
+}
+
 export function loadDetail(api: MaApi, entityId: string | undefined, target: OpenTarget): Promise<DetailData> {
+  if (target.mediaType === "folder") return loadFolder(api, entityId, target);
   return target.mediaType === "artist" ? loadArtist(api, entityId, target) : loadContainer(api, entityId, target);
 }

@@ -48,7 +48,7 @@ export const MA_PLAYER_FILTER = { domain: "media_player", integration: MA_PLATFO
 function tabOptions(hass: Hass, tabs: readonly PanelNavId[] = NAV_IDS): SelectOption[] {
   return tabs.map((id) => ({
     value: id,
-    label: id === "playlists" || id === "podcasts" ? tPanel(hass, `nav.${id}`) : tCommon(hass, `tab.${id}`),
+    label: id === "playlists" || id === "podcasts" || id === "folders" ? tPanel(hass, `nav.${id}`) : tCommon(hass, `tab.${id}`),
   }));
 }
 

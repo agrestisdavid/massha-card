@@ -249,6 +249,9 @@ export default {
   "library.detail.error_title": "تعذّر تحميل {name}",
   "library.detail.no_player": "لا تتوفر سماعة من Music Assistant لتحميل هذا العرض.",
   "library.detail.search_only": "تعذّر تحميل بعض الألبومات. تُعرض نتائج البحث.",
+  "library.folders.missing.title": "المجلدات غير متاحة بعد",
+  "library.folders.missing.text": "يتطلب تصفح مجلدات Music Assistant الإصدار {version} من Home Assistant أو أحدث.",
+  "library.folders.cut": "لا يُعرض سوى بداية المجلد ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "قيد التشغيل على {name}",
@@ -295,6 +298,7 @@ export default {
   "panel.nav.audiobooks": "كتب صوتية",
   "panel.nav.playlists": "قوائم تشغيل",
   "panel.nav.podcasts": "برامج بودكاست",
+  "panel.nav.folders": "مجلدات",
   "panel.nav.more": "المزيد",
   "panel.nav.more_current": "المزيد، العرض الحالي: {name}",
   "panel.more.title": "المزيد",

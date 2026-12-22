@@ -11,6 +11,7 @@
     "hass/services-frontend.json": "hass.services (music_assistant only) as the frontend holds it, for HA 2026.11, 2026.12 (get_queue limit) and 2027.1 (play_queue_item)",
     "hass/services-next.json": "frozen extract in the ha_list_services format for get_queue with limit/offset and play_queue_item (from the HA core PR diffs, not generated here)",
     "ma/browse-<type>.json": "result of WS media_player/browse_media",
-    "ma/browse-artist-provider.json": "browse_media of a provider artist (apple_music://artist/…): provider catalog"
+    "ma/browse-artist-provider.json": "browse_media of a provider artist (apple_music://artist/…): provider catalog",
+    "ma/browse-tree.json": "browse_media of HA 2027.1 (core #196965): the root with Music Assistant's browse tree, and its folders by media_content_id"
   }
 }

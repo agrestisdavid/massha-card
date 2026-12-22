@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Konnt {name} net lueden",
   "library.detail.no_player": "Kee Music Assistant-Lautsprecher erreechbar fir dës Usiicht ze lueden.",
   "library.detail.search_only": "Net all d’Albe konnte geluede ginn. Et gi Sichresultater gewisen.",
+  "library.folders.missing.title": "D’Dossiere sinn nach net disponibel",
+  "library.folders.missing.text": "Fir d’Dossiere vu Music Assistant ze duerchsichen, ass Home Assistant {version} oder méi nei néideg.",
+  "library.folders.cut": "Nëmmen déi éischt {count} Elementer gi gewisen.",
 
   // now-playing-full
   "now-playing-full.dialog": "Leeft elo op {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Héierbicher",
   "panel.nav.playlists": "Ofspilllëschten",
   "panel.nav.podcasts": "Podcasts",
+  "panel.nav.folders": "Dossieren",
   "panel.nav.more": "Méi",
   "panel.nav.more_current": "Méi, elo: {name}",
   "panel.more.title": "Méi",

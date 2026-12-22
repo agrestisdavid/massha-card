@@ -9,6 +9,7 @@ import type { PanelNavId, PanelProps, TabId, TabParams } from "../types.ts";
 import "../views/audiobooks.ts";
 import "../views/discover.ts";
 import "../views/favorites.ts";
+import "../views/folders.ts";
 import { containsDeep, deepActiveElement, tabStops } from "./layout/focus.ts";
 import type { LayoutMode } from "./layout/mode.ts";
 import { MORE_ICON, NAV_ICONS, navigateTo, splitPhoneNav } from "./layout/nav.ts";

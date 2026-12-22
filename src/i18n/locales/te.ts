@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "{name} లోడ్ కాలేదు",
   "library.detail.no_player": "ఈ వీక్షణను లోడ్ చేయడానికి Music Assistant స్పీకర్ అందుబాటులో లేదు.",
   "library.detail.search_only": "కొన్ని ఆల్బమ్‌లు లోడ్ కాలేదు. శోధన ఫలితాలు చూపిస్తున్నాం.",
+  "library.folders.missing.title": "ఫోల్డర్‌లు ఇంకా అందుబాటులో లేవు",
+  "library.folders.missing.text": "Music Assistant ఫోల్డర్‌లను బ్రౌజ్ చేయడానికి Home Assistant {version} లేదా కొత్త వెర్షన్ అవసరం.",
+  "library.folders.cut": "మొదటి {count} అంశాలు మాత్రమే చూపిస్తున్నాం.",
 
   // now-playing-full
   "now-playing-full.dialog": "{name}లో ఇప్పుడు ప్లే అవుతోంది",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "ఆడియో పుస్తకాలు",
   "panel.nav.playlists": "ప్లేలిస్ట్‌లు",
   "panel.nav.podcasts": "పాడ్‌కాస్ట్‌లు",
+  "panel.nav.folders": "ఫోల్డర్‌లు",
   "panel.nav.more": "మరిన్ని",
   "panel.nav.more_current": "మరిన్ని, ప్రస్తుత వీక్షణ: {name}",
   "panel.more.title": "మరిన్ని",

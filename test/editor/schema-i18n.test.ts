@@ -70,11 +70,12 @@ describe("editor schema", () => {
       { value: "audiobooks", label: "Hörbücher" },
       { value: "playlists", label: "Wiedergabelisten" },
       { value: "podcasts", label: "Podcasts" },
+      { value: "folders", label: "Ordner" },
     ]);
     const enOptions = (field(buildSchema(en), "tabs").selector.select as { options: { label: string }[] }).options;
     assert.deepEqual(
       enOptions.map((o) => o.label),
-      ["Discover", "Search", "Library", "Favorites", "Radio", "Audiobooks", "Playlists", "Podcasts"],
+      ["Discover", "Search", "Library", "Favorites", "Radio", "Audiobooks", "Playlists", "Podcasts", "Folders"],
     );
   });
 

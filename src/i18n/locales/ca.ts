@@ -236,6 +236,9 @@ export default {
   "library.detail.error_title": "No s’ha pogut carregar {name}",
   "library.detail.no_player": "No hi ha cap altaveu de Music Assistant disponible per carregar aquesta vista.",
   "library.detail.search_only": "No s’han pogut carregar tots els àlbums. Es mostren els resultats de la cerca.",
+  "library.folders.missing.title": "Les carpetes encara no estan disponibles",
+  "library.folders.missing.text": "Per explorar les carpetes de Music Assistant, cal Home Assistant {version} o posterior.",
+  "library.folders.cut": "Només es mostren els primers {count} elements.",
   "library.detail.tracks.many": "{count} pistes",
 
   // now-playing-full
@@ -283,6 +286,7 @@ export default {
   "panel.nav.audiobooks": "Audiollibres",
   "panel.nav.playlists": "Llistes",
   "panel.nav.podcasts": "Pòdcasts",
+  "panel.nav.folders": "Carpetes",
   "panel.nav.more": "Més",
   "panel.nav.more_current": "Més. Secció actual: {name}",
   "panel.more.title": "Més",

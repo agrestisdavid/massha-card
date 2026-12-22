@@ -202,6 +202,79 @@ const browse = {
   ),
 };
 
+/**
+ * Music Assistant's browse tree as HA 2027.1 passes it on (core PR 196965). A folder's id holds its
+ * path and its name; HA has no media class for radio, live sources, episodes and audiobooks.
+ */
+const folderId = (path, name) => JSON.stringify([path, name]);
+const LOGO = "/api/brands/integration/music_assistant/logo.png";
+const folder = (path, name, thumbnail = null) => ({
+  ...browseChild("directory", name, folderId(path, name), thumbnail, true),
+  media_content_type: "folder",
+  can_play: false,
+  can_search: false,
+});
+const folderPage = (path, name, children) => ({ ...browseRoot("directory", name, folderId(path, name), "directory", children), media_content_type: "folder", can_play: false, can_search: false });
+const rootEntry = (title, id, type) => ({
+  ...browseChild(type === "app" ? "app" : "directory", title, id, LOGO, true),
+  media_content_type: type,
+  can_play: false,
+  can_search: false,
+});
+const station = (id, name, hue) => browseChild("music", name, `soundscapes://radio/${id}`, cover(name.slice(0, 2).toUpperCase(), hue), false);
+
+const browseTree = {
+  root: {
+    ...browseRoot("directory", "Music Assistant", "", "directory", [
+      ...["Artists", "Albums", "Tracks", "Playlists", "Radio stations", "Podcasts", "Audiobooks"].map((title) =>
+        rootEntry(title, title === "Radio stations" ? "radio" : title.toLowerCase(), "music_assistant")),
+      folder("apple_music--demo1234://", "Apple Music", LOGO),
+      folder("filesystem_local--demo5678://", "Music files", LOGO),
+      folder("soundscapes://", "Soundscapes", LOGO),
+      folder("live_sources://", "Live sources", LOGO),
+      rootEntry("My media", "media-source://media_source", "app"),
+      rootEntry("Radio Browser", "media-source://radio_browser", "app"),
+    ]),
+    media_content_type: "music_assistant",
+    can_play: false,
+  },
+  folders: Object.fromEntries([
+    folderPage("apple_music--demo1234://", "Apple Music", [
+      folder("apple_music--demo1234://albums", "Albums"),
+      folder("apple_music--demo1234://playlists", "Playlists"),
+    ]),
+    folderPage("apple_music--demo1234://albums", "Albums", [
+      browseChild("album", "Demo Artist - Night Drive", "library://album/21", albums.night.image, true),
+      browseChild("album", "The Placeholders - Blue Hours", "library://album/22", albums.blue.image, true),
+    ]),
+    folderPage("apple_music--demo1234://playlists", "Playlists", [browseChild("playlist", "Morning Mix", "library://playlist/41", null, true)]),
+    folderPage("filesystem_local--demo5678://", "Music files", [
+      folder("filesystem_local--demo5678://Field recordings", "Field recordings"),
+      folder("filesystem_local--demo5678://Empty", "Empty"),
+      browseChild("track", "Demo Artist - Night Drive", "filesystem_local--demo5678://track/Night Drive.flac", albums.night.image, false),
+      browseChild("directory", "The Demo Chronicles", "filesystem_local--demo5678://audiobook/Chronicles.m4b", null, false),
+      browseChild("episode", "Pilot", "filesystem_local--demo5678://podcast_episode/Pilot.mp3", null, false),
+    ]),
+    folderPage("filesystem_local--demo5678://Field recordings", "Field recordings", [
+      browseChild("track", "Harbour", "filesystem_local--demo5678://track/Field recordings/Harbour.flac", null, false),
+    ]),
+    folderPage("filesystem_local--demo5678://Empty", "Empty", []),
+    folderPage("soundscapes://", "Soundscapes", [
+      folder("soundscapes://browse/fire", "Fire"),
+      folder("soundscapes://browse/rain", "Rain"),
+      folder("soundscapes://browse/water", "Water"),
+    ]),
+    folderPage("soundscapes://browse/fire", "Fire", [station("FIRE", "Fireplace", 20)]),
+    folderPage("soundscapes://browse/rain", "Rain", [
+      station("RAIN1", "Rain on a Tent", 200),
+      station("RAIN2", "Tin Roof", 220),
+      station("RAIN3", "Distant Thunder", 260),
+    ]),
+    folderPage("soundscapes://browse/water", "Water", [station("OCEAN", "Slow Ocean", 190)]),
+    folderPage("live_sources://", "Live sources", [browseChild("music", "Record player", "demo_player://audio_source/line_in", null, false)]),
+  ].map((page) => [page.media_content_id, page])),
+};
+
 function queueItem(id, t, duration) {
   const album = Object.values(albums).find((a) => a.uri === t.album.uri);
   return {
@@ -561,6 +634,7 @@ write("ma/browse-album.json", browse.album);
 write("ma/browse-playlist.json", browse.playlist);
 write("ma/browse-artist.json", browse.artist);
 write("ma/browse-artist-provider.json", browse.artistProvider);
+write("ma/browse-tree.json", browseTree);
 write("meta.json", {
   config_entry_id: CONFIG_ENTRY_ID,
   note: "Invented data matching Home Assistant and Music Assistant response shapes; see build.mjs.",
@@ -575,6 +649,7 @@ write("meta.json", {
     "hass/services-next.json": "frozen extract in the ha_list_services format for get_queue with limit/offset and play_queue_item (from the HA core PR diffs, not generated here)",
     "ma/browse-<type>.json": "result of WS media_player/browse_media",
     "ma/browse-artist-provider.json": "browse_media of a provider artist (apple_music://artist/…): provider catalog",
+    "ma/browse-tree.json": "browse_media of HA 2027.1 (core #196965): the root with Music Assistant's browse tree, and its folders by media_content_id",
   },
 });
 console.log("fixtures written to", DIR);

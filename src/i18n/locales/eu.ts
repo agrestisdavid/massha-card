@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Ezin izan da kargatu: {name}",
   "library.detail.no_player": "Ez dago ikuspegi hau kargatzeko Music Assistant-en bozgorailurik erabilgarri.",
   "library.detail.search_only": "Ezin izan dira album guztiak kargatu. Bilaketaren emaitzak erakusten ari dira.",
+  "library.folders.missing.title": "Karpetak ez daude erabilgarri oraindik",
+  "library.folders.missing.text": "Music Assistant-en karpetak arakatzeko, Home Assistant {version} edo berriagoa behar da.",
+  "library.folders.cut": "Lehen {count} elementuak baino ez dira erakusten.",
 
   // now-playing-full
   "now-playing-full.dialog": "Erreproduzitzen hemen: {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Audioliburuak",
   "panel.nav.playlists": "Zerrendak",
   "panel.nav.podcasts": "Podcastak",
+  "panel.nav.folders": "Karpetak",
   "panel.nav.more": "Gehiago",
   "panel.nav.more_current": "Gehiago. Uneko atala: {name}",
   "panel.more.title": "Gehiago",

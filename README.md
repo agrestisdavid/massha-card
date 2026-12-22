@@ -11,6 +11,7 @@ The card uses your existing **Home Assistant connection**: no Music Assistant to
 ## What you can do
 
 - **Find something to play.** Search across providers, browse albums and playlists, revisit favorites, or use Discover for recently played, newly added and less-heard music. Radio and Audiobooks appear only when stations or books are found in your library or from a provider.
+- **Browse folders.** The optional Folders tab opens Music Assistant's browse view, including sources that never appear in the library. It needs Home Assistant 2027.1; [see below](#browse-the-folders-of-your-sources).
 - **See what's next.** Tap the artwork or track information in the player bar to open the full-card player. On larger cards, the menu button switches the navigation to an icon rail, and the queue button collapses the queue independently. In the full-card player, use the button beside the queue heading to hide the queue and center the artwork; on a phone, switch between artwork and queue.
 - **Move the music.** Open Speakers from the player to choose an output, adjust volume, group compatible speakers or transfer the queue. Controls check the current entity state and supported features when pressed, so a stale button won't send an unsupported command.
 - **Use a keyboard or screen reader.** Controls have accessible names; arrow keys navigate chip rows, Escape closes overlays and focus returns to the opener. The UI follows Home Assistant’s language and supports [all Home Assistant frontend languages](docs/TRANSLATING.md), with English as the fallback.
@@ -71,7 +72,7 @@ The **visual editor** lets you select and reorder speakers and navigation views,
 | `entity` | media player entity ID | Automatic | Preferred initial speaker if listed or present in Home Assistant. Otherwise: first playing, first available, then first listed. |
 | `players` | list of media player entity IDs | Discover speakers | Offer these speakers in this order, including explicitly listed hidden players. Automatic discovery sorts by name and excludes hidden entities and TV displays. |
 | `layout` | string | `auto` | Switch by card width, force `phone`, or keep the three columns with `wide` (narrower columns below 1200 px). Legacy aliases: `compact` → `phone`, `panel` → `wide`. |
-| `tabs` | list of strings | `discover`, `search`, `library`, `favorites`, `radio`, `audiobooks` | Navigation entries, in order. Add `playlists` or `podcasts` for direct access to either library category, even without the Library tab. The defaults stay unchanged. Set a nonempty list without duplicates. Radio and Audiobooks also depend on available media. See legacy behavior below. |
+| `tabs` | list of strings | `discover`, `search`, `library`, `favorites`, `radio`, `audiobooks` | Navigation entries, in order. Add `playlists` or `podcasts` for direct access to either library category, even without the Library tab, or `folders` for [Music Assistant's browse view](#browse-the-folders-of-your-sources). The defaults stay unchanged. Set a nonempty list without duplicates. Radio and Audiobooks also depend on available media. See legacy behavior below. |
 | `default_tab` | string | First configured entry (normally `discover`) | Start on a configured view or use `now_playing` to open the full-card player. Legacy `speakers` is ignored. |
 | `home_title` | string | `Home Assistant` | Label of the return link, up to 200 characters. Blank uses the default. |
 | `home_icon` | string | `mdi:home` | Icon of the return link (for example `mdi:home-assistant`). Choose it in the visual editor or set the icon ID in YAML. |
@@ -82,6 +83,29 @@ The **visual editor** lets you select and reorder speakers and navigation views,
 | `ma_users` | mapping | No mapping | Map Home Assistant users to Music Assistant users so library, search and playback act as that user. YAML only; see below. |
 
 **Legacy tab lists:** `now_playing` and `speakers` are accepted in `tabs` but do not become navigation entries. When a list contains either, the card prepends Discover, adds Favorites after Library if missing, and appends Radio and Audiobooks (without duplicates). If there are no current entries in the list, it uses the default list.
+
+### Browse the folders of your sources
+
+Some Music Assistant sources have no library items and only show up in its browse view, for example myNoise or the line-ins of a speaker. Add `folders` to `tabs` to reach them:
+
+```yaml
+type: custom:massha-card
+tabs:
+  - discover
+  - search
+  - library
+  - favorites
+  - folders
+```
+
+The tab starts with your sources. Open folders until you find something to play; albums, playlists and artists open in place, and Back returns to the folder.
+
+This needs **Home Assistant 2027.1 or newer**, the first release that passes on Music Assistant's browse view ([core change](https://github.com/home-assistant/core/pull/196965)). On older releases the tab says so. What Home Assistant passes on also sets these limits:
+
+- A folder shows its first entries only, about 500. A note appears below the list when there may be more.
+- A folder cannot be played as a whole, only the items in it.
+- Folder names such as "Artists" or "Live sources" stay in English, and sources have no logo.
+- `ma_users` does not change what is listed here: you see the sources of the Music Assistant account linked to your Home Assistant user.
 
 ### A different library per Home Assistant user
 
@@ -99,7 +123,7 @@ ma_users:
 - Keys are matched against the current user's id first, then their display name; the id wins when both match.
 - The mapping applies to the library, favorites, search and playback (`get_library`, `search`, `play_media`).
 - Without a mapping, without a match, or when Music Assistant does not know the mapped username, the card behaves exactly as before: the Music Assistant account linked to the Home Assistant user (or the household account). This fallback is silent.
-- The media browser used for browsing items (`media_player/browse_media`) has no username parameter; it always shows the default user's browse tree.
+- The media browser used for browsing items (`media_player/browse_media`) has no username parameter. It shows the default user's browse tree or, from Home Assistant 2027.1 on, the one of the linked Music Assistant account.
 - This is a YAML-only option: the visual editor does not show it, but keeps the value when saving.
 
 ### Panel view with a kiosk return link

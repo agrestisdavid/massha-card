@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Ne eblis ŝargi «{name}»",
   "library.detail.no_player": "Neniu laŭtparolilo de Music Assistant disponeblas por ŝargi ĉi tiun vidon.",
   "library.detail.search_only": "Ne ĉiuj albumoj ŝargiĝis. Montriĝas serĉrezultoj.",
+  "library.folders.missing.title": "Dosierujoj ankoraŭ ne haveblas",
+  "library.folders.missing.text": "Por foliumi la dosierujojn de Music Assistant necesas Home Assistant {version} aŭ pli nova.",
+  "library.folders.cut": "Montriĝas nur la unuaj {count} eroj.",
 
   // now-playing-full
   "now-playing-full.dialog": "Nun sonas per {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Sonlibroj",
   "panel.nav.playlists": "Ludlistoj",
   "panel.nav.podcasts": "Podkastoj",
+  "panel.nav.folders": "Dosierujoj",
   "panel.nav.more": "Pli",
   "panel.nav.more_current": "Pli, nun: {name}",
   "panel.more.title": "Pli",

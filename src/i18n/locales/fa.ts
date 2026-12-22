@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "{name} بارگذاری نشد",
   "library.detail.no_player": "بلندگویی از Music Assistant برای بارگذاری این نما در دسترس نیست.",
   "library.detail.search_only": "برخی آلبوم‌ها بارگذاری نشدند. نتایج جستجو نمایش داده می‌شوند.",
+  "library.folders.missing.title": "پوشه‌ها هنوز در دسترس نیستند",
+  "library.folders.missing.text": "برای مرور پوشه‌های Music Assistant به نسخهٔ {version} یا جدیدتر Home Assistant نیاز است.",
+  "library.folders.cut": "فقط {count} مورد اول نمایش داده می‌شود.",
 
   // now-playing-full
   "now-playing-full.dialog": "در حال پخش روی {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "کتاب صوتی",
   "panel.nav.playlists": "فهرست‌های پخش",
   "panel.nav.podcasts": "پادکست‌ها",
+  "panel.nav.folders": "پوشه‌ها",
   "panel.nav.more": "بیشتر",
   "panel.nav.more_current": "بیشتر، نمای فعلی: {name}",
   "panel.more.title": "بیشتر",

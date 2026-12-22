@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "{name} ஏற்ற முடியவில்லை",
   "library.detail.no_player": "இந்தக் காட்சியை ஏற்ற Music Assistant ஸ்பீக்கர் எதுவும் கிடைக்கவில்லை.",
   "library.detail.search_only": "சில ஆல்பங்களை ஏற்ற முடியவில்லை. தேடல் முடிவுகள் காட்டப்படுகின்றன.",
+  "library.folders.missing.title": "கோப்புறைகள் இன்னும் கிடைக்கவில்லை",
+  "library.folders.missing.text": "Music Assistant கோப்புறைகளை உலாவ Home Assistant {version} அல்லது புதிய பதிப்பு தேவை.",
+  "library.folders.cut": "முதல் {count} உருப்படிகள் மட்டும் காட்டப்படுகின்றன.",
 
   // now-playing-full
   "now-playing-full.dialog": "{name} இல் இப்போது ஒலிக்கிறது",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "ஒலிநூல்கள்",
   "panel.nav.playlists": "பிளேலிஸ்ட்கள்",
   "panel.nav.podcasts": "பாட்காஸ்ட்கள்",
+  "panel.nav.folders": "கோப்புறைகள்",
   "panel.nav.more": "மேலும்",
   "panel.nav.more_current": "மேலும், தற்போதைய காட்சி: {name}",
   "panel.more.title": "மேலும்",

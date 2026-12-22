@@ -83,6 +83,7 @@ export interface HomeAssistant {
   language?: string;
   themes?: { darkMode?: boolean; [key: string]: unknown };
   user?: { id?: string; name?: string; is_admin: boolean };
+  config?: { version?: string; [key: string]: unknown };
   callService(
     domain: string,
     service: string,
@@ -106,7 +107,7 @@ export interface HomeAssistant {
 export const DEFAULT_NAV_IDS = ["discover", "search", "library", "favorites", "radio", "audiobooks"] as const;
 export const LIBRARY_TAB_CATEGORIES = { playlists: "playlist", podcasts: "podcast" } as const;
 export type LibraryTab = keyof typeof LIBRARY_TAB_CATEGORIES;
-export const NAV_IDS = [...DEFAULT_NAV_IDS, "playlists", "podcasts"] as const;
+export const NAV_IDS = [...DEFAULT_NAV_IDS, "playlists", "podcasts", "folders"] as const;
 export type PanelNavId = (typeof NAV_IDS)[number];
 /**
  * Entries shown only when Music Assistant has such media (library items or a provider with
@@ -155,10 +156,10 @@ export interface MasshaCardConfig {
    * preferred) or display name, value = Music Assistant username. Library, favorites, search
    * and playback then act as that user; without a match the card acts as before (the
    * integration's linked or household user). YAML only (the visual editor keeps the value);
-   * media_player/browse_media has no username and always stays on the default user.
+   * media_player/browse_media has no username, so browsing ignores the mapping.
    */
   ma_users?: Record<string, string>;
-  /** Navigation entries in this order. Playlists and Podcasts are opt-in. */
+  /** Navigation entries in this order. Playlists, Podcasts and Folders are opt-in. */
   tabs?: TabValue[];
   /** View shown first (`now_playing`: the full-card player). Default: the first entry. */
   default_tab?: StartView | "speakers";

@@ -229,6 +229,9 @@ export default {
   "library.detail.error_title": "{name} を読み込めませんでした",
   "library.detail.no_player": "この画面の読み込みに使える Music Assistant のスピーカーがありません。",
   "library.detail.search_only": "すべてのアルバムを読み込めなかったため、検索結果を表示しています。",
+  "library.folders.missing.title": "フォルダーはまだ利用できません",
+  "library.folders.missing.text": "Music Assistant のフォルダーを表示するには、Home Assistant {version} 以降が必要です。",
+  "library.folders.cut": "最初の {count} 件のみ表示しています。",
 
   // now-playing-full
   "now-playing-full.dialog": "{name} で再生中",
@@ -275,6 +278,7 @@ export default {
   "panel.nav.audiobooks": "オーディオブック",
   "panel.nav.playlists": "プレイリスト",
   "panel.nav.podcasts": "ポッドキャスト",
+  "panel.nav.folders": "フォルダー",
   "panel.nav.more": "その他",
   "panel.nav.more_current": "その他、現在：{name}",
   "panel.more.title": "その他",

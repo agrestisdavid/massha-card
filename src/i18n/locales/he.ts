@@ -237,6 +237,9 @@ export default {
   "library.detail.error_title": "לא ניתן לטעון את {name}",
   "library.detail.no_player": "אין רמקול זמין של Music Assistant לטעינת תצוגה זו.",
   "library.detail.search_only": "לא כל האלבומים נטענו. מוצגות תוצאות החיפוש.",
+  "library.folders.missing.title": "התיקיות עדיין לא זמינות",
+  "library.folders.missing.text": "כדי לעיין בתיקיות של Music Assistant נדרשת גרסה {version} ומעלה של Home Assistant.",
+  "library.folders.cut": "מוצגים רק {count} הפריטים הראשונים.",
 
   // now-playing-full
   "now-playing-full.dialog": "מתנגן כעת ב־{name}",
@@ -283,6 +286,7 @@ export default {
   "panel.nav.audiobooks": "ספרי שמע",
   "panel.nav.playlists": "רשימות השמעה",
   "panel.nav.podcasts": "פודקאסטים",
+  "panel.nav.folders": "תיקיות",
   "panel.nav.more": "עוד",
   "panel.nav.more_current": "עוד, תצוגה נוכחית: {name}",
   "panel.more.title": "עוד",

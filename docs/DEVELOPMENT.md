@@ -28,6 +28,7 @@ Pick a scenario from the preview toolbar or add `?scenario=…` to the URL. Scen
 | `discover`, `favorites`, `radio`, `audiobooks` | Browsable synthetic catalog with illustrated shelves |
 | `search`, `search-scrolled`, `search-filter`, `search-recent`, `search-missing` | Grouped results, sticky controls, filtered results, recent terms, library-only no hits |
 | `album` | Library detail for the fixture album `library://album/21` |
+| `folders`, `folder`, `folders-missing` | Sources in the optional Folders view, an open folder, and the hint on a Home Assistant without the browse tree |
 | `speakers`, `speakers-group`, `speakers-group-player` | Speaker panel, joined speakers, selected group player |
 | `player`, `player-queue`, `player-speakers` | Full-card player, phone queue toggle, speakers over the player |
 | `more` | Additional navigation entries on phones |
@@ -35,12 +36,12 @@ Pick a scenario from the preview toolbar or add `?scenario=…` to the URL. Scen
 
 ### Parameters
 
-- **Card:** `tab=discover|search|library|favorites|radio|audiobooks|now_playing`, `nav=<view>` (switch after startup), `config=<URL-encoded JSON>`, `layout=auto|phone|wide`, `lang=<HA language code>`, `width=<card px>`, `height=<CSS length>`, `root=<root font px>`. `shot=1` hides tools and logs.
+- **Card:** `tab=discover|search|library|favorites|radio|audiobooks|folders|now_playing`, `nav=<view>` (switch after startup), `config=<URL-encoded JSON>`, `layout=auto|phone|wide`, `lang=<HA language code>`, `width=<card px>`, `height=<CSS length>`, `root=<root font px>`. `shot=1` hides tools and logs.
 - **Theme:** `theme=light|dark` approximates the corresponding default HA theme. `mocha` and `latte` simulate Catppuccin. `flat-light` and `flat-dark` exercise themes whose secondary background equals the card background and whose divider is weak.
 - **Containers:** `view=sections|masonry|panel` includes a simulated HA toolbar. In sections, `span=1..4` sets the column span and `rows=<n>` sets fixed grid rows. Without `view`, `height=calc(100vh - 16px)` fills a screenshot stage without dashboard chrome.
-- **Search/library:** `search=<term>`, `filter=<result group>`, `library=1`, `recent=<comma-separated terms>`, `more=1`, `open=<album/playlist/artist URI>`, `show=library&filter=<media type>`, `scroll=<px>`. `cover=loading|lan` holds images open or exercises unavailable HTTP thumbnails.
+- **Search/library:** `search=<term>`, `filter=<result group>`, `library=1`, `recent=<comma-separated terms>`, `more=1`, `open=<album/playlist/artist URI>`, `folder=<name>/<name>` (levels to open with `tab=folders`), `show=library&filter=<media type>`, `scroll=<px>`. `cover=loading|lan` holds images open or exercises unavailable HTTP thumbnails.
 - **Shelves:** `data=fixtures|demo|empty|loading|error|failall|noradio`. The default without a preset is `fixtures`. `error` fails selected reads, `failall` all catalog reads and `loading` leaves catalog requests pending. `mine=1` adds library stations; `query=<text>` searches in the radio view. `media=radio,audiobooks|none` overrides the navigation availability probe. To replay your own **sanitized** catalog offline, put an untracked `preview-catalog.json` in `dist/` and use `data=snapshot`. Its `library` keys are `<type>:<order>:fav|all` (arrays), its `search` keys `<lowercase query>:<comma-separated types>` (grouped results). Use only publishable synthetic data for screenshots.
-- **Player and panels:** `player=<media_player entity>|none`, `join=<leader>,<member>,…`, `queue=basic|full|jump` (summary, list, list with jump support), `panel=speakers|fullscreen|fullscreen-queue|more`, `then=speakers`.
+- **Player and panels:** `player=<media_player entity>|none`, `join=<leader>,<member>,…`, `queue=basic|full|jump` (summary, list, list with jump support; the mock is Home Assistant 2026.11, 2026.12 or 2027.1, and only the last one lists folders), `panel=speakers|fullscreen|fullscreen-queue|more`, `then=speakers`.
 
 The [component gallery](http://127.0.0.1:5173/dev/components.html) shows rows, sliders, hints and menus. `menu=1` opens the menu; `hint=<text>&level=info|warning|error` shows a notification. In `scenario=bars|mini`, use `names=long` and `volume=open` (narrow bar). In `scenario=queue`, choose `queue`, `player`, `expanded=1`, `focus=<one-based row>`, `long=<item count>`, `scroll`, `width` and `height`. Reset, next and append are simulated locally. Gallery pages also support `theme`, `lang` and `shot=1`. All Home Assistant language codes work in the preview and `npm run screenshot -- --lang <code>`; for RTL try `ar`, `fa`, `he` or `ur`. The layout browser check exercises RTL navigation, scrolling, sliders, queue and speaker controls.
 

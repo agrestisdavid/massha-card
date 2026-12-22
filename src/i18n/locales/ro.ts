@@ -237,6 +237,9 @@ export default {
   "library.detail.error_title": "Nu s-a putut încărca {name}",
   "library.detail.no_player": "Nicio boxă Music Assistant nu este disponibilă pentru a încărca această vizualizare.",
   "library.detail.search_only": "Nu s-au putut încărca toate albumele. Se afișează rezultatele căutării.",
+  "library.folders.missing.title": "Dosarele nu sunt încă disponibile",
+  "library.folders.missing.text": "Pentru a răsfoi dosarele Music Assistant este necesar Home Assistant {version} sau o versiune mai nouă.",
+  "library.folders.cut": "Se afișează doar începutul dosarului ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "În redare pe {name}",
@@ -283,6 +286,7 @@ export default {
   "panel.nav.audiobooks": "Cărți audio",
   "panel.nav.playlists": "Playlisturi",
   "panel.nav.podcasts": "Podcasturi",
+  "panel.nav.folders": "Dosare",
   "panel.nav.more": "Mai multe",
   "panel.nav.more_current": "Mai multe. Secțiunea actuală: {name}",
   "panel.more.title": "Mai multe",

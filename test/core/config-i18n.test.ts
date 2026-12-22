@@ -48,6 +48,8 @@ describe("config validation", () => {
 
   it("default_tab defaults to the first visible entry", () => {
     assert.equal(validateConfig({ type: "x", tabs: ["library", "search"] }).default_tab, "library");
+    const folders = validateConfig({ type: "x", tabs: ["search", "folders"], default_tab: "folders" });
+    assert.deepEqual([folders.tabs, folders.default_tab], [["search", "folders"], "folders"], "opt-in, also as the start view");
   });
 
   it("empty players list means all MA players", () => {

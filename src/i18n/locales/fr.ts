@@ -236,6 +236,9 @@ export default {
   "library.detail.error_title": "Impossible de charger {name}",
   "library.detail.no_player": "Aucune enceinte Music Assistant n’est disponible pour charger cette vue.",
   "library.detail.search_only": "La liste des albums est incomplète. Les résultats de recherche sont affichés.",
+  "library.folders.missing.title": "Les dossiers ne sont pas encore disponibles",
+  "library.folders.missing.text": "Pour parcourir les dossiers de Music Assistant, il faut Home Assistant {version} ou une version plus récente.",
+  "library.folders.cut": "Seuls les {count} premiers éléments sont affichés.",
   "library.detail.tracks.many": "{count} pistes",
 
   // now-playing-full
@@ -283,6 +286,7 @@ export default {
   "panel.nav.audiobooks": "Livres audio",
   "panel.nav.playlists": "Playlists",
   "panel.nav.podcasts": "Podcasts",
+  "panel.nav.folders": "Dossiers",
   "panel.nav.more": "Plus",
   "panel.nav.more_current": "Plus, rubrique actuelle : {name}",
   "panel.more.title": "Plus",

@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "{name} لوڈ نہیں ہو سکا",
   "library.detail.no_player": "یہ منظر لوڈ کرنے کے لیے Music Assistant کا کوئی اسپیکر دستیاب نہیں۔",
   "library.detail.search_only": "کچھ البمز لوڈ نہیں ہو سکے۔ تلاش کے نتائج دکھائے جا رہے ہیں۔",
+  "library.folders.missing.title": "فولڈرز ابھی دستیاب نہیں",
+  "library.folders.missing.text": "Music Assistant کے فولڈرز دیکھنے کے لیے Home Assistant {version} یا اس سے نیا ورژن درکار ہے۔",
+  "library.folders.cut": "صرف پہلے {count} آئٹمز دکھائے جا رہے ہیں۔",
 
   // now-playing-full
   "now-playing-full.dialog": "{name} پر اب چل رہا ہے",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "آڈیو کتابیں",
   "panel.nav.playlists": "پلے لسٹس",
   "panel.nav.podcasts": "پوڈکاسٹس",
+  "panel.nav.folders": "فولڈرز",
   "panel.nav.more": "مزید",
   "panel.nav.more_current": "مزید، موجودہ منظر: {name}",
   "panel.more.title": "مزید",

@@ -15,6 +15,8 @@ const FIXTURE_FILES = {
   browsePlaylist: "ma/browse-playlist.json",
   browseArtist: "ma/browse-artist.json",
   browseArtistProvider: "ma/browse-artist-provider.json",
+  // HA 2027.1 (core #196965): Music Assistant's browse tree.
+  browseTree: "ma/browse-tree.json",
 };
 const LIBRARY_TYPES = ["track", "album", "artist", "playlist", "radio", "podcast", "audiobook"];
 
@@ -76,7 +78,8 @@ const CATEGORY_TYPES = {
  * Queue modes of the mock, i.e. which Home Assistant it plays:
  * - basic: HA 2026.11 (live): get_queue without fields (current + next item + count)
  * - full:  HA with core #191243 (2026.12): get_queue with limit/offset and queue_items
- * - jump:  HA with core #193471 (2027.1): additionally music_assistant.play_queue_item
+ * - jump:  HA with core #193471 (2027.1): additionally music_assistant.play_queue_item, and
+ *          browse_media lists the folders of Music Assistant (core #196965)
  */
 export const QUEUE_MODES = { basic: "2026.11", full: "2026.12", jump: "2027.1" };
 
@@ -142,6 +145,7 @@ export function createMockHass(fx, options = {}) {
       language,
       themes: { darkMode },
       user: { id: "demo-user", name: "Demo", is_admin: false },
+      config: { version: `${QUEUE_MODES[queueMode]}.0` },
       callService,
       callWS,
       hassUrl: (path = "") => path,
@@ -185,7 +189,7 @@ export function createMockHass(fx, options = {}) {
     const q = queues[entityId];
     if (!q) return false;
     const found = [].concat(data.media_id).map(findItem).filter(Boolean);
-    const media = found.flatMap((item) => (item.media_type === "track" ? [item] : fx.search.tracks.slice(0, 3)));
+    const media = found.flatMap((item) => (["track", "radio"].includes(item.media_type) ? [item] : fx.search.tracks.slice(0, 3)));
     const items = (media.length ? media : [fx.search.tracks[0]]).map((m) => queueItemOf(m, `mock-${nextQueueId++}`));
     const current = q.details.current_index ?? -1;
     const mode = data.enqueue ?? "play";
@@ -228,6 +232,11 @@ export function createMockHass(fx, options = {}) {
   function findItem(uri) {
     for (const list of Object.values(fx.search)) for (const item of list) if (item.uri === uri) return item;
     for (const page of Object.values(fx.library)) for (const item of page.items) if (item.uri === uri) return item;
+    for (const page of Object.values(fx.browseTree?.folders ?? {})) for (const child of page.children) {
+      if (child.media_content_id === uri) {
+        return { media_type: /:\/\/(\w+)\//.exec(uri)?.[1], uri, name: child.title, version: "", image: child.thumbnail, artists: [] };
+      }
+    }
     return undefined;
   }
 
@@ -413,7 +422,7 @@ export function createMockHass(fx, options = {}) {
           if (queues[entityId]) {
             enqueue(entityId, data);
           } else if (!data.enqueue || data.enqueue === "play" || data.enqueue === "replace") {
-            startTrack(entityId, item?.media_type === "track" ? item : fx.search.tracks[0]);
+            startTrack(entityId, ["track", "radio"].includes(item?.media_type) ? item : fx.search.tracks[0]);
           }
           break;
         }
@@ -480,6 +489,14 @@ export function createMockHass(fx, options = {}) {
     return { ...fx.browseArtist, title: artist.name, media_content_id: id, thumbnail: artist.image ?? null, children };
   }
 
+  /** Root and folders: the browse tree of Music Assistant only from HA 2027.1 on. */
+  function browseFolders(id) {
+    const tree = fx.browseTree;
+    if (!tree) return undefined;
+    if (queueMode === "jump") return id ? tree.folders[id] : tree.root;
+    return id ? undefined : { ...tree.root, children: tree.root.children.filter((child) => child.media_content_type !== "folder") };
+  }
+
   /** Browse answers for library and provider URIs (HA's MA browse accepts both, verified live). */
   function browse(id) {
     const match = /^([\w-]+):\/\/(album|playlist|artist)\//.exec(id);
@@ -498,7 +515,7 @@ export function createMockHass(fx, options = {}) {
     await delay(latency);
     if (msg.type === "media_player/browse_media") {
       const id = String(msg.media_content_id ?? "");
-      const result = browse(id);
+      const result = !id || msg.media_content_type === "folder" ? browseFolders(id) : browse(id);
       if (result) return result;
       throw haError("browse_media_failed", `Media not found: ${id}`);
     }

@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Ekki tókst að hlaða: {name}",
   "library.detail.no_player": "Enginn Music Assistant-hátalari er tiltækur til að hlaða þessari sýn.",
   "library.detail.search_only": "Ekki tókst að hlaða öllum albúmum. Leitarniðurstöður eru sýndar í staðinn.",
+  "library.folders.missing.title": "Möppur eru ekki tiltækar enn",
+  "library.folders.missing.text": "Til að skoða möppur í Music Assistant þarf Home Assistant {version} eða nýrri útgáfu.",
+  "library.folders.cut": "Aðeins upphaf möppunnar er sýnt ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Í spilun á {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Hljóðbækur",
   "panel.nav.playlists": "Spilunarlistar",
   "panel.nav.podcasts": "Hlaðvörp",
+  "panel.nav.folders": "Möppur",
   "panel.nav.more": "Meira",
   "panel.nav.more_current": "Meira, virkt: {name}",
   "panel.more.title": "Meira",

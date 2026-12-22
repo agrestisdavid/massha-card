@@ -229,6 +229,9 @@ export default {
   "library.detail.error_title": "불러올 수 없음: {name}",
   "library.detail.no_player": "이 화면을 불러오는 데 사용할 수 있는 Music Assistant 스피커가 없습니다.",
   "library.detail.search_only": "앨범을 모두 불러올 수 없어 검색 결과를 표시합니다.",
+  "library.folders.missing.title": "아직 폴더를 사용할 수 없음",
+  "library.folders.missing.text": "Music Assistant 폴더를 탐색하려면 Home Assistant {version} 이상이 필요합니다.",
+  "library.folders.cut": "처음 {count}개 항목만 표시됩니다.",
 
   // now-playing-full
   "now-playing-full.dialog": "지금 재생 중: {name}",
@@ -275,6 +278,7 @@ export default {
   "panel.nav.audiobooks": "오디오북",
   "panel.nav.playlists": "재생 목록",
   "panel.nav.podcasts": "팟캐스트",
+  "panel.nav.folders": "폴더",
   "panel.nav.more": "더 보기",
   "panel.nav.more_current": "더 보기, 현재: {name}",
   "panel.more.title": "더 보기",

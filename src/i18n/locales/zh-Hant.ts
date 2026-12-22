@@ -229,6 +229,9 @@ export default {
   "library.detail.error_title": "無法載入 {name}",
   "library.detail.no_player": "沒有可用的 Music Assistant 喇叭可載入這個畫面。",
   "library.detail.search_only": "無法載入所有專輯，目前顯示搜尋結果。",
+  "library.folders.missing.title": "資料夾目前無法使用",
+  "library.folders.missing.text": "瀏覽 Music Assistant 的資料夾需要 Home Assistant {version} 或更新版本。",
+  "library.folders.cut": "僅顯示前 {count} 個項目。",
 
   // now-playing-full
   "now-playing-full.dialog": "正在 {name} 播放",
@@ -275,6 +278,7 @@ export default {
   "panel.nav.audiobooks": "有聲書",
   "panel.nav.playlists": "播放清單",
   "panel.nav.podcasts": "Podcast",
+  "panel.nav.folders": "資料夾",
   "panel.nav.more": "更多",
   "panel.nav.more_current": "更多，目前為 {name}",
   "panel.more.title": "更多",

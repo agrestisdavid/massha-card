@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Kon nie {name} laai nie",
   "library.detail.no_player": "Geen Music Assistant-luidspreker beskikbaar om hierdie aansig te laai nie.",
   "library.detail.search_only": "Nie alle albums kon gelaai word nie. Soekresultate word eerder gewys.",
+  "library.folders.missing.title": "Gidse is nog nie beskikbaar nie",
+  "library.folders.missing.text": "Om deur Music Assistant se gidse te blaai, is Home Assistant {version} of nuwer nodig.",
+  "library.folders.cut": "Slegs die eerste {count} items word gewys.",
 
   // now-playing-full
   "now-playing-full.dialog": "Speel tans op {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Oudioboeke",
   "panel.nav.playlists": "Speellyste",
   "panel.nav.podcasts": "Podsendings",
+  "panel.nav.folders": "Gidse",
   "panel.nav.more": "Meer",
   "panel.nav.more_current": "Meer, tans: {name}",
   "panel.more.title": "Meer",

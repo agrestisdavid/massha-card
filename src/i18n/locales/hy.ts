@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Չհաջողվեց բեռնել «{name}»",
   "library.detail.no_player": "Այս տեսքը բեռնելու համար հասանելի Music Assistant-ի բարձրախոս չկա։",
   "library.detail.search_only": "Ոչ բոլոր ալբոմները բեռնվեցին։ Ցուցադրվում են որոնման արդյունքները։",
+  "library.folders.missing.title": "Պանակները դեռ հասանելի չեն",
+  "library.folders.missing.text": "Music Assistant-ի պանակները դիտելու համար անհրաժեշտ է Home Assistant {version} կամ ավելի նոր տարբերակ։",
+  "library.folders.cut": "Ցուցադրվում են միայն առաջին {count} տարրերը։",
 
   // now-playing-full
   "now-playing-full.dialog": "Նվագարկվում է «{name}» բարձրախոսով",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Աուդիոգրքեր",
   "panel.nav.playlists": "Երգացանկեր",
   "panel.nav.podcasts": "Փոդքասթեր",
+  "panel.nav.folders": "Պանակներ",
   "panel.nav.more": "Ավելին",
   "panel.nav.more_current": "Ավելին․ այժմ՝ {name}",
   "panel.more.title": "Ավելին",

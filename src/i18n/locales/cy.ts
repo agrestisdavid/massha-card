@@ -249,6 +249,9 @@ export default {
   "library.detail.error_title": "Ni ellid llwytho ‘{name}’",
   "library.detail.no_player": "Nid oes seinydd Music Assistant ar gael i lwytho’r olwg hon.",
   "library.detail.search_only": "Ni lwythwyd yr holl albymau. Dangosir canlyniadau’r chwiliad.",
+  "library.folders.missing.title": "Nid yw ffolderi ar gael eto",
+  "library.folders.missing.text": "Mae angen Home Assistant {version} neu fwy newydd i bori ffolderi Music Assistant.",
+  "library.folders.cut": "Dim ond dechrau’r ffolder a ddangosir ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Yn chwarae ar {name}",
@@ -295,6 +298,7 @@ export default {
   "panel.nav.audiobooks": "Llyfrau sain",
   "panel.nav.playlists": "Rhestrau",
   "panel.nav.podcasts": "Podlediadau",
+  "panel.nav.folders": "Ffolderi",
   "panel.nav.more": "Mwy",
   "panel.nav.more_current": "Mwy, yn awr: {name}",
   "panel.more.title": "Mwy",

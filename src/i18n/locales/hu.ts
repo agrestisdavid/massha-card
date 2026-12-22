@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Nem sikerült betölteni: {name}",
   "library.detail.no_player": "Nincs elérhető Music Assistant-hangszóró a nézet betöltéséhez.",
   "library.detail.search_only": "Nem sikerült minden albumot betölteni. A keresési találatok láthatók.",
+  "library.folders.missing.title": "A mappák még nem érhetők el",
+  "library.folders.missing.text": "A Music Assistant mappáinak böngészéséhez Home Assistant {version} vagy újabb szükséges.",
+  "library.folders.cut": "Csak az első {count} elem látható.",
 
   // now-playing-full
   "now-playing-full.dialog": "Most ezen szól: {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Hangkönyv",
   "panel.nav.playlists": "Listák",
   "panel.nav.podcasts": "Podcastok",
+  "panel.nav.folders": "Mappák",
   "panel.nav.more": "Továbbiak",
   "panel.nav.more_current": "Továbbiak, jelenleg: {name}",
   "panel.more.title": "Továbbiak",
