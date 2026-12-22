@@ -241,6 +241,9 @@ export default {
   "library.detail.error_title": "Не удалось загрузить: {name}",
   "library.detail.no_player": "Для загрузки этой страницы нужна доступная колонка Music Assistant.",
   "library.detail.search_only": "Не все альбомы удалось загрузить. Показаны результаты поиска.",
+  "library.folders.missing.title": "Папки пока недоступны",
+  "library.folders.missing.text": "Для просмотра папок Music Assistant нужен Home Assistant {version} или новее.",
+  "library.folders.cut": "Показано только начало папки: {count}.",
 
   // now-playing-full
   "now-playing-full.dialog": "Сейчас играет на колонке {name}",
@@ -287,6 +290,7 @@ export default {
   "panel.nav.audiobooks": "Аудиокниги",
   "panel.nav.playlists": "Плейлисты",
   "panel.nav.podcasts": "Подкасты",
+  "panel.nav.folders": "Папки",
   "panel.nav.more": "Ещё",
   "panel.nav.more_current": "Ещё, текущий раздел: {name}",
   "panel.more.title": "Ещё",

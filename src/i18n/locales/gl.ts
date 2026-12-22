@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Non se puido cargar {name}",
   "library.detail.no_player": "Non hai ningún altofalante de Music Assistant dispoñible para cargar esta vista.",
   "library.detail.search_only": "Non se puideron cargar todos os álbums. Amósanse os resultados da busca.",
+  "library.folders.missing.title": "Os cartafoles aínda non están dispoñibles",
+  "library.folders.missing.text": "Para explorar os cartafoles de Music Assistant cómpre Home Assistant {version} ou posterior.",
+  "library.folders.cut": "Só se amosan os primeiros {count} elementos.",
 
   // now-playing-full
   "now-playing-full.dialog": "En reprodución en {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Audiolibros",
   "panel.nav.playlists": "Listas",
   "panel.nav.podcasts": "Pódcasts",
+  "panel.nav.folders": "Cartafoles",
   "panel.nav.more": "Máis",
   "panel.nav.more_current": "Máis. Sección actual: {name}",
   "panel.more.title": "Máis",

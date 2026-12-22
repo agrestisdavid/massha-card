@@ -11,6 +11,7 @@ export const VIEW_TAGS = {
   library: "massha-library",
   playlists: "massha-library",
   podcasts: "massha-library",
+  folders: "massha-folders",
   speakers: "massha-speakers",
   favorites: "massha-favorites",
   radio: "massha-radio",

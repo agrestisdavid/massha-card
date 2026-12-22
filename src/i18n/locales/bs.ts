@@ -237,6 +237,9 @@ export default {
   "library.detail.error_title": "Nije moguće učitati: {name}",
   "library.detail.no_player": "Za ovaj prikaz potreban je zvučnik dostupan u Music Assistantu.",
   "library.detail.search_only": "Nije bilo moguće učitati sve albume. Prikazani su rezultati pretrage.",
+  "library.folders.missing.title": "Mape još nisu dostupne",
+  "library.folders.missing.text": "Za pregledanje mapa u Music Assistantu potreban je Home Assistant {version} ili noviji.",
+  "library.folders.cut": "Prikazan je samo početak mape ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Reprodukcija na zvučniku {name}",
@@ -283,6 +286,7 @@ export default {
   "panel.nav.audiobooks": "Audioknjige",
   "panel.nav.playlists": "Liste",
   "panel.nav.podcasts": "Podcasti",
+  "panel.nav.folders": "Mape",
   "panel.nav.more": "Više",
   "panel.nav.more_current": "Više, trenutno: {name}",
   "panel.more.title": "Više",

@@ -53,6 +53,18 @@ describe("fixture structure", () => {
     }
   });
 
+  it("browse tree: every folder of the root and of a folder can be opened by its id", () => {
+    const { root, folders } = fixture<{ root: { children: Record<string, unknown>[] }; folders: Record<string, { children: Record<string, unknown>[] }> }>("ma/browse-tree.json");
+    for (const page of [root, ...Object.values(folders)]) {
+      for (const child of page.children.filter((c) => c.media_content_type === "folder")) {
+        const id = String(child.media_content_id);
+        assert.ok(id in folders, id);
+        assert.equal((JSON.parse(id) as string[])[1], child.title);
+        assert.deepEqual([child.media_class, child.can_play, child.can_expand], ["directory", false, true]);
+      }
+    }
+  });
+
   it("states: MA players carry mass_player_type except when unavailable", () => {
     const states = fixture<Record<string, { state: string; attributes: Record<string, unknown> }>>("hass/states.json");
     assert.equal(states["media_player.living_room"]!.attributes.mass_player_type, "player");

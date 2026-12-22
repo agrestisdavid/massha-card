@@ -29,8 +29,8 @@ export const CATEGORY_MEDIA_TYPE: Record<SearchCategory, MediaType> = {
   podcasts: "podcast",
 };
 
-/** Media types the play menu can "open" (browse into). */
-export const OPENABLE_TYPES: readonly MediaType[] = ["album", "playlist", "artist"];
+/** Media types that open a list of their contents. */
+export const OPENABLE_TYPES: readonly MediaType[] = ["album", "playlist", "artist", "folder"];
 
 export type Enqueue = "play" | "replace" | "next" | "replace_next" | "add";
 export type RepeatMode = "off" | "all" | "one";

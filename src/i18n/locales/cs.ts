@@ -241,6 +241,9 @@ export default {
   "library.detail.error_title": "Nepodařilo se načíst: {name}",
   "library.detail.no_player": "K načtení tohoto zobrazení je potřeba dostupný reproduktor Music Assistant.",
   "library.detail.search_only": "Nepodařilo se načíst všechna alba. Zobrazují se výsledky vyhledávání.",
+  "library.folders.missing.title": "Složky zatím nejsou dostupné",
+  "library.folders.missing.text": "Procházení složek Music Assistant vyžaduje Home Assistant {version} nebo novější.",
+  "library.folders.cut": "Zobrazuje se jen začátek složky ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Přehrává se na: {name}",
@@ -287,6 +290,7 @@ export default {
   "panel.nav.audiobooks": "Audioknihy",
   "panel.nav.playlists": "Playlisty",
   "panel.nav.podcasts": "Podcasty",
+  "panel.nav.folders": "Složky",
   "panel.nav.more": "Více",
   "panel.nav.more_current": "Více, aktuálně: {name}",
   "panel.more.title": "Více",

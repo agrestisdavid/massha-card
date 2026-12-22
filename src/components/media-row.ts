@@ -18,7 +18,7 @@ export const MOVE_TOLERANCE_PX = 10;
 /** Long press and the browser's contextmenu gesture may both open the menu: one wins. */
 export const MENU_DEDUPE_MS = 700;
 
-/** What a tap does for this item. `auto`: album/playlist/artist open, everything else plays. */
+/** What a tap does for this item. `auto`: album/playlist/artist/folder open, everything else plays. */
 export function resolveTapAction(action: TapAction | undefined, item: Pick<MediaItem, "mediaType">): "play" | "open" | "menu" {
   if (action === "play" || action === "open" || action === "menu") {
     if (action === "open" && !OPENABLE_TYPES.includes(item.mediaType)) return "play";
@@ -79,6 +79,11 @@ export class MasshaMediaRow extends LitElement {
     return this.item !== undefined && resolveTapAction(this.tapAction, this.item) === "play";
   }
 
+  /** A folder only opens: Home Assistant offers no way to play or queue one. */
+  private get opensOnly(): boolean {
+    return this.item?.mediaType === "folder";
+  }
+
   /** Focuses the main button (title area) of the row. */
   override focus(options?: FocusOptions): void {
     const main = this.renderRoot?.querySelector<HTMLElement>(".main");
@@ -107,7 +112,7 @@ export class MasshaMediaRow extends LitElement {
    * user may reopen the menu at once.
    */
   openMenu(origin?: HTMLElement, gesture?: { pointerId?: number }): void {
-    if (!this.item || this.disabled) return;
+    if (!this.item || this.disabled || this.opensOnly) return;
     if (gesture) {
       const now = Date.now();
       if (now - this.lastMenuAt < MENU_DEDUPE_MS) return;
@@ -195,7 +200,7 @@ export class MasshaMediaRow extends LitElement {
             </span>
           </span>
         </button>
-        ${this.noMenu
+        ${this.noMenu || this.opensOnly
           ? nothing
           : html`<button
               class="icon-btn secondary more"
@@ -208,7 +213,7 @@ export class MasshaMediaRow extends LitElement {
             >
               <ha-icon icon=${ICONS.more}></ha-icon>
             </button>`}
-        ${this.noPlay
+        ${this.noPlay || this.opensOnly
           ? nothing
           : html`<button
               class="icon-btn play"

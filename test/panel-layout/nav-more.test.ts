@@ -67,10 +67,10 @@ const navIds = (el: MasshaCard) => [...layoutOf(el).shadowRoot!.querySelectorAll
 
 describe("navigation entries (pure)", () => {
   it("order Discover, Search, Library, Favorites, Radio, Audiobooks; icons", () => {
-    assert.deepEqual([...NAV_IDS], [...DEFAULT_NAV_IDS, "playlists", "podcasts"]);
+    assert.deepEqual([...NAV_IDS], [...DEFAULT_NAV_IDS, "playlists", "podcasts", "folders"]);
     assert.deepEqual(
       NAV_IDS.map((id) => NAV_ICONS[id]),
-      ["mdi:compass-outline", "mdi:magnify", "mdi:bookshelf", "mdi:heart-outline", "mdi:radio", "mdi:book-open-variant", "mdi:playlist-play", "mdi:podcast"],
+      ["mdi:compass-outline", "mdi:magnify", "mdi:bookshelf", "mdi:heart-outline", "mdi:radio", "mdi:book-open-variant", "mdi:playlist-play", "mdi:podcast", "mdi:folder-music-outline"],
     );
     assert.equal(MORE_ICON, "mdi:dots-horizontal");
     assert.deepEqual(
@@ -80,15 +80,15 @@ describe("navigation entries (pure)", () => {
   });
 
   it("visibleNavItems: radio and audiobooks only when available (unknown = hidden)", () => {
-    assert.deepEqual(visibleNavItems(NAV_IDS, undefined), ["discover", "search", "library", "favorites", "playlists", "podcasts"]);
-    assert.deepEqual(visibleNavItems(NAV_IDS, { radio: true, audiobooks: false }), ["discover", "search", "library", "favorites", "radio", "playlists", "podcasts"]);
+    assert.deepEqual(visibleNavItems(NAV_IDS, undefined), ["discover", "search", "library", "favorites", "playlists", "podcasts", "folders"]);
+    assert.deepEqual(visibleNavItems(NAV_IDS, { radio: true, audiobooks: false }), ["discover", "search", "library", "favorites", "radio", "playlists", "podcasts", "folders"]);
     assert.deepEqual(visibleNavItems(["audiobooks", "search"], BOTH), ["audiobooks", "search"]);
   });
 
   it("splitPhoneNav: at most four in the bar, the rest behind More", () => {
     assert.equal(PHONE_BAR_MAX, 4);
     assert.deepEqual(splitPhoneNav(["discover", "search", "library", "favorites"]), { bar: ["discover", "search", "library", "favorites"], more: [] });
-    assert.deepEqual(splitPhoneNav([...NAV_IDS]), { bar: ["discover", "search", "library", "favorites"], more: ["radio", "audiobooks", "playlists", "podcasts"] });
+    assert.deepEqual(splitPhoneNav([...NAV_IDS]), { bar: ["discover", "search", "library", "favorites"], more: ["radio", "audiobooks", "playlists", "podcasts", "folders"] });
     assert.deepEqual(splitPhoneNav(["search", "radio"]), { bar: ["search", "radio"], more: [] });
   });
 });

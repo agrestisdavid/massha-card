@@ -241,6 +241,9 @@ export default {
   "library.detail.error_title": "Nepodarilo sa načítať: {name}",
   "library.detail.no_player": "Na načítanie tohto zobrazenia je potrebný dostupný reproduktor Music Assistant.",
   "library.detail.search_only": "Nepodarilo sa načítať všetky albumy. Zobrazujú sa výsledky vyhľadávania.",
+  "library.folders.missing.title": "Priečinky zatiaľ nie sú dostupné",
+  "library.folders.missing.text": "Prehliadanie priečinkov Music Assistant vyžaduje Home Assistant {version} alebo novší.",
+  "library.folders.cut": "Zobrazuje sa len začiatok priečinka ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Prehráva sa na: {name}",
@@ -287,6 +290,7 @@ export default {
   "panel.nav.audiobooks": "Audioknihy",
   "panel.nav.playlists": "Playlisty",
   "panel.nav.podcasts": "Podcasty",
+  "panel.nav.folders": "Priečinky",
   "panel.nav.more": "Viac",
   "panel.nav.more_current": "Viac, aktuálne: {name}",
   "panel.more.title": "Viac",

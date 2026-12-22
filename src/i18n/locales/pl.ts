@@ -241,6 +241,9 @@ export default {
   "library.detail.error_title": "Nie udało się wczytać: {name}",
   "library.detail.no_player": "Do wczytania tego widoku potrzebny jest dostępny głośnik Music Assistant.",
   "library.detail.search_only": "Nie udało się wczytać wszystkich albumów. Pokazano wyniki wyszukiwania.",
+  "library.folders.missing.title": "Foldery nie są jeszcze dostępne",
+  "library.folders.missing.text": "Przeglądanie folderów Music Assistant wymaga Home Assistant {version} lub nowszego.",
+  "library.folders.cut": "Wyświetlono tylko początek folderu ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Odtwarzanie na głośniku {name}",
@@ -287,6 +290,7 @@ export default {
   "panel.nav.audiobooks": "Audiobooki",
   "panel.nav.playlists": "Playlisty",
   "panel.nav.podcasts": "Podcasty",
+  "panel.nav.folders": "Foldery",
   "panel.nav.more": "Więcej",
   "panel.nav.more_current": "Więcej, bieżąca sekcja: {name}",
   "panel.more.title": "Więcej",

@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Не може да се вчита: {name}",
   "library.detail.no_player": "За овој приказ е потребен достапен звучник од Music Assistant.",
   "library.detail.search_only": "Не можеа да се вчитаат сите албуми. Прикажани се резултатите од пребарувањето.",
+  "library.folders.missing.title": "Папките сѐ уште не се достапни",
+  "library.folders.missing.text": "За прелистување на папките на Music Assistant е потребен Home Assistant {version} или понов.",
+  "library.folders.cut": "Прикажан е само почетокот на папката ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Сега свири на: {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Аудиокниги",
   "panel.nav.playlists": "Плејлисти",
   "panel.nav.podcasts": "Подкасти",
+  "panel.nav.folders": "Папки",
   "panel.nav.more": "Повеќе",
   "panel.nav.more_current": "Повеќе, тековно: {name}",
   "panel.more.title": "Повеќе",

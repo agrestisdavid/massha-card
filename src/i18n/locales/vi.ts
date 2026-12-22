@@ -229,6 +229,9 @@ export default {
   "library.detail.error_title": "Không tải được {name}",
   "library.detail.no_player": "Không có loa Music Assistant khả dụng để tải màn hình này.",
   "library.detail.search_only": "Không tải được đầy đủ album. Đang hiển thị kết quả tìm kiếm.",
+  "library.folders.missing.title": "Chưa dùng được thư mục",
+  "library.folders.missing.text": "Để duyệt thư mục của Music Assistant, cần Home Assistant {version} trở lên.",
+  "library.folders.cut": "Chỉ hiển thị {count} mục đầu tiên.",
 
   // now-playing-full
   "now-playing-full.dialog": "Đang phát trên {name}",
@@ -275,6 +278,7 @@ export default {
   "panel.nav.audiobooks": "Sách nói",
   "panel.nav.playlists": "Playlist",
   "panel.nav.podcasts": "Podcast",
+  "panel.nav.folders": "Thư mục",
   "panel.nav.more": "Xem thêm",
   "panel.nav.more_current": "Xem thêm, mục hiện tại: {name}",
   "panel.more.title": "Xem thêm",

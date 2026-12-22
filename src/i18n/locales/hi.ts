@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "{name} लोड नहीं हुआ",
   "library.detail.no_player": "इस व्यू को लोड करने के लिए Music Assistant का कोई स्पीकर उपलब्ध नहीं है।",
   "library.detail.search_only": "कुछ एल्बम लोड नहीं हो पाए। खोज के नतीजे दिख रहे हैं।",
+  "library.folders.missing.title": "फ़ोल्डर अभी उपलब्ध नहीं हैं",
+  "library.folders.missing.text": "Music Assistant के फ़ोल्डर ब्राउज़ करने के लिए Home Assistant {version} या नया वर्शन चाहिए।",
+  "library.folders.cut": "सिर्फ़ पहले {count} आइटम दिखाए जा रहे हैं।",
 
   // now-playing-full
   "now-playing-full.dialog": "{name} पर अभी चल रहा है",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "ऑडियोबुक",
   "panel.nav.playlists": "प्लेलिस्ट",
   "panel.nav.podcasts": "पॉडकास्ट",
+  "panel.nav.folders": "फ़ोल्डर",
   "panel.nav.more": "और",
   "panel.nav.more_current": "और, मौजूदा व्यू: {name}",
   "panel.more.title": "और",

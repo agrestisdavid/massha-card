@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "{name} kunne ikke indlæses",
   "library.detail.no_player": "Ingen Music Assistant-højttaler er tilgængelig til at indlæse denne visning.",
   "library.detail.search_only": "Ikke alle album kunne indlæses. Viser søgeresultater.",
+  "library.folders.missing.title": "Mapper er ikke tilgængelige endnu",
+  "library.folders.missing.text": "Du skal bruge Home Assistant {version} eller nyere for at gennemse mapperne i Music Assistant.",
+  "library.folders.cut": "Kun de første {count} elementer vises.",
 
   // now-playing-full
   "now-playing-full.dialog": "Afspilles nu på {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Lydbøger",
   "panel.nav.playlists": "Spillelister",
   "panel.nav.podcasts": "Podcasts",
+  "panel.nav.folders": "Mapper",
   "panel.nav.more": "Mere",
   "panel.nav.more_current": "Mere, aktiv: {name}",
   "panel.more.title": "Mere",

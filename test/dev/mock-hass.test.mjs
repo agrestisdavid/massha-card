@@ -16,6 +16,8 @@ const fx = {
   browseAlbum: read("ma/browse-album.json"),
   browsePlaylist: read("ma/browse-playlist.json"),
   browseArtist: read("ma/browse-artist.json"),
+  browseTree: read("ma/browse-tree.json"),
+  queueFull: read("ma/queue-full.json"),
   library: Object.fromEntries(
     ["track", "album", "artist", "playlist", "radio", "podcast", "audiobook"].map((t) => [t, read(`ma/library-${t}.json`)]),
   ),
@@ -76,6 +78,20 @@ describe("dev mock hass", () => {
     await assert.rejects(mock.hass.callService("music_assistant", "get_queue", {}, { entity_id: "media_player.office" }, false, true));
     const album = await mock.hass.callWS({ type: "media_player/browse_media", entity_id: "media_player.kitchen", media_content_id: "library://album/21", media_content_type: "album" });
     assert.equal(album.media_class, "album");
+  });
+
+  it("browses the folders of Music Assistant only as HA 2027.1", async () => {
+    const at = (queue) => createMockHass(fx, { latency: 0, queue }).hass;
+    const browse = (hass, id) => hass.callWS({ type: "media_player/browse_media", entity_id: "media_player.kitchen", ...(id ? { media_content_id: id, media_content_type: "folder" } : {}) });
+    const id = '["soundscapes://","Soundscapes"]';
+    const next = at("jump");
+    assert.equal(next.config.version, "2027.1.0");
+    assert.ok((await browse(next)).children.some((c) => c.media_content_id === id));
+    assert.deepEqual((await browse(next, id)).children.map((c) => c.title), ["Fire", "Rain", "Water"]);
+    const current = at("full");
+    assert.equal(current.config.version, "2026.12.0");
+    assert.ok((await browse(current)).children.every((c) => c.media_content_type !== "folder"));
+    await assert.rejects(browse(current, id), /Media not found/);
   });
 
   it("anchors the positions at load time, so a playing track runs (not ended long ago)", () => {

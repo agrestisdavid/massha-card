@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Неуспешно зареждане: {name}",
   "library.detail.no_player": "За този изглед е необходима достъпна тонколона от Music Assistant.",
   "library.detail.search_only": "Не всички албуми се заредиха. Показани са резултатите от търсенето.",
+  "library.folders.missing.title": "Папките още не са достъпни",
+  "library.folders.missing.text": "За разглеждане на папките в Music Assistant е необходим Home Assistant {version} или по-нова версия.",
+  "library.folders.cut": "Показано е само началото на папката ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Звучи на: {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Аудиокниги",
   "panel.nav.playlists": "Плейлисти",
   "panel.nav.podcasts": "Подкасти",
+  "panel.nav.folders": "Папки",
   "panel.nav.more": "Още",
   "panel.nav.more_current": "Още, текущ раздел: {name}",
   "panel.more.title": "Още",

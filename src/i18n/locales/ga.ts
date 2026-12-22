@@ -245,6 +245,9 @@ export default {
   "library.detail.error_title": "Níorbh fhéidir “{name}” a lódáil",
   "library.detail.no_player": "Níl callaire Music Assistant ar fáil chun an t-amharc seo a lódáil.",
   "library.detail.search_only": "Níorbh fhéidir na halbaim ar fad a lódáil. Taispeántar torthaí cuardaigh.",
+  "library.folders.missing.title": "Níl fillteáin ar fáil fós",
+  "library.folders.missing.text": "Tá Home Assistant {version} nó níos nuaí de dhíth chun fillteáin Music Assistant a bhrabhsáil.",
+  "library.folders.cut": "Ní thaispeántar ach tús an fhillteáin ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Á sheinm ar {name}",
@@ -291,6 +294,7 @@ export default {
   "panel.nav.audiobooks": "Closleabhair",
   "panel.nav.playlists": "Seinmliostaí",
   "panel.nav.podcasts": "Podchraoltaí",
+  "panel.nav.folders": "Fillteáin",
   "panel.nav.more": "Tuilleadh",
   "panel.nav.more_current": "Tuilleadh, faoi láthair: {name}",
   "panel.more.title": "Tuilleadh",

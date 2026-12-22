@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "„{name}” laadimine nurjus",
   "library.detail.no_player": "Selle vaate laadimiseks pole ühtki Music Assistanti kõlarit saadaval.",
   "library.detail.search_only": "Kõiki albumeid ei õnnestunud laadida. Kuvatakse otsingutulemused.",
+  "library.folders.missing.title": "Kaustad pole veel saadaval",
+  "library.folders.missing.text": "Music Assistanti kaustade sirvimiseks on vaja Home Assistanti versiooni {version} või uuemat.",
+  "library.folders.cut": "Kuvatakse ainult esimesed {count} kirjet.",
 
   // now-playing-full
   "now-playing-full.dialog": "Hetkel mängib kõlaris {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Audioraamatud",
   "panel.nav.playlists": "Esitusloendid",
   "panel.nav.podcasts": "Taskuhääling",
+  "panel.nav.folders": "Kaustad",
   "panel.nav.more": "Rohkem",
   "panel.nav.more_current": "Rohkem, praegu: {name}",
   "panel.more.title": "Rohkem",

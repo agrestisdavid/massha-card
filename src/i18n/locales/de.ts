@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "{name} konnte nicht geladen werden",
   "library.detail.no_player": "Kein Music-Assistant-Lautsprecher verfügbar, um diese Ansicht zu laden.",
   "library.detail.search_only": "Die Alben konnten nicht vollständig geladen werden. Es folgen Suchergebnisse.",
+  "library.folders.missing.title": "Ordner sind noch nicht verfügbar",
+  "library.folders.missing.text": "Für die Ordner von Music Assistant braucht es Home Assistant {version} oder neuer.",
+  "library.folders.cut": "Nur die ersten {count} Einträge werden angezeigt.",
 
   // now-playing-full
   "now-playing-full.dialog": "Läuft auf {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Hörbücher",
   "panel.nav.playlists": "Wiedergabelisten",
   "panel.nav.podcasts": "Podcasts",
+  "panel.nav.folders": "Ordner",
   "panel.nav.more": "Mehr",
   "panel.nav.more_current": "Mehr, aktuell: {name}",
   "panel.more.title": "Mehr",

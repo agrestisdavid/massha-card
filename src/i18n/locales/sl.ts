@@ -241,6 +241,9 @@ export default {
   "library.detail.error_title": "Nalaganje ni uspelo: {name}",
   "library.detail.no_player": "Za ta pogled mora biti na voljo zvočnik Music Assistant.",
   "library.detail.search_only": "Vseh albumov ni bilo mogoče naložiti. Prikazani so rezultati iskanja.",
+  "library.folders.missing.title": "Mape še niso na voljo",
+  "library.folders.missing.text": "Za brskanje po mapah Music Assistant potrebuješ Home Assistant {version} ali novejši.",
+  "library.folders.cut": "Prikazan je samo začetek mape ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Predvajanje na zvočniku {name}",
@@ -287,6 +290,7 @@ export default {
   "panel.nav.audiobooks": "Zvočne knjige",
   "panel.nav.playlists": "Seznami",
   "panel.nav.podcasts": "Poddaje",
+  "panel.nav.folders": "Mape",
   "panel.nav.more": "Več",
   "panel.nav.more_current": "Več, trenutno: {name}",
   "panel.more.title": "Več",

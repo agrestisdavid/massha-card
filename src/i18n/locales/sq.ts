@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Nuk u ngarkua: {name}",
   "library.detail.no_player": "Nuk ka altoparlant të disponueshëm të Music Assistant për të ngarkuar këtë pamje.",
   "library.detail.search_only": "Nuk u ngarkuan të gjitha albumet. Po shfaqen rezultatet e kërkimit.",
+  "library.folders.missing.title": "Dosjet nuk janë ende të disponueshme",
+  "library.folders.missing.text": "Për të shfletuar dosjet e Music Assistant duhet Home Assistant {version} ose më i ri.",
+  "library.folders.cut": "Shfaqen vetëm {count} elementet e para.",
 
   // now-playing-full
   "now-playing-full.dialog": "Po luhet në {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Libra audio",
   "panel.nav.playlists": "Lista dëgjimi",
   "panel.nav.podcasts": "Podkaste",
+  "panel.nav.folders": "Dosjet",
   "panel.nav.more": "Më shumë",
   "panel.nav.more_current": "Më shumë, tani: {name}",
   "panel.more.title": "Më shumë",

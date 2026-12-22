@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "{name} koe net laden wurde",
   "library.detail.no_player": "Gjin Music Assistant-lûdsprekker beskikber om dizze werjefte te laden.",
   "library.detail.search_only": "Net alle albums koene laden wurde. Dêrom sjochst sykresultaten.",
+  "library.folders.missing.title": "Mappen binne noch net beskikber",
+  "library.folders.missing.text": "Om troch de mappen fan Music Assistant te blêdzjen is Home Assistant {version} of nijer nedich.",
+  "library.folders.cut": "Allinnich de earste {count} items wurde toand.",
 
   // now-playing-full
   "now-playing-full.dialog": "Spilet no op {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Harkboeken",
   "panel.nav.playlists": "Ôfspyllisten",
   "panel.nav.podcasts": "Podcasts",
+  "panel.nav.folders": "Mappen",
   "panel.nav.more": "Mear",
   "panel.nav.more_current": "Mear, no: {name}",
   "panel.more.title": "Mear",

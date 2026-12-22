@@ -8,6 +8,8 @@ import { mediaAvailabilitySource } from "/dist/massha-card.js";
 import { scenarios, scenarioParams } from "./scenarios.js";
 import { settle as waitForPreview } from "./settle.js";
 
+const TABS = ["discover", "search", "library", "favorites", "radio", "audiobooks", "folders", "now_playing"];
+
 const params = scenarioParams(location.search);
 if (params.has("gallery")) location.replace("./components.html?" + params);
 const settle = (card, mock) => waitForPreview(card, mock, params.get("data") === "loading");
@@ -227,6 +229,21 @@ async function applyOpen(card, mock, fixtures) {
   await settle(card, mock);
 }
 
+/** folder=<name>/<name>: opens these levels of the folders view. */
+async function applyFolder(card, mock) {
+  for (const name of (params.get("folder") ?? "").split("/").filter(Boolean)) {
+    const view = card.pool.peek("folders")?.shadowRoot;
+    const rows = view?.querySelectorAll(`${view.querySelector(".detail") ? ".detail" : ".overview"} massha-media-row`) ?? [];
+    const row = [...rows].find((r) => r.item.name === name);
+    if (!row) {
+      console.error(`preview: folder=${name} is not in the list`);
+      return;
+    }
+    row.tap();
+    await settle(card, mock);
+  }
+}
+
 /** nav= and panel=: navigation entry, speaker panel or full-card player. */
 async function applyPanel(card, mock) {
   const nav = params.get("nav");
@@ -275,7 +292,7 @@ async function main() {
   };
   if (state.shot) document.body.classList.add("shot");
   for (const [key, theme] of Object.entries(THEMES)) $("theme").add(new Option(theme.label, key));
-  for (const tab of ["discover", "search", "library", "favorites", "radio", "audiobooks", "now_playing"]) $("tab").add(new Option(tab, tab));
+  for (const tab of TABS) $("tab").add(new Option(tab, tab));
   $("theme").value = state.theme;
   populateLanguages($("lang"), state.lang);
   $("tab").value = state.tab;
@@ -318,8 +335,10 @@ async function main() {
       card.hass = hass;
     },
   });
-  const startTab = ["discover", "search", "library", "favorites", "radio", "audiobooks", "now_playing"].includes(state.tab) ? state.tab : undefined;
-  const baseConfig = { type: "custom:massha-card", ...(startTab ? { default_tab: startTab } : {}), ...rowsConfig(), ...extraConfig };
+  const startTab = TABS.includes(state.tab) ? state.tab : undefined;
+  // Folders is opt-in: the preview only adds it to the navigation when it starts there.
+  const tabs = startTab === "folders" ? { tabs: ["discover", "search", "library", "favorites", "folders"] } : {};
+  const baseConfig = { type: "custom:massha-card", ...tabs, ...(startTab ? { default_tab: startTab } : {}), ...rowsConfig(), ...extraConfig };
   card.setConfig({ ...baseConfig, ...layoutConfig() });
   card.hass = mock.hass;
   if (!mountInView(card, { ...baseConfig, ...layoutConfig() })) {
@@ -369,6 +388,7 @@ async function main() {
   await settle(card, mock);
   await applySearch(card, mock);
   await applyOpen(card, mock, fixtures);
+  await applyFolder(card, mock);
   if (params.get("show") === "library") {
     card.openTab("library", { filter: { mediaType: params.get("filter") || "album", favorite: true } });
     await settle(card, mock);

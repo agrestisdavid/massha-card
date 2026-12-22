@@ -237,6 +237,9 @@ export default {
   "library.detail.error_title": "Nije moguće učitati: {name}",
   "library.detail.no_player": "Za ovaj prikaz potreban je zvučnik dostupan u aplikaciji Music Assistant.",
   "library.detail.search_only": "Nije bilo moguće učitati sve albume. Prikazani su rezultati pretrage.",
+  "library.folders.missing.title": "Fascikle još nisu dostupne",
+  "library.folders.missing.text": "Za pregledanje fascikli u sistemu Music Assistant potreban je Home Assistant {version} ili noviji.",
+  "library.folders.cut": "Prikazan je samo početak fascikle ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Reprodukcija na zvučniku {name}",
@@ -283,6 +286,7 @@ export default {
   "panel.nav.audiobooks": "Audioknjige",
   "panel.nav.playlists": "Plejliste",
   "panel.nav.podcasts": "Podkasti",
+  "panel.nav.folders": "Fascikle",
   "panel.nav.more": "Više",
   "panel.nav.more_current": "Više, trenutno: {name}",
   "panel.more.title": "Više",

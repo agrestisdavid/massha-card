@@ -241,6 +241,9 @@ export default {
   "library.detail.error_title": "Nepavyko įkelti „{name}“",
   "library.detail.no_player": "Šiam rodiniui įkelti nėra pasiekiamo Music Assistant garsiakalbio.",
   "library.detail.search_only": "Nepavyko įkelti visų albumų. Rodomi paieškos rezultatai.",
+  "library.folders.missing.title": "Aplankai dar nepasiekiami",
+  "library.folders.missing.text": "Norint naršyti Music Assistant aplankus, reikia Home Assistant {version} arba naujesnės versijos.",
+  "library.folders.cut": "Rodoma tik aplanko pradžia ({count}).",
 
   // now-playing-full
   "now-playing-full.dialog": "Dabar groja per {name}",
@@ -287,6 +290,7 @@ export default {
   "panel.nav.audiobooks": "Audioknygos",
   "panel.nav.playlists": "Grojaraščiai",
   "panel.nav.podcasts": "Podkastai",
+  "panel.nav.folders": "Aplankai",
   "panel.nav.more": "Daugiau",
   "panel.nav.more_current": "Daugiau, dabar: {name}",
   "panel.more.title": "Daugiau",

@@ -229,6 +229,9 @@ export default {
   "library.detail.error_title": "无法加载 {name}",
   "library.detail.no_player": "没有可用于加载此页面的 Music Assistant 扬声器。",
   "library.detail.search_only": "部分专辑未能加载，现显示搜索结果。",
+  "library.folders.missing.title": "文件夹暂不可用",
+  "library.folders.missing.text": "浏览 Music Assistant 的文件夹需要 Home Assistant {version} 或更高版本。",
+  "library.folders.cut": "仅显示前 {count} 项。",
 
   // now-playing-full
   "now-playing-full.dialog": "正在 {name} 上播放",
@@ -275,6 +278,7 @@ export default {
   "panel.nav.audiobooks": "有声书",
   "panel.nav.playlists": "播放列表",
   "panel.nav.podcasts": "播客",
+  "panel.nav.folders": "文件夹",
   "panel.nav.more": "更多",
   "panel.nav.more_current": "更多，当前为 {name}",
   "panel.more.title": "更多",

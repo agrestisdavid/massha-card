@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   CapabilityMemory,
+  browseTree,
   hasField,
   maService,
   playQueueItem,
@@ -52,6 +53,14 @@ describe("capabilities", () => {
     assert.equal(hasField({ pagination: { collapsed: true, fields: { offset: {} } } }, "limit"), false);
     assert.equal(hasField(undefined, "limit"), false);
     assert.equal(queueItems({ services: { music_assistant: { get_queue: { fields: { pagination: { fields: { limit: {} } } } } } } }), true);
+  });
+
+  it("Music Assistant's browse tree: by the Home Assistant release, from 2027.1 on", () => {
+    const at = (version?: string) => browseTree({ config: { version } });
+    for (const version of ["2027.1.0", "2027.1.0b2", "2027.1.0.dev20261222", "2027.12.1", "2028.1.0"]) assert.equal(at(version), true, version);
+    for (const version of ["2026.12.3", "2026.2.0", undefined, "", "unknown"]) assert.equal(at(version), false, String(version));
+    assert.equal(browseTree(undefined), false);
+    assert.equal(browseTree({}), false);
   });
 
   it("the memory keeps refusals per capability and player for the session", () => {

@@ -229,6 +229,9 @@ export default {
   "library.detail.error_title": "Gagal memuatkan {name}",
   "library.detail.no_player": "Tiada pembesar suara Music Assistant tersedia untuk memuatkan paparan ini.",
   "library.detail.search_only": "Tidak semua album dapat dimuatkan. Hasil carian dipaparkan.",
+  "library.folders.missing.title": "Folder belum tersedia",
+  "library.folders.missing.text": "Untuk menyemak imbas folder Music Assistant, perlu Home Assistant {version} atau lebih baharu.",
+  "library.folders.cut": "Hanya {count} item pertama dipaparkan.",
 
   // now-playing-full
   "now-playing-full.dialog": "Sedang dimainkan pada {name}",
@@ -275,6 +278,7 @@ export default {
   "panel.nav.audiobooks": "Buku audio",
   "panel.nav.playlists": "Senarai main",
   "panel.nav.podcasts": "Podcast",
+  "panel.nav.folders": "Folder",
   "panel.nav.more": "Lagi",
   "panel.nav.more_current": "Lagi, sekarang: {name}",
   "panel.more.title": "Lagi",

@@ -229,6 +229,9 @@ export default {
   "library.detail.error_title": "โหลด {name} ไม่ได้",
   "library.detail.no_player": "ไม่มีลำโพง Music Assistant ที่พร้อมใช้งานสำหรับโหลดหน้านี้",
   "library.detail.search_only": "โหลดอัลบั้มได้ไม่ครบ จึงแสดงผลการค้นหาแทน",
+  "library.folders.missing.title": "ยังใช้โฟลเดอร์ไม่ได้",
+  "library.folders.missing.text": "การเรียกดูโฟลเดอร์ของ Music Assistant ต้องใช้ Home Assistant {version} หรือใหม่กว่า",
+  "library.folders.cut": "แสดงเฉพาะ {count} รายการแรก",
 
   // now-playing-full
   "now-playing-full.dialog": "กำลังเล่นบน {name}",
@@ -275,6 +278,7 @@ export default {
   "panel.nav.audiobooks": "หนังสือเสียง",
   "panel.nav.playlists": "เพลย์ลิสต์",
   "panel.nav.podcasts": "พอดแคสต์",
+  "panel.nav.folders": "โฟลเดอร์",
   "panel.nav.more": "เพิ่มเติม",
   "panel.nav.more_current": "เพิ่มเติม ขณะนี้: {name}",
   "panel.more.title": "เพิ่มเติม",

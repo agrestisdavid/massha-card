@@ -1,4 +1,4 @@
-// Detects queue services from HA descriptions and remembers per-player refusals for the session.
+// Detects what this Home Assistant release offers and remembers per-player refusals for the session.
 
 import { isRecord } from "./values.ts";
 
@@ -35,6 +35,20 @@ export function queueItems(hass: object | undefined): boolean {
 /** music_assistant.play_queue_item exists (jump to an item of the active queue). */
 export function playQueueItem(hass: object | undefined): boolean {
   return maService(hass, "play_queue_item") !== undefined;
+}
+
+/**
+ * First Home Assistant release whose browse_media includes Music Assistant's browse tree
+ * (core PR 196965). Older ones only list the library.
+ */
+export const BROWSE_TREE_VERSION = "2027.1";
+
+/** True when the Home Assistant release passes on Music Assistant's browse tree. */
+export function browseTree(hass: { config?: { version?: string } } | undefined): boolean {
+  const release = /^(\d+)\.(\d+)/.exec(hass?.config?.version ?? "");
+  if (!release) return false;
+  const [year, month] = BROWSE_TREE_VERSION.split(".").map(Number) as [number, number];
+  return Number(release[1]) > year || (Number(release[1]) === year && Number(release[2]) >= month);
 }
 
 /**

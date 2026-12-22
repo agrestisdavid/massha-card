@@ -156,6 +156,20 @@ describe("<massha-media-row>", () => {
     assert.equal(events.length, 0);
   });
 
+  it("a folder only opens: no buttons, and a long press or right click stays a tap", async () => {
+    const events = record(document.body);
+    const el = await row({ ...album, mediaType: "folder", uri: '["demo://","Demo"]', name: "Demo" });
+    assert.equal(el.shadowRoot!.querySelectorAll("button").length, 1);
+    const main = $(el, ".main");
+    main.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
+    main.dispatchEvent(new KeyboardEvent("keydown", { key: "ContextMenu", bubbles: true }));
+    main.dispatchEvent(new PointerEvent("pointerdown", { button: 0, clientX: 10, clientY: 10, bubbles: true }));
+    await new Promise((r) => setTimeout(r, LONG_PRESS_MS + 60));
+    main.dispatchEvent(new PointerEvent("pointerup", { button: 0, bubbles: true, composed: true }));
+    main.dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true, cancelable: true, detail: 1 }));
+    assert.deepEqual(events.map(([type]) => type), ["massha-open"]);
+  });
+
   it("disabled rows fire nothing", async () => {
     const events = record(document.body);
     const el = await row(track, { disabled: true });

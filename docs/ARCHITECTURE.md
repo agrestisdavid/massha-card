@@ -17,7 +17,7 @@
 | `src/massha-card.ts` | Registers the public card, supplies the editor and Lovelace sizing hooks, measures available width, owns the view pool, play menu and hints. |
 | `src/panel/layout.ts`, `src/panel/layout/` | `massha-panel-layout`: navigation, content area, queue, player bar and overlays. `ViewPool` keeps one element per visited view; detached views retain their local state across navigation and resizing. |
 | `src/panel/player-bar*`, `src/panel/now-playing-full*`, `src/panel/queue*` | Player bar and phone mini player, full-card player with shared transport behavior, and the queue list with paging and a basic fallback. |
-| `src/views/` | Discover, Search, Library, Favorites, Radio and Audiobooks are navigation views. Speakers is a panel opened from the player, not a navigation tab. `shelves/` supplies row models and UI shared by collection views. |
+| `src/views/` | Discover, Search, Library, Favorites, Radio, Audiobooks and Folders are navigation views. Speakers is a panel opened from the player, not a navigation tab. `shelves/` supplies row models and UI shared by collection views. |
 | `src/components/` | Reusable Lit elements and utilities: covers, media rows and tiles, tile focus, scroll rows, skeletons, chips, slider, menus and hints. |
 | `src/editor/` | `massha-card-editor` builds HA's `ha-form` schema, validates edits and emits cleaned card config without dropping unrelated dashboard fields. |
 
@@ -29,8 +29,16 @@ Queue updates are separate from DOM events. Successful queue-changing controls p
 
 Views call `ctx.openTab("library", params)` to open an item or a filtered list:
 
-- `params.open`: `{ uri, mediaType, name, item? }` opens an album, playlist or artist. The optional `item` is a `MediaItem`. [`parseOpen`](../src/views/library/model.ts) can take the URI and name from the item and infer the media type from the URI.
+- `params.open`: `{ uri, mediaType, name, item? }` opens an album, playlist, artist or folder. The optional `item` is a `MediaItem`. [`parseOpen`](../src/views/library/model.ts) can take the URI and name from the item and infer the media type from the URI.
 - `params.filter`: `{ mediaType?, favorite? }` selects a library category and/or sets the favorites-only switch. [`parseFilter`](../src/views/library.ts) ignores unknown categories and non-boolean `favorite` values.
+
+### Folders
+
+[`massha-folders`](../src/views/folders.ts) extends the Library view. It keeps the stack of levels (Back, scroll positions, focus, album and artist details) and replaces the overview with the root of Music Assistant's browse tree. The card opens items chosen in this view in the same stack instead of in the Library tab.
+
+From 2027.1 on, Home Assistant lists that tree in `media_player/browse_media`. A request without an id returns the root: library folders, then Music Assistant's sources, then Home Assistant's own media sources. [`loadFolder`](../src/views/library/detail.ts) keeps only the middle part. A folder has the content type `folder` and an opaque id that goes back unchanged. Its other entries carry a normal Music Assistant URI for `play_media`; where Home Assistant has no media class (radio, episodes, audiobooks), `normalize.ts` reads the type from the URI. Music Assistant lists the live sources of the browsing speaker, so the shown folder loads again when another speaker is selected.
+
+If the root contains no sources, `browseTree()` in `core/capabilities.ts` checks the Home Assistant version to tell an older release from an empty tree.
 
 ## Sizing and appearance
 

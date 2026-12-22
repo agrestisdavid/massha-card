@@ -1,6 +1,6 @@
 // Library categories, sorting, browse targets and view update rules.
 
-import { toMediaType } from "../../api/normalize.ts";
+import { typeFromUri } from "../../api/normalize.ts";
 import type { LibraryOrder, LibraryParams, MediaItem, MediaType } from "../../api/types.ts";
 import { MediaPlayerFeature as F, supports } from "../../core/features.ts";
 import { canRun } from "../../core/guard.ts";
@@ -88,7 +88,7 @@ export function appendUnique(existing: readonly MediaItem[], more: readonly Medi
 /* Detail targets                                                       */
 /* ------------------------------------------------------------------ */
 
-type OpenableType = "album" | "playlist" | "artist";
+type OpenableType = "album" | "playlist" | "artist" | "folder";
 
 /** Normalized library detail target; see docs/ARCHITECTURE.md#library-navigation. */
 export interface OpenTarget {
@@ -99,16 +99,10 @@ export interface OpenTarget {
 }
 
 function openableType(value: unknown): OpenableType | undefined {
-  return value === "album" || value === "playlist" || value === "artist" ? value : undefined;
+  return value === "album" || value === "playlist" || value === "artist" || value === "folder" ? value : undefined;
 }
 
-/** Media type from an MA URI such as `library://album/21` or `apple_music://artist/1`. */
-export function typeFromUri(uri: string): MediaType {
-  const match = /^[^:/]+:\/\/([a-z_]+)\//.exec(uri);
-  return toMediaType(match?.[1]);
-}
-
-/** Builds an OpenTarget from a MediaItem (only album, playlist and artist). */
+/** Builds an OpenTarget from a MediaItem (only album, playlist, artist and folder). */
 export function targetFromItem(item: MediaItem): OpenTarget | undefined {
   const mediaType = openableType(item.mediaType) ?? openableType(typeFromUri(item.uri));
   if (!item.uri || !mediaType) return undefined;

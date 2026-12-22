@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Kon {name} niet laden",
   "library.detail.no_player": "Er is geen Music Assistant-luidspreker beschikbaar om deze weergave te laden.",
   "library.detail.search_only": "Niet alle albums konden worden geladen. Je ziet nu zoekresultaten.",
+  "library.folders.missing.title": "Mappen zijn nog niet beschikbaar",
+  "library.folders.missing.text": "Om door de mappen van Music Assistant te bladeren, is Home Assistant {version} of nieuwer nodig.",
+  "library.folders.cut": "Alleen de eerste {count} items worden getoond.",
 
   // now-playing-full
   "now-playing-full.dialog": "Speelt nu op {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Luisterboeken",
   "panel.nav.playlists": "Afspeellijsten",
   "panel.nav.podcasts": "Podcasts",
+  "panel.nav.folders": "Mappen",
   "panel.nav.more": "Meer",
   "panel.nav.more_current": "Meer, nu: {name}",
   "panel.more.title": "Meer",

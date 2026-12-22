@@ -1,7 +1,7 @@
 // Library filters, browse targets and rendering dependencies.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { normalizeItem } from "../../src/api/normalize.ts";
+import { normalizeItem, typeFromUri } from "../../src/api/normalize.ts";
 import type { MediaItem } from "../../src/api/types.ts";
 import { rowHassFor } from "../../src/views/collection-updates.ts";
 import {
@@ -18,7 +18,6 @@ import {
   sameQuery,
   sortOrdersFor,
   targetFromItem,
-  typeFromUri,
   uniqueByUri,
 } from "../../src/views/library/model.ts";
 import { fakeHass, withState } from "../helpers/fixtures.ts";

@@ -1,4 +1,4 @@
-// Music library browser with category filters, pagination and nested album, playlist and artist details.
+// Music library browser with category filters, pagination and nested album, playlist, artist and folder levels.
 
 import { html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { skeletonRows } from "../components/skeletons.ts";
@@ -29,7 +29,7 @@ import { getPlayers } from "../core/players.ts";
 import { LatestOnly, debounce, type Debounced } from "../core/sequencer.ts";
 import { categoryWord, t as tc, type CategoryLabel } from "../i18n/common.ts";
 import { t, tp } from "../i18n/library.ts";
-import { NoPlayerError, loadDetail, type ArtistData, type ContainerData, type DetailData } from "./library/detail.ts";
+import { NoPlayerError, loadDetail, type ArtistData, type ContainerData, type DetailData, type FolderData } from "./library/detail.ts";
 import { LibraryListStore, type CategoryState } from "./library/list-store.ts";
 import {
   DEFAULT_CATEGORY,
@@ -82,7 +82,7 @@ export function parseFilter(params: TabParams | undefined): LibraryFilter | unde
   return out.mediaType !== undefined || out.favorite !== undefined ? out : undefined;
 }
 
-const LIB_ICONS = {
+export const LIB_ICONS = {
   back: "mdi:arrow-left",
   refresh: "mdi:refresh",
   sort: "mdi:sort",
@@ -98,7 +98,7 @@ const LIB_ICONS = {
 type DetailStatus = "idle" | "loading" | "ready" | "error";
 
 /** One level of the detail stack. */
-interface DetailEntry {
+export interface DetailEntry {
   readonly id: number;
   readonly target: OpenTarget;
   status: DetailStatus;
@@ -108,6 +108,8 @@ interface DetailEntry {
   /** The error itself, for errorDetail(). */
   failure: unknown;
   noPlayer: boolean;
+  /** Player that served the last request. */
+  entity: string | undefined;
   scrollTop: number;
   /** Element that opened this level (focus returns there on Back to the overview). */
   opener: HTMLElement | undefined;
@@ -176,8 +178,13 @@ export class MasshaLibrary extends MasshaPanel {
     if (this._sortOpen) this._sortOpen = false;
   }
 
+  /** Visible heading of a dedicated navigation entry, also the name to go back to. */
+  protected get heading(): string | undefined {
+    return this.section && tPanel(this.hass, `nav.${this.section}`);
+  }
+
   private overviewFocusTarget(): HTMLElement | null {
-    return this.renderRoot?.querySelector<HTMLElement>(this.section ? ".section-heading" : ".chip[aria-pressed=true]") ?? null;
+    return this.renderRoot?.querySelector<HTMLElement>(this.heading ? ".section-heading" : ".chip[aria-pressed=true]") ?? null;
   }
 
   /** Back in a detail view, else the first overview control. */
@@ -203,7 +210,7 @@ export class MasshaLibrary extends MasshaPanel {
     return this._stack[this._stack.length - 1];
   }
 
-  private newEntry(target: OpenTarget): DetailEntry {
+  protected newEntry(target: OpenTarget): DetailEntry {
     this.entryIds += 1;
     return {
       id: this.entryIds,
@@ -213,6 +220,7 @@ export class MasshaLibrary extends MasshaPanel {
       error: undefined,
       failure: undefined,
       noPlayer: false,
+      entity: undefined,
       scrollTop: 0,
       opener: undefined,
       seq: new LatestOnly(),
@@ -437,14 +445,20 @@ export class MasshaLibrary extends MasshaPanel {
   /* Detail actions                                                    */
   /* ---------------------------------------------------------------- */
 
-  private loadEntry(entry: DetailEntry): void {
+  /** Player that serves browse: the selected one if it can, else another speaker. */
+  protected browseEntity(): string | undefined {
+    return browsePlayer(this.hass, this.playerId, getPlayers(this.hass, this.config?.players));
+  }
+
+  protected loadEntry(entry: DetailEntry): void {
     const api = this.api;
     if (!api || !this.hass) return;
     entry.status = "loading";
     entry.error = undefined;
     entry.failure = undefined;
     entry.noPlayer = false;
-    const entity = browsePlayer(this.hass, this.playerId, getPlayers(this.hass, this.config?.players));
+    const entity = this.browseEntity();
+    entry.entity = entity;
     this.requestUpdate();
     void entry.seq.run(() => loadDetail(api, entity, entry.target)).then(
       (result) => {
@@ -510,20 +524,24 @@ export class MasshaLibrary extends MasshaPanel {
     }
     if (!this.api || !this.hass) return;
     const top = this.detail;
-    if (top) {
-      if (top.status === "idle") this.loadEntry(top);
-      // No player was available for browse: retry as soon as one is.
-      else if (
-        top.status === "error" &&
-        top.noPlayer &&
-        (changed.has("hass") || changed.has("playerId")) &&
-        browsePlayer(this.hass, this.playerId, getPlayers(this.hass, this.config?.players))
-      ) {
-        this.loadEntry(top);
-      }
-    } else {
-      void this.store.ensure(this._category);
+    if (top) this.ensureEntry(top, changed);
+    else this.ensureOverview(changed);
+  }
+
+  /** Loads the shown level when it needs it. */
+  protected ensureEntry(entry: DetailEntry, changed: PropertyValues<this>): void {
+    const playerMayDiffer = changed.has("hass") || changed.has("playerId");
+    if (entry.status === "idle") this.loadEntry(entry);
+    // No player was available for browse: retry as soon as one is.
+    else if (entry.status === "error" && entry.noPlayer && playerMayDiffer && this.browseEntity()) this.loadEntry(entry);
+    // Music Assistant lists the live sources of the browsing speaker, so a folder follows the selection.
+    else if (entry.data?.kind === "folder" && entry.status === "ready" && (this.browseEntity() ?? entry.entity) !== entry.entity) {
+      this.loadEntry(entry);
     }
+  }
+
+  protected ensureOverview(_changed: PropertyValues<this>): void {
+    void this.store.ensure(this._category);
   }
 
   protected override updated(changed: PropertyValues<this>): void {
@@ -590,7 +608,7 @@ export class MasshaLibrary extends MasshaPanel {
     return categoryWord(this.hass, CATEGORY_LABELS[category]);
   }
 
-  private renderOverview(hidden: boolean): TemplateResult {
+  protected renderOverview(hidden: boolean): TemplateResult {
     const hass = this.hass;
     const state = this.list;
     const category = this._category;
@@ -598,7 +616,7 @@ export class MasshaLibrary extends MasshaPanel {
     const order = state.query.orderBy;
     const orderText = t(hass, `sort.${order}`);
     return html`<div class="view overview" ?hidden=${hidden}>
-      <h2 class=${this.section ? "section-heading" : "visually-hidden"} tabindex=${this.section ? "-1" : nothing}>${this.section ? tPanel(hass, `nav.${this.section}`) : tc(hass, "tab.library")}</h2>
+      <h2 class=${this.section ? "section-heading" : "visually-hidden"} tabindex=${this.section ? "-1" : nothing}>${this.heading ?? tc(hass, "tab.library")}</h2>
       <div class="top">
         ${this.section ? nothing : html`<massha-chip-row class="chips" role="group" aria-label=${t(hass, "categories.label")}>
           ${LIBRARY_CATEGORIES.map(
@@ -671,7 +689,7 @@ export class MasshaLibrary extends MasshaPanel {
     </div>`;
   }
 
-  private onOverviewScroll(ev: Event): void {
+  protected onOverviewScroll(ev: Event): void {
     if (this._stack.length) return;
     this.list.scrollTop = (ev.currentTarget as HTMLElement).scrollTop;
   }
@@ -764,9 +782,8 @@ export class MasshaLibrary extends MasshaPanel {
     const hass = this.hass;
     const target = entry.target;
     const previous = this._stack[this._stack.length - 2];
-    const backTo = previous ? previous.target.name || previous.target.item.name
-      : this.section ? tPanel(hass, `nav.${this.section}`) : t(hass, "back.overview");
-    const backLabel = previous || this.section ? t(hass, "back.label", { name: backTo }) : t(hass, "back.overview_label");
+    const backTo = previous ? previous.target.name || previous.target.item.name : this.heading ?? t(hass, "back.overview");
+    const backLabel = previous || this.heading ? t(hass, "back.label", { name: backTo }) : t(hass, "back.overview_label");
     const name = target.name || target.item.name;
     const type = tc(hass, `type.${target.mediaType}`);
     return html`<div class="view detail" role="group" aria-label=${t(hass, "detail.label", { type, name })}>
@@ -775,20 +792,29 @@ export class MasshaLibrary extends MasshaPanel {
           <ha-icon icon=${LIB_ICONS.back}></ha-icon>
           <span aria-hidden="true" dir=${previous ? "auto" : nothing}>${backTo}</span>
         </button>
+        ${target.mediaType === "folder" ? this.renderRefresh(entry) : nothing}
       </div>
       <div class="scroll" @scroll=${this.onDetailScroll}>
-        ${this.renderHero(entry, name, type)}
+        ${target.mediaType === "folder" ? html`<h2 class="title folder-title"><bdi>${name}</bdi></h2>` : this.renderHero(entry, name, type)}
         ${this.renderDetailBody(entry, name)}
       </div>
     </div>`;
+  }
+
+  /** Folders can change in Music Assistant at any time (files, stations, line-ins). */
+  protected renderRefresh(entry: DetailEntry): TemplateResult {
+    return html`<button class="icon-btn secondary refresh" type="button" aria-label=${t(this.hass, "refresh.label")} @click=${() => this.loadEntry(entry)}>
+      <ha-icon icon=${LIB_ICONS.refresh}></ha-icon>
+    </button>`;
   }
 
   private renderHero(entry: DetailEntry, name: string, type: string): TemplateResult {
     const hass = this.hass;
     const target = entry.target;
     const isArtist = target.mediaType === "artist";
-    const image = target.item.image ?? entry.data?.image;
-    const container = entry.data?.kind === "container" ? entry.data : undefined;
+    const data = entry.data?.kind === "folder" ? undefined : entry.data;
+    const image = target.item.image ?? data?.image;
+    const container = data?.kind === "container" ? data : undefined;
     // Display only: the API checks again when the button is used.
     const playable = canRun(hass, this.playerId, NEEDS.playMedia).ok;
     const count = container
@@ -837,7 +863,7 @@ export class MasshaLibrary extends MasshaPanel {
     </div>`;
   }
 
-  private renderDetailBody(entry: DetailEntry, name: string): TemplateResult {
+  protected renderDetailBody(entry: DetailEntry, name: string): TemplateResult {
     const hass = this.hass;
     if (entry.status === "error") {
       return html`<div class="placeholder state error" role="alert">
@@ -852,6 +878,8 @@ export class MasshaLibrary extends MasshaPanel {
       </div>`;
     }
     const data = entry.data;
+    // A folder keeps its entries while it loads again.
+    if (data?.kind === "folder") return this.renderFolder(data, name, entry.status === "loading");
     if (entry.status !== "ready" || !data) return this.renderSkeleton(6, 40);
     return data.kind === "container" ? this.renderContainer(entry, data) : this.renderArtist(data, name);
   }
@@ -867,6 +895,22 @@ export class MasshaLibrary extends MasshaPanel {
     >
       ${repeat(data.tracks, (item) => item.uri, (item) => this.renderRow(item))}
     </div>`;
+  }
+
+  private renderFolder(data: FolderData, name: string, busy: boolean): TemplateResult {
+    const hass = this.hass;
+    if (data.items.length === 0) {
+      return html`<div class="placeholder state empty">
+        <ha-icon icon=${typeIcon("folder")}></ha-icon>
+        <div class="title">${t(hass, "empty.title")}</div>
+      </div>`;
+    }
+    return html`<div class="list" role="list" aria-label=${name} aria-busy=${busy ? "true" : "false"}>
+        ${repeat(data.items, (item) => item.uri, (item) => this.renderRow(item))}
+      </div>
+      ${data.cut
+        ? html`<div class="note"><ha-icon icon=${LIB_ICONS.info}></ha-icon><span>${t(hass, "folders.cut", { count: data.items.length })}</span></div>`
+        : nothing}`;
   }
 
   private renderArtist(data: ArtistData, name: string): TemplateResult {

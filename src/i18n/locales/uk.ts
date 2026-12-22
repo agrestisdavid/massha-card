@@ -241,6 +241,9 @@ export default {
   "library.detail.error_title": "Не вдалося завантажити: {name}",
   "library.detail.no_player": "Для цього вигляду потрібна доступна колонка Music Assistant.",
   "library.detail.search_only": "Не всі альбоми вдалося завантажити. Показано результати пошуку.",
+  "library.folders.missing.title": "Теки поки недоступні",
+  "library.folders.missing.text": "Для перегляду тек Music Assistant потрібен Home Assistant {version} або новіший.",
+  "library.folders.cut": "Показано лише початок теки: {count}.",
 
   // now-playing-full
   "now-playing-full.dialog": "Зараз грає на колонці {name}",
@@ -287,6 +290,7 @@ export default {
   "panel.nav.audiobooks": "Аудіокниги",
   "panel.nav.playlists": "Плейлісти",
   "panel.nav.podcasts": "Подкасти",
+  "panel.nav.folders": "Теки",
   "panel.nav.more": "Ще",
   "panel.nav.more_current": "Ще, поточний розділ: {name}",
   "panel.more.title": "Ще",

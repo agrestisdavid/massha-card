@@ -41,6 +41,18 @@ export const libraryStyles = css`
     font-weight: 500;
     line-height: 1.3;
   }
+  /* Folders: the heading shares its line with the refresh button. */
+  .head {
+    flex: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 8px 0 0;
+    padding-inline-end: 8px;
+  }
+  .head .section-heading {
+    padding-block: 8px;
+  }
   .top {
     flex: none;
     display: flex;
@@ -172,6 +184,13 @@ export const libraryStyles = css`
     align-items: center;
     min-height: 48px;
     padding: 4px 8px 0 calc(var(--massha-gutter, 12px) - 4px);
+  }
+  .bar .refresh {
+    margin-inline-start: auto;
+  }
+  .title.folder-title {
+    display: block;
+    padding: 4px 8px 8px;
   }
   .back {
     display: inline-flex;
@@ -337,6 +356,9 @@ export const libraryStyles = css`
   }
   .note ha-icon {
     flex: none;
+  }
+  .list + .note {
+    margin-top: 8px;
   }
   .quiet {
     padding: 8px 8px 16px;

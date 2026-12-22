@@ -29,8 +29,27 @@ export const SUBTITLE_SEPARATOR = " · ";
 /** Separator HA's MA browse uses in track titles: "Artist - Title". */
 const BROWSE_TITLE_SEPARATOR = " - ";
 
+/** `media_content_type` of a folder in Music Assistant's browse tree. */
+const BROWSE_FOLDER = "folder";
+
+/** HA puts its brand logo on folders without artwork. It needs a token, so the card shows its own icon. */
+const BRAND_IMAGES = "/api/brands/";
+
 export function toMediaType(value: unknown): MediaType {
   return isOneOf(MEDIA_TYPES, value) ? value : "unknown";
+}
+
+/** Media type from an MA URI such as `library://album/21` or `apple_music://artist/1`. */
+export function typeFromUri(uri: string): MediaType {
+  const match = /^[^:/]+:\/\/([a-z_]+)\//.exec(uri);
+  return toMediaType(match?.[1]);
+}
+
+/** HA has no media class for radio, episodes or audiobooks; there the URI names the type. */
+function browseMediaType(raw: RawBrowseItem): MediaType {
+  if (raw.media_content_type === BROWSE_FOLDER) return "folder";
+  const type = toMediaType(raw.media_class);
+  return type === "unknown" ? typeFromUri(raw.media_content_id) : type;
 }
 
 /** "A, B" from a list of artist refs (empty names skipped). */
@@ -175,7 +194,8 @@ export function normalizeQueue(
  * Splits HA browse titles of the form "Artist - Title" into separate name and subtitle fields.
  */
 export function normalizeBrowseChild(raw: RawBrowseItem): MediaItem {
-  const mediaType = toMediaType(raw.media_class);
+  const mediaType = browseMediaType(raw);
+  const image = str(raw.thumbnail);
   let name = raw.title ?? "";
   let subtitle = "";
   if (mediaType === "track" || mediaType === "album") {
@@ -190,7 +210,7 @@ export function normalizeBrowseChild(raw: RawBrowseItem): MediaItem {
     mediaType,
     name,
     subtitle,
-    image: str(raw.thumbnail),
+    image: image?.startsWith(BRAND_IMAGES) ? undefined : image,
     favorite: false,
     explicit: false,
     raw,
@@ -201,7 +221,7 @@ export function normalizeBrowse(raw: RawBrowseItem): BrowseResult {
   return {
     title: raw.title ?? "",
     uri: raw.media_content_id,
-    mediaType: toMediaType(raw.media_class),
+    mediaType: browseMediaType(raw),
     image: str(raw.thumbnail),
     canPlay: raw.can_play === true,
     children: (raw.children ?? []).map(normalizeBrowseChild),

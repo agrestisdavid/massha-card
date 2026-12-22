@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "{name} yüklenemedi",
   "library.detail.no_player": "Bu görünümü yüklemek için kullanılabilir Music Assistant hoparlörü yok.",
   "library.detail.search_only": "Bazı albümler yüklenemedi. Arama sonuçları gösteriliyor.",
+  "library.folders.missing.title": "Klasörler henüz kullanılamıyor",
+  "library.folders.missing.text": "Music Assistant klasörlerine göz atmak için Home Assistant {version} veya daha yeni bir sürüm gerekir.",
+  "library.folders.cut": "Yalnızca ilk {count} öğe gösteriliyor.",
 
   // now-playing-full
   "now-playing-full.dialog": "{name} hoparlöründe çalıyor",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Sesli kitaplar",
   "panel.nav.playlists": "Oynatma listeleri",
   "panel.nav.podcasts": "Podcastler",
+  "panel.nav.folders": "Klasörler",
   "panel.nav.more": "Diğer",
   "panel.nav.more_current": "Diğer, açık görünüm: {name}",
   "panel.more.title": "Diğer",

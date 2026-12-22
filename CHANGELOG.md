@@ -2,6 +2,12 @@
 
 Notable changes are recorded here in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Optional `folders` navigation entry for Music Assistant's browse view: go through the folders of your sources and play what is in them, including sources that never appear in the library (for example myNoise). Add it to `tabs` or select it in the visual editor; the default navigation is unchanged. It needs Home Assistant 2027.1 or newer and says so on older releases. See the README for the limitations.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added

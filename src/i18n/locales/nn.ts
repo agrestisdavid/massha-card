@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Klarte ikkje å laste inn {name}",
   "library.detail.no_player": "Ingen Music Assistant-høgtalar er tilgjengeleg for å laste inn denne visinga.",
   "library.detail.search_only": "Ikkje alle albuma kunne lastast inn. Viser søkjeresultat.",
+  "library.folders.missing.title": "Mapper er ikkje tilgjengelege enno",
+  "library.folders.missing.text": "For å bla i mappene i Music Assistant treng du Home Assistant {version} eller nyare.",
+  "library.folders.cut": "Berre dei første {count} elementa blir viste.",
 
   // now-playing-full
   "now-playing-full.dialog": "Spelar no på {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Lydbøker",
   "panel.nav.playlists": "Spelelister",
   "panel.nav.podcasts": "Podkastar",
+  "panel.nav.folders": "Mapper",
   "panel.nav.more": "Meir",
   "panel.nav.more_current": "Meir, aktiv: {name}",
   "panel.more.title": "Meir",

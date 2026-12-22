@@ -234,6 +234,9 @@ export default {
   "library.detail.error_title": "Detail loading error heading; {name} is the media title.",
   "library.detail.no_player": "Explanation when there is no MA speaker available to fetch detail data.",
   "library.detail.search_only": "Notice that the artist's album list is partial, from search results.",
+  "library.folders.missing.title": "Empty-state heading in the folders view while Home Assistant is too old to list Music Assistant's folders.",
+  "library.folders.missing.text": "Explanation below that heading; {version} is the first Home Assistant release that works, for example 2027.1.",
+  "library.folders.cut": "Note below a very long folder that ends after the first {count} entries (about 500) because there is no paging.",
 
   // Full-screen player and reusable transport
   "now-playing-full.dialog": "Accessible name of the full-screen player dialog; {name} is the selected speaker.",
@@ -280,6 +283,7 @@ export default {
   "panel.nav.audiobooks": "Audiobooks navigation entry, especially narrow on the phone bar, max ~12 characters.",
   "panel.nav.playlists": "Navigation entry and heading for the user's library playlists.",
   "panel.nav.podcasts": "Navigation entry and heading for podcast shows in the library, not individual episodes.",
+  "panel.nav.folders": "Navigation entry, heading and back target for the folders and sources in Music Assistant's browse view, especially narrow on the phone bar, max ~12 characters.",
   "panel.nav.more": "Phone navigation entry for the remaining views, max ~10 characters.",
   "panel.nav.more_current": "Accessible phone More button name; {name} is the active view's navigation label.",
   "panel.more.title": "Heading of the phone's overflow navigation sheet, max ~18 characters.",

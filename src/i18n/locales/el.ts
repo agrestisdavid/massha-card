@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Δεν φορτώθηκε: {name}",
   "library.detail.no_player": "Δεν υπάρχει διαθέσιμο ηχείο του Music Assistant για τη φόρτωση αυτής της προβολής.",
   "library.detail.search_only": "Δεν φορτώθηκαν όλα τα άλμπουμ. Εμφανίζονται αποτελέσματα αναζήτησης.",
+  "library.folders.missing.title": "Οι φάκελοι δεν είναι ακόμη διαθέσιμοι",
+  "library.folders.missing.text": "Η περιήγηση στους φακέλους του Music Assistant χρειάζεται Home Assistant {version} ή νεότερο.",
+  "library.folders.cut": "Εμφανίζονται μόνο τα πρώτα {count} στοιχεία.",
 
   // now-playing-full
   "now-playing-full.dialog": "Αναπαραγωγή στο ηχείο {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Ηχοβιβλία",
   "panel.nav.playlists": "Λίστες",
   "panel.nav.podcasts": "Podcasts",
+  "panel.nav.folders": "Φάκελοι",
   "panel.nav.more": "Περισσότερα",
   "panel.nav.more_current": "Περισσότερα, τώρα: {name}",
   "panel.more.title": "Περισσότερα",

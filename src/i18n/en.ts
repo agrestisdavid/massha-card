@@ -232,6 +232,9 @@ export default {
   "library.detail.error_title": "Could not load {name}",
   "library.detail.no_player": "No Music Assistant speaker is available to load this view.",
   "library.detail.search_only": "Albums could not be loaded completely. Showing search results.",
+  "library.folders.missing.title": "Folders are not available yet",
+  "library.folders.missing.text": "Browsing Music Assistant folders needs Home Assistant {version} or newer.",
+  "library.folders.cut": "Only the first {count} entries are shown.",
 
   // now-playing-full
   "now-playing-full.dialog": "Now playing on {name}",
@@ -278,6 +281,7 @@ export default {
   "panel.nav.audiobooks": "Audiobooks",
   "panel.nav.playlists": "Playlists",
   "panel.nav.podcasts": "Podcasts",
+  "panel.nav.folders": "Folders",
   "panel.nav.more": "More",
   "panel.nav.more_current": "More, current: {name}",
   "panel.more.title": "More",

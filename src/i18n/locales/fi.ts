@@ -233,6 +233,9 @@ export default {
   "library.detail.error_title": "Kohdetta {name} ei voitu ladata",
   "library.detail.no_player": "Näkymän lataamiseen ei ole saatavilla Music Assistant -kaiutinta.",
   "library.detail.search_only": "Kaikkia albumeja ei voitu ladata. Näytetään hakutulokset.",
+  "library.folders.missing.title": "Kansiot eivät ole vielä käytettävissä",
+  "library.folders.missing.text": "Music Assistantin kansioiden selaamiseen tarvitaan Home Assistant {version} tai uudempi.",
+  "library.folders.cut": "Vain ensimmäiset {count} kohdetta näytetään.",
 
   // now-playing-full
   "now-playing-full.dialog": "Nyt soi kaiuttimessa {name}",
@@ -279,6 +282,7 @@ export default {
   "panel.nav.audiobooks": "Äänikirjat",
   "panel.nav.playlists": "Soittolistat",
   "panel.nav.podcasts": "Podcastit",
+  "panel.nav.folders": "Kansiot",
   "panel.nav.more": "Lisää",
   "panel.nav.more_current": "Lisää, nykyinen: {name}",
   "panel.more.title": "Lisää",
